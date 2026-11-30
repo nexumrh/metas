@@ -195,10 +195,12 @@ function toast(m,t){ const d=document.createElement('div'); d.textContent=m; if(
 const DEMO=/[?&]demo\b/.test(location.search), CFGFB=window.NEXUMCELL_FIREBASE||{}, SERV=String(window.NEXUMCELL_SERVIDOR||'').replace(/\/$/,''), DONO_EMAIL=String(window.NEXUMCELL_DONO||'').toLowerCase();
 const URL_APP=location.origin+location.pathname;
 const CARGOS={VENDEDOR:'Vendedor',GERENTE:'Gerente',VENDEDOR_INTERNO:'Vendedor interno',FINANCEIRO:'Financeiro',SUPORTE:'Suporte',OUTRO:'Outro'};
-const FONTES={manual:'Lançado (venda a venda)',sis_qtd:'Do sistema: aparelhos vendidos',sis_rs:'Do sistema: faturamento de aparelhos',sat_media:'Do CRM: nota média de satisfação',sat_bons:'Do CRM: avaliações nota 4 ou 5',atend_qtd:'Do CRM: atendimentos finalizados'};
-const FONTES_CRM=['sat_media','sat_bons','atend_qtd'], ehMedia=cat=>cat.fonte==='sat_media';
+const FONTES={manual:'Lançado (venda a venda)',sis_qtd:'Do sistema: aparelhos vendidos',sis_rs:'Do sistema: faturamento de aparelhos',sis_capas:'Do DATACON: capas vendidas',sis_pel:'Do DATACON: películas vendidas',sis_acess:'Do DATACON: faturamento de acessórios',sis_fat:'Do DATACON: faturamento total',sat_media:'Do CRM: nota média de satisfação',sat_bons:'Do CRM: avaliações nota 4 ou 5',atend_qtd:'Do CRM: atendimentos finalizados'};
+const FONTES_CRM=['sat_media','sat_bons','atend_qtd'], FONTES_DC=['sis_capas','sis_pel','sis_acess','sis_fat'], ehMedia=cat=>cat.fonte==='sat_media';
+const ehDc=e=>/^dc\d+_./.test(String(e||''));
 const CORES=['#1F5FE8','#E8364F','#F59E0B','#12B76A','#7A5AF8','#0BA5EC','#EE46BC','#475467'];
 const PADRAO_LOJA=[{id:'aparelhos_rs',nome:'Aparelhos',tipo:'rs',fonte:'sis_rs'},{id:'aparelhos',nome:'Aparelhos (qtd)',tipo:'qtd',fonte:'sis_qtd'},{id:'peliculas',nome:'Películas',tipo:'qtd',fonte:'manual'},{id:'capas',nome:'Capas',tipo:'qtd',fonte:'manual'},{id:'acessorios',nome:'Acessórios',tipo:'rs',fonte:'manual'},{id:'seguros',nome:'Seguros',tipo:'rs',fonte:'manual'}];
+const PADRAO_DC=[{id:'aparelhos_rs',nome:'Aparelhos',tipo:'rs',fonte:'sis_rs'},{id:'aparelhos',nome:'Aparelhos (qtd)',tipo:'qtd',fonte:'sis_qtd'},{id:'peliculas',nome:'Películas',tipo:'qtd',fonte:'sis_pel'},{id:'capas',nome:'Capas',tipo:'qtd',fonte:'sis_capas'},{id:'acessorios',nome:'Acessórios',tipo:'rs',fonte:'sis_acess'}];
 const PADRAO_NEXUM=[{id:'vendas_int',nome:'Vendas internas',tipo:'qtd',fonte:'manual'},{id:'cobranca',nome:'Cobrança recuperada',tipo:'rs',fonte:'manual'},{id:'atend',nome:'Atendimentos resolvidos',tipo:'qtd',fonte:'manual'},{id:'preanal',nome:'Pré-análises convertidas',tipo:'qtd',fonte:'manual'}];
 const ICONE={sair:'',alvo:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>'};
 
@@ -287,6 +289,8 @@ $('#bSair').onclick=async()=>{ if(DEMO){ S.modo=''; return mostrarLogin(); } awa
 
 async function iniciarFunc(cpf,ac){ const p=DEMO?Object.values(D.store.metasPessoas).find(x=>x.cpf===cpf):await D.get('metasPessoas',ac.pessoaId);
   if(!p||p.ativo===false){ if(!DEMO) await fb.au.signOut(fb.auth); return mostrarLogin('O seu acesso às metas está desativado. Fale com o seu gerente.'); }
+  if(ehDc(p.escopo)&&p.cargo==='GERENTE'&&(DEMO||ac?.gestor)){ const e=DEMO?null:await D.get('metasEscopos',p.escopo).catch(()=>null);
+    Object.assign(S,{modo:'gestor',me:{uid:DEMO?'':fb.auth.currentUser.uid,nome:p.nome,role:'GERENTE',lojaId:p.escopo},cpf:p.cpf,escopos:[[p.escopo,e?.nome||'Minha loja']],escopo:p.escopo,pessoa:'',tab:'painel',dc:true}); return abrirApp(); }
   Object.assign(S,{modo:'func',me:{nome:p.nome},cpf:p.cpf,escopo:p.escopo,escopos:[[p.escopo,'']],pessoa:p.cpf,tab:'painel',ger:p.cargo==='GERENTE'&&p.escopo!=='nexum'}); abrirApp(); }
 async function iniciarGestor(u){ const dono=u.role==='DONO';
   let escs=[]; if(dono){ escs=[['nexum','Equipe NexumCell']]; const ls=DEMO?Object.entries(D.store.lojas).map(([id,v])=>({id,...v})):await D.list('lojas').catch(()=>[]); ls.filter(l=>!l.encerrada).forEach(l=>escs.push([l.id,l.nome])); }
@@ -301,7 +305,7 @@ async function carregar(){ const m=S.mes, pm=prevMes(m), e=S.escopo;
     S.modo==='gestor'||S.ger?D.list('metasPessoas',[['escopo','==',e]]):Promise.resolve([{cpf:S.cpf,nome:S.me.nome,ativo:true}]),
     D.list('metasLanc',S.modo==='gestor'||S.ger?[['escopo','==',e],['mes','==',m]]:[['escopo','==',e],['mes','==',m],['cpf','==',S.cpf]]),
     D.list('metasLanc',S.modo==='gestor'||S.ger?[['escopo','==',e],['mes','==',pm]]:[['escopo','==',e],['mes','==',pm],['cpf','==',S.cpf]]).catch(()=>[])]);
-  const cats=(plano?.categorias?.length?plano.categorias:planoAnt?.categorias?.length?planoAnt.categorias:(e==='nexum'?PADRAO_NEXUM:PADRAO_LOJA)).map((c,i)=>({bonus:[],...c,cor:c.cor||CORES[i%CORES.length]}));
+  const cats=(plano?.categorias?.length?plano.categorias:planoAnt?.categorias?.length?planoAnt.categorias:(e==='nexum'?PADRAO_NEXUM:ehDc(e)?PADRAO_DC:PADRAO_LOJA)).map((c,i)=>({bonus:[],...c,cor:c.cor||CORES[i%CORES.length]}));
   C={plano:plano||{},planoAnt:planoAnt||{},cats,pessoas:pessoas.filter(p=>p.ativo!==false).sort((a,b)=>String(a.nome).localeCompare(b.nome)),lanc,lancAnt,du:diasUteis(m,plano?.sabado??planoAnt?.sabado??.5),metas:plano?.metas||{},extra:plano?.extra||planoAnt?.extra||{}}; }
 const ehGer=cpf=>S.escopo!=='nexum'&&C.pessoas.find(p=>p.cpf===cpf)?.cargo==='GERENTE';
 const equipeDe=()=>C.pessoas.filter(p=>p.cargo!=='GERENTE').map(p=>p.cpf);
@@ -311,6 +315,7 @@ function realiz(cpf,cat,ant){ return ehGer(cpf)?equipeDe().reduce((s,c)=>s+reali
 function realizP(cpf,cat,ant){ const pl=ant?C.planoAnt:C.plano, L=ant?C.lancAnt:C.lanc;
   if(cat.fonte==='sat_media') return +(pl.auto?.[cpf]?.satMedia)||0; if(cat.fonte==='sat_bons') return +(pl.auto?.[cpf]?.satBons)||0; if(cat.fonte==='atend_qtd') return +(pl.auto?.[cpf]?.atendidos)||0;
   if(cat.fonte==='sis_qtd') return +(pl.auto?.[cpf]?.aparelhos)||0; if(cat.fonte==='sis_rs') return +(pl.auto?.[cpf]?.faturamento)||0;
+  if(cat.fonte==='sis_capas') return +(pl.auto?.[cpf]?.capas)||0; if(cat.fonte==='sis_pel') return +(pl.auto?.[cpf]?.peliculas)||0; if(cat.fonte==='sis_acess') return +(pl.auto?.[cpf]?.acessorios)||0; if(cat.fonte==='sis_fat') return +(pl.auto?.[cpf]?.fatTotal)||0;
   return L.filter(x=>x.cpf===cpf&&x.cat===cat.id).reduce((s,x)=>s+(cat.tipo==='rs'?+x.valor||0:+x.qtd||0),0); }
 function indicadorMedia(cat,cpfs){ const med=(l)=>{ const v=l.filter(x=>x>0); return v.length?v.reduce((s,x)=>s+x,0)/v.length:0; };
   const real=med(cpfs.map(c=>realizP(c,cat))), meta=med(cpfs.map(c=>metaP(c,cat.id))), ant=med(cpfs.map(c=>realizP(c,cat,true)));
@@ -415,7 +420,7 @@ function vConfig(){ const pl=C.plano, cats=JSON.parse(JSON.stringify(C.cats)), m
   const desenha=()=>{ $('#view').innerHTML=`<div class="hd"><div><h1>Metas e bônus</h1><p>Do jeito que você quiser: crie as categorias, a meta de cada pessoa e quanto cada uma ganha ao bater. Vale para ${esc(mesNome(S.mes))}.</p></div><div class="row"><button class="btn" id="cCopiar">Copiar do mês anterior</button><button class="btn pri" id="cSalvar">Salvar metas</button></div></div>${filtros(false)}
     <div class="card"><h3 style="margin:0 0 4px;font-size:16px">1. Categorias e bônus</h3><p style="color:var(--mut);margin:0 0 12px;font-size:13px">Bônus por faixa: ao chegar em X% da meta, ganha R$ Y (vale a maior faixa atingida).</p>
       ${cats.map((c,i)=>`<div class="cfg-cat" data-i="${i}"><label>Nome<input data-k="nome" value="${esc(c.nome)}" maxlength="30"></label><label>Medida<select data-k="tipo"><option value="qtd" ${c.tipo==='qtd'?'selected':''}>Quantidade</option><option value="rs" ${c.tipo==='rs'?'selected':''}>Valor (R$)</option></select></label>
-        <label>Como conta<select data-k="fonte">${Object.entries(FONTES).filter(([k])=>k==='manual'||(S.escopo==='nexum'?FONTES_CRM.includes(k):!FONTES_CRM.includes(k))).map(([k,n])=>`<option value="${k}" ${c.fonte===k?'selected':''}>${n}</option>`).join('')}</select></label><button class="btn sm" data-rm="${i}" title="Tirar">Tirar</button>
+        <label>Como conta<select data-k="fonte">${Object.entries(FONTES).filter(([k])=>k==='manual'||(S.escopo==='nexum'?FONTES_CRM.includes(k):!FONTES_CRM.includes(k)&&(ehDc(S.escopo)||!FONTES_DC.includes(k)))).map(([k,n])=>`<option value="${k}" ${c.fonte===k?'selected':''}>${n}</option>`).join('')}</select></label><button class="btn sm" data-rm="${i}" title="Tirar">Tirar</button>
         <div class="fx" style="grid-column:1/-1">Bônus:${[0,1,2].map(j=>{ const f=(c.bonus||[])[j]||{pct:[80,100,120][j],valor:''}; return ` ao chegar em <input data-b="${j}" data-bk="pct" type="number" value="${f.pct}" min="1" max="300">% ganha R$ <input data-b="${j}" data-bk="valor" type="number" value="${f.valor}" min="0" step="1">`; }).join(' ·')}</div></div>`).join('')}
       <button class="btn sm" id="cAdd">+ Categoria</button>
       <div class="g3" style="margin-top:14px"><label>Bônus extra para quem bater TODAS as metas (R$)<input id="cExtra" type="number" min="0" value="${+extra.valor||''}"></label><label>Sábado conta como<select id="cSab"><option value="1" ${sab==1?'selected':''}>Dia inteiro</option><option value=".5" ${sab==.5?'selected':''}>Meio dia</option><option value="0" ${sab==0?'selected':''}>Não conta</option></select></label></div></div>
@@ -436,7 +441,7 @@ function vConfig(){ const pl=C.plano, cats=JSON.parse(JSON.stringify(C.cats)), m
       catch(er){ toast(er.message,'err'); e.currentTarget.disabled=false; } }; };
   desenha(); }
 
-function vLink(){ const msg=`As suas metas e o seu bônus do mês estão no app Metas & Bônus da NexumCell: ${URL_APP}\nEntre com o seu CPF. No primeiro acesso, use a senha 123456 e o app pede para você criar a sua senha.`;
+function vLink(){ const msg=`As suas metas e o seu bônus do mês estão no app ${S.dc?'Minhas Metas':'Metas & Bônus da NexumCell'}: ${URL_APP}\nEntre com o seu CPF. No primeiro acesso, use a senha 123456 e o app pede para você criar a sua senha.`;
   $('#view').innerHTML=`<div class="hd"><div><h1>Link da equipe</h1><p>Mande este link para a equipe. Cada pessoa entra com o CPF que você cadastrou e a senha inicial <b>123456</b>, e troca a senha no primeiro acesso.</p></div></div>
    <div class="card"><div class="row" style="gap:10px"><input readonly value="${esc(URL_APP)}" style="flex:1;min-width:240px"><button class="btn" id="lkC">Copiar link</button><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Mandar no WhatsApp</a></div>
    <ol style="margin:18px 0 0;padding-left:20px;line-height:1.9;color:#344054"><li>Cadastre cada pessoa em <b>Equipe</b> com nome e CPF.</li><li>Defina as categorias, as metas e o bônus em <b>Metas e bônus</b>.</li><li>Mande o link. A pessoa entra com o CPF e a senha 123456, e cria a própria senha.</li><li>As vendas entram pelo <b>Lançamentos</b> (o funcionário também pode lançar as dele). Aparelhos do sistema contam sozinhos para quem está ligado a um vendedor.</li><li>Esqueceu a senha? Em Equipe, clique em <b>Novo 1º acesso</b>.</li></ol></div>`;
