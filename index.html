@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Metas & Bônus — NexumCell</title>
+<title>Minhas Metas — NexumCell</title>
 <meta name="theme-color" content="#0A1733">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="nexumcell-config.js"></script>
+<script src="datacon-config.js"></script>
 <style>
 :root{--ink:#0A1733;--bg:#F5F6FA;--card:#fff;--line:#E6E8EF;--txt:#101828;--mut:#667085;--pri:#1F5FE8;--pri-s:#EAF1FF;--ok:#12B76A;--ok-s:#E7F8EF;--warn:#F59E0B;--warn-s:#FEF4E2;--bad:#E8364F;--bad-s:#FDECEF;--f:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -128,7 +129,7 @@ td.cat{font-weight:700}td .ok{color:var(--pri);font-weight:700}td .bad{color:var
 .lg-rodape i{flex:1;height:1px;background:#C9D4E6}
 #login .lg-msg{color:var(--bad);text-align:center;font-size:13.5px;min-height:0;margin-top:10px}
 #login .lg-msg:empty{margin:0}
-#trocar label{text-align:left}
+#dc2fa label{text-align:left}
 @media(max-width:900px){#login{grid-template-columns:1fr}.lg-l,.lg-edge,.lg-edge2{display:none}.lg-diag{clip-path:polygon(0 30%,100% 10%,100% 100%,0 100%)}.lg-r{padding:22px 16px}.lg-box{padding:20px 22px 24px;border-radius:28px}.lg-ico{width:92px;height:92px}.lg-ico svg{width:52px;height:52px}.inp input{height:58px}.lg-entrar{height:58px}}
 </style>
 </head>
@@ -157,9 +158,9 @@ td.cat{font-weight:700}td .ok{color:var(--pri);font-weight:700}td .bad{color:var
   </div>
   <div class="lg-r"><div class="lg-box">
     <div class="lg-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#0A1E5C"><rect x="8" y="40" width="9" height="14" rx="1.5"/><rect x="21" y="32" width="9" height="22" rx="1.5"/><rect x="34" y="24" width="9" height="30" rx="1.5"/><rect x="47" y="16" width="9" height="38" rx="1.5"/></g><path d="M9 33 L40 12" stroke="#0A1E5C" stroke-width="4" stroke-linecap="round"/><path d="M35 8 L46 8 L44 19 Z" fill="#0A1E5C"/></svg></div>
-    <h2>Bem-vindo ao<br>NEXUM <em>Metas</em></h2><p class="sub">Acesse sua conta para continuar</p>
+    <h2>Bem-vindo ao<br>NEXUM <em>Metas</em></h2><p class="sub">Entre com o seu login e a sua senha do DATACON</p>
     <form id="fLogin" autocomplete="off" novalidate>
-      <div class="inp"><span class="ic-l"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21.5c0-4.6 4-7.5 9-7.5s9 2.9 9 7.5z"/></svg></span><input id="lUser" name="nx-user-metas" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Usuário" title="CPF (funcionário) ou e-mail (gerente e dono)"></div>
+      <div class="inp"><span class="ic-l"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21.5c0-4.6 4-7.5 9-7.5s9 2.9 9 7.5z"/></svg></span><input id="lUser" name="nx-user-metas" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="CPF, matrícula ou e-mail" title="O mesmo login do DATACON: CPF, matrícula ou e-mail"></div>
       <div class="inp"><span class="ic-l"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A2.5 2.5 0 0 1 20 12.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-7A2.5 2.5 0 0 1 6.5 10zm2.4 0h5.2V7.5a2.6 2.6 0 0 0-5.2 0zM12 14a1.6 1.6 0 0 0-.8 3v1.5h1.6V17a1.6 1.6 0 0 0-.8-3z"/></svg></span><input id="lPass" type="password" autocomplete="current-password" placeholder="Senha"><button type="button" class="ic-eye" id="bEye" aria-label="Ver a senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.4 5.2A9.5 9.5 0 0 1 12 5c6 0 9 7 9 7a15 15 0 0 1-2.6 3.5M6.1 6.1A15 15 0 0 0 3 12s3 7 9 7a9.3 9.3 0 0 0 3.3-.6"/></svg></button></div>
       <button class="btn pri lg-entrar" id="bEntrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg><span>Entrar</span></button>
     </form>
@@ -167,13 +168,12 @@ td.cat{font-weight:700}td .ok{color:var(--pri);font-weight:700}td .bad{color:var
     <div class="lg-rodape"><i></i><span>NEXUM Metas</span><i></i></div>
   </div></div>
 </div>
-<!-- trocar senha (1º acesso do funcionário) -->
-<div id="trocar" class="modal" hidden><div class="mb" style="max-width:420px"><div class="mh"><h3>Crie a sua senha</h3></div>
-  <div class="mc"><p class="muted" style="margin:0 0 14px;color:var(--mut)">Este é o seu primeiro acesso. Troque a senha <b>123456</b> por uma só sua. Você vai usar essa senha nas próximas vezes.</p>
-    <label>Nova senha (mínimo 6 caracteres)<input id="tN1" type="password" autocomplete="new-password"></label>
-    <label style="margin-top:10px">Repita a nova senha<input id="tN2" type="password" autocomplete="new-password"></label>
-    <div class="lg-msg" id="tMsg"></div></div>
-  <div class="mf"><button class="btn" id="tSair">Sair</button><button class="btn pri" id="tOk">Salvar e entrar</button></div></div></div>
+<!-- código do aplicativo autenticador (quem usa a verificação em duas etapas no DATACON) -->
+<div id="dc2fa" class="modal" hidden><div class="mb" style="max-width:420px"><div class="mh"><h3>Código do autenticador</h3></div>
+  <div class="mc"><p style="margin:0 0 14px;color:var(--mut)">Você usa a verificação em duas etapas no DATACON. Abra o aplicativo autenticador no celular e digite o código de 6 números da conta DATACON.</p>
+    <label>Código<input id="dcCod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label>
+    <div class="lg-msg" id="dcMsg"></div></div>
+  <div class="mf"><button class="btn" id="dcSair">Voltar</button><button class="btn pri" id="dcOk">Confirmar e entrar</button></div></div></div>
 <div id="app" hidden>
   <header class="top"><img src="login-logo.webp" alt="NexumCell"><span class="div"></span><span class="nm">METAS & BÔNUS</span><nav id="nav"></nav><div class="eu"><span id="euNome"></span><button class="inst" id="bInst" hidden>Instalar app</button><button id="bSair">Sair</button></div></header>
   <main id="view"></main>
@@ -192,125 +192,30 @@ const brl=n=>'R$ '+Math.round(+n||0).toLocaleString('pt-BR'), brl2=n=>(+n||0).to
 const pct=n=>(isFinite(n)?(+n).toFixed(1):'0.0')+'%';
 const hojeISO=()=>new Date(Date.now()-3*36e5).toISOString().slice(0,10);
 function toast(m,t){ const d=document.createElement('div'); d.textContent=m; if(t) d.className=t; $('#toast').appendChild(d); setTimeout(()=>d.remove(),3800); }
-const DEMO=/[?&]demo\b/.test(location.search), CFGFB=window.NEXUMCELL_FIREBASE||{}, SERV=String(window.NEXUMCELL_SERVIDOR||'').replace(/\/$/,''), DONO_EMAIL=String(window.NEXUMCELL_DONO||'').toLowerCase();
+const DEMO=/[?&]demo\b/.test(location.search), CFGFB=window.NEXUMCELL_FIREBASE||{}, SERV=String(window.NEXUMCELL_SERVIDOR||'').replace(/\/$/,''), CFGDC=window.DATACON_FIREBASE||{}, SERV_DC=String(window.DATACON_SERVIDOR||'').replace(/\/$/,'');
 const URL_APP=location.origin+location.pathname;
 const CARGOS={VENDEDOR:'Vendedor',GERENTE:'Gerente',VENDEDOR_INTERNO:'Vendedor interno',FINANCEIRO:'Financeiro',SUPORTE:'Suporte',OUTRO:'Outro'};
-const FONTES={manual:'Lançado (venda a venda)',sis_qtd:'Do sistema: aparelhos vendidos',sis_rs:'Do sistema: faturamento de aparelhos',sis_capas:'Do DATACON: capas vendidas',sis_pel:'Do DATACON: películas vendidas',sis_acess:'Do DATACON: faturamento de acessórios',sis_fat:'Do DATACON: faturamento total',sat_media:'Do CRM: nota média de satisfação',sat_bons:'Do CRM: avaliações nota 4 ou 5',atend_qtd:'Do CRM: atendimentos finalizados'};
+const FONTES={manual:'Sem fonte (não conta)',sis_qtd:'Do DATACON: aparelhos vendidos',sis_rs:'Do DATACON: faturamento de aparelhos',sis_capas:'Do DATACON: capas vendidas',sis_pel:'Do DATACON: películas vendidas',sis_acess:'Do DATACON: faturamento de acessórios',sis_fat:'Do DATACON: faturamento total',sat_media:'Do CRM: nota média de satisfação',sat_bons:'Do CRM: avaliações nota 4 ou 5',atend_qtd:'Do CRM: atendimentos finalizados'};
 const FONTES_CRM=['sat_media','sat_bons','atend_qtd'], FONTES_DC=['sis_capas','sis_pel','sis_acess','sis_fat'], ehMedia=cat=>cat.fonte==='sat_media';
 const ehDc=e=>/^dc\d+_./.test(String(e||''));
 const CORES=['#1F5FE8','#E8364F','#F59E0B','#12B76A','#7A5AF8','#0BA5EC','#EE46BC','#475467'];
 const PADRAO_LOJA=[{id:'aparelhos_rs',nome:'Aparelhos',tipo:'rs',fonte:'sis_rs'},{id:'aparelhos',nome:'Aparelhos (qtd)',tipo:'qtd',fonte:'sis_qtd'},{id:'peliculas',nome:'Películas',tipo:'qtd',fonte:'manual'},{id:'capas',nome:'Capas',tipo:'qtd',fonte:'manual'},{id:'acessorios',nome:'Acessórios',tipo:'rs',fonte:'manual'},{id:'seguros',nome:'Seguros',tipo:'rs',fonte:'manual'}];
 const PADRAO_DC=[{id:'aparelhos_rs',nome:'Aparelhos',tipo:'rs',fonte:'sis_rs'},{id:'aparelhos',nome:'Aparelhos (qtd)',tipo:'qtd',fonte:'sis_qtd'},{id:'peliculas',nome:'Películas',tipo:'qtd',fonte:'sis_pel'},{id:'capas',nome:'Capas',tipo:'qtd',fonte:'sis_capas'},{id:'acessorios',nome:'Acessórios',tipo:'rs',fonte:'sis_acess'}];
 const PADRAO_NEXUM=[{id:'vendas_int',nome:'Vendas internas',tipo:'qtd',fonte:'manual'},{id:'cobranca',nome:'Cobrança recuperada',tipo:'rs',fonte:'manual'},{id:'atend',nome:'Atendimentos resolvidos',tipo:'qtd',fonte:'manual'},{id:'preanal',nome:'Pré-análises convertidas',tipo:'qtd',fonte:'manual'}];
-const ICONE={sair:'',alvo:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>'};
+const ICONE={sinc:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px;margin-right:4px;vertical-align:-2px"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg>',sair:'',alvo:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>'};
 
 /* ===== dados: Firebase ou demonstração ===== */
-/* ---- verificação em duas etapas (Dono, Financeiro, SOLUTION e Comercial) com o Google Authenticator ---- */
-const MFA_PERFIS=['DONO','FINANCEIRO','SUPORTE','COMERCIAL'];
-async function portaoMfa(u){
-  let srv=String(window.NEXUMCELL_SERVIDOR||'').replace(/\/$/,'');
-  if(!srv){ try{ srv=String((await D.get('config','sistema'))?.servidorPagamentos||'').replace(/\/$/,''); }catch(e){} }
-  const chamar=async(d)=>{ const r=await fetch(srv+'/api/mfa',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+await u.getIdToken()},body:JSON.stringify(d)}); const j=await r.json().catch(()=>({})); if(!r.ok) throw Object.assign(new Error(j.erro||('Erro '+r.status)),{status:r.status}); return j; };
-  let st; try{ st=await chamar({acao:'status'}); }catch(e){ if(e.status===404) return true; /* servidor ainda sem a verificação: as regras decidem */ st={ok:false,erro:e.message}; }
-  if(st.ok||st.precisa===false) return true;
-  if(!document.getElementById('mfaCss')) document.head.insertAdjacentHTML('beforeend',`<style id="mfaCss">
-    #mfaTela{position:fixed;inset:0;z-index:99999;overflow:auto;display:grid;place-items:center;padding:24px 18px;font-family:'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-      background:radial-gradient(1100px 560px at 50% -12%,#173A8F 0%,rgba(23,58,143,0) 62%),linear-gradient(180deg,#0A1733 0%,#060E22 100%);color:#0A1733;-webkit-font-smoothing:antialiased}
-    #mfaTela *{box-sizing:border-box}#mfaTela .mf-w{width:100%;max-width:420px}
-    #mfaTela .mf-logo{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px}
-    #mfaTela .mf-logo img{height:28px;width:auto;display:block}#mfaTela .mf-logo i{width:2px;height:28px;background:#2B7BFF;border-radius:2px}#mfaTela .mf-logo span{font-size:24px;font-weight:600;color:#8FB4FF;line-height:1}
-    #mfaTela .mf-c{background:#fff;border-radius:20px;padding:30px 26px 24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
-    #mfaTela .mf-ic{width:52px;height:52px;border-radius:14px;background:#EEF3FF;display:grid;place-items:center;margin:0 auto 16px}
-    #mfaTela h2{margin:0;text-align:center;font-size:21px;font-weight:700;letter-spacing:-.01em}
-    #mfaTela .mf-sub{margin:8px 0 0;text-align:center;color:#5F6B85;font-size:14px;line-height:1.5}#mfaTela .mf-sub b{color:#0A1733;font-weight:600}
-    #mfaTela .mf-cod{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:22px 0 4px}
-    #mfaTela .mf-cod input{width:100%;aspect-ratio:1/1.15;border:1.5px solid #DADDE8;border-radius:12px;text-align:center;font:600 24px 'Onest',system-ui,sans-serif;color:#0A1733;background:#FAFBFD;outline:none;transition:border-color .15s,box-shadow .15s;padding:0}
-    #mfaTela .mf-cod input:focus{border-color:#1A5CFF;background:#fff;box-shadow:0 0 0 4px rgba(26,92,255,.12)}
-    #mfaTela .mf-cod.err input{border-color:#E5484D;background:#FFF7F7;animation:mfSh .3s}@keyframes mfSh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-    #mfaTela .mf-msg{min-height:20px;text-align:center;font-size:13px;color:#5F6B85;margin:6px 0 0}#mfaTela .mf-msg.e{color:#D93036}
-    #mfaTela .mf-btn{width:100%;margin-top:14px;height:50px;border:0;border-radius:12px;background:#1A5CFF;color:#fff;font:600 15px 'Onest',system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-    #mfaTela .mf-btn:hover{background:#144CDB}#mfaTela .mf-btn:disabled{opacity:.55;cursor:default}#mfaTela .mf-btn.s{background:#fff;color:#0A1733;border:1px solid #DADDE8}
-    #mfaTela .mf-rw{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:13px;gap:10px}
-    #mfaTela .mf-ln{background:none;border:0;padding:0;font:500 13px 'Onest',system-ui,sans-serif;color:#1A5CFF;cursor:pointer}#mfaTela .mf-ln:disabled{color:#9AA3B8;cursor:default}#mfaTela .mf-ln.cz{color:#5F6B85}
-    #mfaTela .mf-steps{display:grid;gap:14px;margin:20px 0 0}
-    #mfaTela .mf-st{display:flex;gap:12px;align-items:flex-start;font-size:14px;color:#334155}#mfaTela .mf-st>b{width:24px;height:24px;border-radius:50%;background:#EEF3FF;color:#1A5CFF;display:grid;place-items:center;font-size:12px;flex:none;margin-top:1px}
-    #mfaTela .mf-st small{display:block;color:#64708A;font-size:12.5px;margin-top:2px}
-    #mfaTela .mf-stores{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}#mfaTela .mf-stores a{font-size:12px;font-weight:600;color:#0A1733;border:1px solid #DADDE8;border-radius:8px;padding:6px 10px;text-decoration:none}
-    #mfaTela .mf-qr{display:grid;place-items:center;margin:10px 0 0;padding:14px;border:1px solid #E6E9F0;border-radius:14px;background:#fff}
-    #mfaTela .mf-qr canvas,#mfaTela .mf-qr img{width:176px!important;height:176px!important}
-    #mfaTela .mf-key{display:flex;align-items:center;gap:8px;background:#F6F7FB;border:1px solid #E6E9F0;border-radius:10px;padding:6px 6px 6px 10px;margin-top:8px}
-    #mfaTela .mf-key code{flex:1;font:600 12.5px ui-monospace,'SF Mono',Consolas,monospace;letter-spacing:.04em;color:#334155;word-break:normal;line-height:1.6}
-    #mfaTela .mf-key button{height:30px;border:0;border-radius:8px;background:#0A1733;color:#fff;font:600 12px 'Onest',system-ui,sans-serif;padding:0 10px;cursor:pointer}
-    #mfaTela .mf-ft{display:flex;gap:8px;align-items:flex-start;justify-content:center;margin-top:18px;color:rgba(255,255,255,.62);font-size:12px;line-height:1.5}
-    #mfaTela .mf-ajuda{margin-top:14px;font-size:13px;color:#5F6B85;background:#F6F7FB;border-radius:12px;padding:12px 14px;line-height:1.5}
-    @media(max-width:380px){#mfaTela .mf-c{padding:26px 18px 20px}#mfaTela .mf-cod{gap:6px}}
-  </style>`);
-  const logo=(document.querySelector('.side-brand img,.adl-mk img')||{}).src||'https://nexumrh.github.io/cliente/logo-nexum.webp';
-  const IC={shield:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A5CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
-    mail:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A5CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
-    app:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1A5CFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M9.5 10.5h5M12 8v5"/><path d="M11 18h2"/></svg>'};
-  return new Promise(res=>{
-    document.getElementById('mfaTela')?.remove();
-    document.body.insertAdjacentHTML('beforeend',`<div id="mfaTela" role="dialog" aria-modal="true"><div class="mf-w">
-      <div class="mf-logo"><img src="${logo}" alt="NEXUM"><i></i><span>CELL</span></div><div class="mf-c" id="mfaC"></div>
-      <div class="mf-ft"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;margin-top:1px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Verificação em duas etapas. Este aparelho fica confiável por 30 dias. A NexumCell nunca pede seus códigos por telefone ou WhatsApp.</span></div>
-    </div></div>`);
-    const C=document.getElementById('mfaC'); let tm=null;
-    const fim=v=>{ clearInterval(tm); document.getElementById('mfaTela')?.remove(); res(v); };
-    const sair=async()=>{ fim(false); try{ await fb.au.signOut(fb.auth); }catch(er){} };
-    const caixas=`<div class="mf-cod" id="mfaCod">${'<input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Dígito">'.repeat(6)}</div><p class="mf-msg" id="mfaMsg"></p>`;
-    // liga as 6 caixas: digitar, colar, apagar; chama enviar(codigo) quando completa
-    function ligarCaixas(enviar,btn){ const box=C.querySelector('#mfaCod'), ins=[...box.querySelectorAll('input')], msg=C.querySelector('#mfaMsg'); const val=()=>ins.map(i=>i.value).join('');
-      const vai=async()=>{ const c=val(); if(c.length!==6) return; btn.disabled=true; const t0=btn.textContent; btn.textContent='Confirmando…'; box.classList.remove('err'); msg.className='mf-msg'; msg.textContent='';
-        try{ await enviar(c); }catch(e){ btn.textContent=t0; box.classList.add('err'); msg.className='mf-msg e'; msg.textContent=e.message; ins.forEach(i=>i.value=''); ins[0].focus(); btn.disabled=true; } };
-      ins.forEach((i,k)=>{ i.oninput=()=>{ box.classList.remove('err'); const d=i.value.replace(/\D/g,''); if(d.length>1){ d.slice(0,6).split('').forEach((x,j)=>{ if(ins[j]) ins[j].value=x; }); ins[Math.min(5,d.length-1)].focus(); } else { i.value=d; if(d&&k<5) ins[k+1].focus(); } btn.disabled=val().length!==6; if(val().length===6) vai(); };
-        i.onkeydown=e=>{ if(e.key==='Backspace'&&!i.value&&k>0){ ins[k-1].value=''; ins[k-1].focus(); e.preventDefault(); } else if(e.key==='Enter') vai(); else if(e.key==='ArrowLeft'&&k>0) ins[k-1].focus(); else if(e.key==='ArrowRight'&&k<5) ins[k+1].focus(); };
-        i.onpaste=e=>{ const d=(e.clipboardData||window.clipboardData).getData('text').replace(/\D/g,'').slice(0,6); if(!d) return; e.preventDefault(); d.split('').forEach((x,j)=>{ if(ins[j]) ins[j].value=x; }); ins[Math.min(5,d.length-1)].focus(); btn.disabled=val().length!==6; if(val().length===6) vai(); }; });
-      btn.onclick=vai; setTimeout(()=>ins[0].focus(),50); return msg; }
-    // A) login normal: código do Google Authenticator
-    function telaApp(){ C.innerHTML=`<div class="mf-ic">${IC.app}</div><h2>Código do Google Authenticator</h2><p class="mf-sub">Abra o app <b>Google Authenticator</b> no seu celular e digite o código de 6 dígitos da conta <b>NexumCell</b>.</p>${caixas}
-        <button class="mf-btn" id="mfaOk" disabled>Confirmar</button><div class="mf-rw"><button class="mf-ln" id="mfaPerdi">Perdi ou troquei de celular</button><button class="mf-ln cz" id="mfaSair">Usar outra conta</button></div><div id="mfaAj"></div>`;
-      ligarCaixas(async c=>{ await chamar({acao:'totp',codigo:c}); await u.getIdToken(true); fim(true); },C.querySelector('#mfaOk'));
-      C.querySelector('#mfaSair').onclick=sair;
-      C.querySelector('#mfaPerdi').onclick=()=>{ C.querySelector('#mfaAj').innerHTML=`<div class="mf-ajuda">Peça ao <b>Dono</b> para redefinir o seu Google Authenticator (Configurações → Segurança da equipe). Depois, entre de novo: você confirma um código no e-mail e cadastra o app no celular novo.<br><br>Se você é o Dono, crie no Cloudflare a variável <b>MFA_DESLIGADO = 1</b>, entre, redefina o seu autenticador e apague a variável.</div>`; }; }
-    // B) 1º acesso, passo 1: código por e-mail
-    function telaEmail(){ C.innerHTML=`<div class="mf-ic">${IC.mail}</div><h2>Ative a verificação em duas etapas</h2><p class="mf-sub" id="mfaTx">Primeiro confirmamos que é você. Enviando um código para o seu e-mail…</p>${caixas}
-        <button class="mf-btn" id="mfaOk" disabled>Continuar</button><div class="mf-rw"><button class="mf-ln" id="mfaRe" disabled>Reenviar código</button><button class="mf-ln cz" id="mfaSair">Usar outra conta</button></div>`;
-      const tx=C.querySelector('#mfaTx'), re=C.querySelector('#mfaRe'), msg=ligarCaixas(async c=>{ await chamar({acao:'verificar',codigo:c}); telaCadastro(); },C.querySelector('#mfaOk'));
-      const contar=s=>{ clearInterval(tm); re.disabled=true; const p=()=>{ re.textContent=s>0?`Reenviar em 0:${String(s).padStart(2,'0')}`:'Reenviar código'; if(s<=0){ re.disabled=false; clearInterval(tm); } s--; }; p(); tm=setInterval(p,1000); };
-      const enviar=async()=>{ try{ const r=await chamar({acao:'enviar'}); tx.innerHTML=`Passo 1 de 2: digite o código de 6 dígitos enviado para <b>${String(r.email||'o seu e-mail').replace(/[<>&]/g,'')}</b>.`; contar(60); }catch(e){ msg.className='mf-msg e'; msg.textContent=e.message; contar(e.status===429?60:5); } };
-      re.onclick=enviar; C.querySelector('#mfaSair').onclick=sair; enviar(); }
-    // C) 1º acesso, passo 2: cadastrar o Google Authenticator
-    async function telaCadastro(){ clearInterval(tm); let n; try{ n=await chamar({acao:'totpNovo'}); }catch(e){ C.innerHTML=`<h2>Não foi possível continuar</h2><p class="mf-sub">${String(e.message).replace(/[<>&]/g,'')}</p><button class="mf-btn" id="mfaV">Tentar de novo</button>`; C.querySelector('#mfaV').onclick=telaEmail; return; }
-      const cel=/Android|iPhone|iPad/i.test(navigator.userAgent);
-      C.innerHTML=`<div class="mf-ic">${IC.shield}</div><h2>Cadastre o Google Authenticator</h2><p class="mf-sub">Passo 2 de 2. Leva menos de 1 minuto e só é feito uma vez.</p>
-        <div class="mf-steps">
-          <div class="mf-st"><b>1</b><div>Instale o <b>Google Authenticator</b> no seu celular<div class="mf-stores"><a href="https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2" target="_blank" rel="noopener">Google Play</a><a href="https://apps.apple.com/app/google-authenticator/id388497605" target="_blank" rel="noopener">App Store</a></div></div></div>
-          <div class="mf-st"><b>2</b><div>${cel?'Toque em <b>Adicionar ao app</b> ou, no app, toque em <b>+</b> e use a chave abaixo':'No app, toque em <b>+</b> → <b>Ler código QR</b> e aponte para o código'}
-            ${cel?`<a class="mf-btn s" style="height:44px;margin-top:8px;font-size:14px" href="${n.uri}">Adicionar ao Google Authenticator</a>`:`<div class="mf-qr" id="mfaQr"></div>`}
-            <div class="mf-key"><code>${n.segredo}</code><button id="mfaCp">Copiar chave</button></div><small>Conta: NexumCell · tipo: baseada no tempo</small></div></div>
-          <div class="mf-st"><b>3</b><div>Digite o código de 6 dígitos que aparece no app</div></div></div>
-        ${caixas}<button class="mf-btn" id="mfaOk" disabled>Ativar e entrar</button><div class="mf-rw"><span></span><button class="mf-ln cz" id="mfaSair">Usar outra conta</button></div>`;
-      C.querySelector('#mfaCp').onclick=e=>{ navigator.clipboard?.writeText(n.segredo.replace(/ /g,'')).then(()=>{ e.target.textContent='Copiada'; setTimeout(()=>e.target.textContent='Copiar chave',1800); }); };
-      C.querySelector('#mfaSair').onclick=sair;
-      const qr=C.querySelector('#mfaQr'); if(qr){ const go=()=>{ try{ new window.QRCode(qr,{text:n.uri,width:176,height:176,correctLevel:window.QRCode.CorrectLevel.M}); }catch(e){} };
-        if(window.QRCode) go(); else { const s=document.createElement('script'); s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.onload=go; document.head.appendChild(s); } }
-      ligarCaixas(async c=>{ await chamar({acao:'totpAtivar',codigo:c}); await u.getIdToken(true); fim(true); },C.querySelector('#mfaOk')); }
-    if(st.erro&&!/código|Entre/.test(st.erro)){ C.innerHTML=`<div class="mf-ic">${IC.shield}</div><h2>Sem conexão com o servidor</h2><p class="mf-sub">${String(st.erro).replace(/[<>&]/g,'')}</p><button class="mf-btn" id="mfaV">Tentar de novo</button><div class="mf-rw"><span></span><button class="mf-ln cz" id="mfaSair">Usar outra conta</button></div>`; C.querySelector('#mfaV').onclick=()=>location.reload(); C.querySelector('#mfaSair').onclick=sair; return; }
-    if(st.totp) telaApp(); else if(st.emailOk) telaCadastro(); else telaEmail();
-  });
-}
 let fb=null;
 const D={ store:null,
   demoInit(){ const ag=Date.now(), m=hojeISO().slice(0,7), pm=prevMes(m);
     const P=(cpf,nome,cargo,nasc,extra={})=>({id:'l1_'+cpf,escopo:'l1',cpf,nome,cargo,nasc,ativo:true,ativado:true,uid:'u'+cpf.slice(0,3),senhaTrocada:true,...extra});
     const pes=[P('15350946056','Isabela Moura','GERENTE','1990-03-03'),P('52998224725','Adriana da Silva','VENDEDOR','1995-04-10',{vendedorUid:'v1'}),P('11144477735','Nádia Mohamed','VENDEDOR','1998-08-21',{vendedorUid:'v2'}),P('39053344705','Bruno Lins','VENDEDOR','2000-01-15',{ativado:false,uid:'',senhaTrocada:false})];
-    const cats=PADRAO_LOJA.map((c,i)=>({...c,bonus:[{pct:80,valor:20},{pct:100,valor:60},{pct:120,valor:100}].map(x=>({...x,valor:x.valor*(i<2?2:1)}))}));
+    const cats=PADRAO_DC.map((c,i)=>({...c,bonus:[{pct:80,valor:20},{pct:100,valor:60},{pct:120,valor:100}].map(x=>({...x,valor:x.valor*(i<2?2:1)}))}));
     const metas={}; pes.slice(1).forEach((p,i)=>metas[p.cpf]={aparelhos_rs:8000-i*500,aparelhos:6,peliculas:15,capas:10,acessorios:500,seguros:600});
     const lanc=[]; let k=0; const add=(cpf,cat,q,v,d)=>lanc.push({id:'x'+(k++),escopo:'l1',mes:m,cpf,cat,qtd:q,valor:v,data:m+'-'+String(d).padStart(2,'0'),por:'Demo',porUid:'',em:ag});
     [[1,'peliculas',7],[1,'capas',3],[2,'peliculas',4],[2,'capas',6],[3,'peliculas',2],[0,'capas',2]].forEach(([i,c,q])=>add(pes[i].cpf,c,q,q*25,5));
     [[1,'acessorios',59],[2,'acessorios',220],[2,'seguros',180]].forEach(([i,c,v])=>add(pes[i].cpf,c,1,v,8));
-    this.store={metasPessoas:Object.fromEntries(pes.map(p=>[p.id,p])),metasPlano:{['l1_'+m]:{escopo:'l1',mes:m,categorias:cats,metas,extra:{valor:200},sabado:.5,auto:{[pes[1].cpf]:{aparelhos:4,faturamento:4990},[pes[2].cpf]:{aparelhos:3,faturamento:3600}}},['l1_'+pm]:{escopo:'l1',mes:pm,auto:{[pes[1].cpf]:{aparelhos:3,faturamento:3200}}}},metasLanc:Object.fromEntries(lanc.map(x=>[x.id,x])),lojas:{l1:{nome:'Loja Centro'},l2:{nome:'Loja Shopping'}}}; },
+    this.store={metasPessoas:Object.fromEntries(pes.map(p=>[p.id,p])),metasPlano:{['l1_'+m]:{escopo:'l1',mes:m,categorias:cats,metas,extra:{valor:200},sabado:.5,auto:{[pes[1].cpf]:{aparelhos:4,faturamento:4990,capas:7,peliculas:9,acessorios:320},[pes[2].cpf]:{aparelhos:3,faturamento:3600,capas:4,peliculas:6,acessorios:180}},autoEm:ag},['l1_'+pm]:{escopo:'l1',mes:pm,auto:{[pes[1].cpf]:{aparelhos:3,faturamento:3200}}}},metasLanc:Object.fromEntries(lanc.map(x=>[x.id,x])),lojas:{l1:{nome:'Loja Centro'},l2:{nome:'Loja Shopping'}}}; },
   async get(c,id){ if(DEMO) return this.store[c]?.[id]?{id,...JSON.parse(JSON.stringify(this.store[c][id]))}:null; const s=await fb.m.getDoc(fb.m.doc(fb.db,c,id)); return s.exists()?{id:s.id,...s.data()}:null; },
   async set(c,id,d){ d={...d}; delete d.id; if(DEMO){ (this.store[c] ||= {})[id]={...(this.store[c][id]||{}),...JSON.parse(JSON.stringify(d))}; return; } await fb.m.setDoc(fb.m.doc(fb.db,c,id),d,{merge:true}); },
   async put(c,id,d){ d={...d}; delete d.id; if(DEMO){ (this.store[c] ||= {})[id]=JSON.parse(JSON.stringify(d)); return; } await fb.m.setDoc(fb.m.doc(fb.db,c,id),d); },
@@ -319,13 +224,15 @@ const D={ store:null,
   async list(c,w=[]){ if(DEMO) return Object.entries(this.store[c]||{}).map(([id,v])=>({id,...v})).filter(x=>w.every(([f,o,v])=>o==='=='?x[f]===v:o==='in'?v.includes(x[f]):true)); let q=fb.m.collection(fb.db,c); if(w.length) q=fb.m.query(q,...w.map(([f,o,v])=>fb.m.where(f,o,v))); return (await fb.m.getDocs(q)).docs.map(d=>({id:d.id,...d.data()})); }
 };
 async function fbInit(){ const base='https://www.gstatic.com/firebasejs/10.12.2/'; const [a,au,m]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
-  const app=a.initializeApp(CFGFB,'nexumcell-metas2'); fb={a,au,m,app,auth:au.getAuth(app),db:m.getFirestore(app)}; }
-async function api(corpo){ if(DEMO){ const p=Object.values(D.store.metasPessoas).find(x=>x.cpf===soD(corpo.cpf));
-    if(corpo.acao==='status') return p?{existe:true,ativado:!!(p.ativado&&p.uid),precisaTrocar:!p.senhaTrocada,nome:p.nome.split(' ')[0]}:{existe:false};
-    if(corpo.acao==='preparar'){ if(!p) throw new Error('CPF não cadastrado.'); p.ativado=true; p.uid=p.uid||'u'+p.cpf.slice(0,3); p.precisaTrocar=true; return {ok:true,senhaInicial:'123456'}; }
-    if(corpo.acao==='trocar'){ if(corpo.senha==='123456') throw new Error('Escolha uma senha diferente de 123456.'); p.senhaTrocada=true; p.precisaTrocar=false; return {ok:true}; } }
-  if(!SERV) throw new Error('Servidor não configurado.'); const hd={'Content-Type':'application/json'}; if(corpo.token){ hd.Authorization='Bearer '+corpo.token; delete corpo.token; }
-  const r=await fetch(SERV+'/api/metas',{method:'POST',headers:hd,body:JSON.stringify(corpo)}); const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.erro||'Erro '+r.status); return j; }
+  const app=a.initializeApp(CFGFB,'nexumcell-metas2'), dcApp=a.initializeApp(CFGDC,'datacon-metas');
+  fb={a,au,m,app,auth:au.getAuth(app),db:m.getFirestore(app),dcAuth:au.initializeAuth(dcApp,{persistence:au.inMemoryPersistence})}; }
+async function api(corpo){ if(!SERV) throw new Error('Servidor não configurado.');
+  const r=await fetch(SERV+'/api/metas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)}); const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.erro||'Erro '+r.status); return j; }
+// funções do servidor do DATACON (mesmo protocolo das "callable": {data} -> {result} | {error})
+async function dcChamar(nome,dados,token){ if(!SERV_DC) throw new Error('Servidor do DATACON não configurado (datacon-config.js).');
+  const hd={'Content-Type':'application/json'}; if(token) hd.Authorization='Bearer '+token;
+  let r; try{ r=await fetch(SERV_DC+'/'+nome,{method:'POST',headers:hd,body:JSON.stringify({data:dados})}); }catch(e){ throw new Error('Sem conexão com o DATACON. Confira a internet e tente de novo.'); }
+  const j=await r.json().catch(()=>({})); if(!r.ok||j.error) throw new Error(j.error?.message||'Erro '+r.status); return j.result; }
 
 /* ===== sessão ===== */
 const S={modo:'',me:null,escopo:'',escopos:[],cpf:'',mes:hojeISO().slice(0,7),tab:'painel',pessoa:'',filtroCat:''};
@@ -335,58 +242,51 @@ function diasUteis(m,sab){ const [y,mm]=m.split('-').map(Number), n=new Date(y,m
   for(let d=1;d<=n;d++){ const dt=new Date(y,mm-1,d), w=dt.getDay(), v=w===0?0:w===6?sab:1, iso=m+'-'+String(d).padStart(2,'0'); tot+=v; if(iso<=hj) pas+=v; }
   const diaAt=hj<ini?0:hj>fim?n:+hj.slice(8,10); return {tot,pas:Math.min(pas,tot),n,dia:diaAt}; }
 
-/* ===== login (um campo: CPF do funcionário ou e-mail do gerente/dono) ===== */
-let lgCpf='';
-function mostrarLogin(msg){ $('#app').hidden=true; $('#trocar').hidden=true; $('#login').hidden=false; $('#lMsg').textContent=msg||''; const be=$('#bEntrar'); if(be) be.disabled=false; const lp=$('#lPass'); if(lp) lp.value=''; }
-const emailLike=v=>/@/.test(v);
+/* ===== login: o mesmo do DATACON (CPF, matrícula ou e-mail e a senha do DATACON) ===== */
+function mostrarLogin(msg){ $('#app').hidden=true; $('#dc2fa').hidden=true; $('#login').hidden=false; $('#lMsg').textContent=msg||''; const be=$('#bEntrar'); if(be) be.disabled=false; const lp=$('#lPass'); if(lp) lp.value=''; }
+const emailLike=v=>/@/.test(v), ehMatricula=v=>/^M?\d{7,8}$/i.test(String(v).replace(/[\s.\-]/g,''));
+const msgDc=e=>{ const c=String(e?.code||''); if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)) return 'Login ou senha incorretos. Use o mesmo login e a mesma senha do DATACON.';
+  if(/user-disabled/.test(c)) return 'Acesso bloqueado no DATACON. Fale com o administrador da sua empresa.'; if(/too-many-requests/.test(c)) return 'Muitas tentativas. Espere alguns minutos e tente de novo.';
+  if(/network/.test(c)) return 'Sem conexão. Confira a internet.'; return e?.message||'Não foi possível entrar.'; };
 // olho da senha
 $('#bEye').onclick=()=>{ const i=$('#lPass'), v=i.type==='password'; i.type=v?'text':'password'; $('#bEye').innerHTML=v?SVG_EYE_ON:SVG_EYE_OFF2; i.focus(); };
-// o campo usuário aceita CPF (formata) ou e-mail (deixa como está)
-$('#lUser').addEventListener('input',e=>{ const v=e.target.value; if(emailLike(v)||/[a-zA-Z@]/.test(v)) return; const d=soD(v).slice(0,11); e.target.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'); });
+// o campo aceita CPF (formata quando passa de 8 números), matrícula (7 ou 8 números, com ou sem M) ou e-mail
+$('#lUser').addEventListener('input',e=>{ const v=e.target.value; if(emailLike(v)||/[a-zA-Z@]/.test(v)) return; const d=soD(v).slice(0,11); e.target.value=d.length<9?d:d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2'); });
 $('#fLogin').onsubmit=e=>{ e.preventDefault(); $('#bEntrar').click(); };
+// depois da senha (e do código, se pedir): o servidor da NexumCell confere o login do DATACON e libera o Minhas Metas
+async function liberarNoMetas(){ const tk=await fb.dcAuth.currentUser.getIdToken(true), r=await api({acao:'datacon',idToken:tk});
+  if(r.precisa2fa){ $('#login').hidden=true; $('#dc2fa').hidden=false; $('#dcCod').value=''; $('#dcMsg').textContent=''; setTimeout(()=>$('#dcCod').focus(),50); return false; }
+  await fb.au.signInWithCustomToken(fb.auth,r.token); fb.au.signOut(fb.dcAuth).catch(()=>{}); return true; }
 $('#bEntrar').onclick=async()=>{ const raw=$('#lUser').value.trim(), senha=$('#lPass').value; $('#lMsg').textContent='';
-  if(!raw||!senha) return $('#lMsg').textContent='Preencha usuário e senha.';
+  if(!raw||!senha) return $('#lMsg').textContent='Preencha o login e a senha do DATACON.';
   const b=$('#bEntrar'); b.disabled=true;
   try{
-    if(emailLike(raw)){ // gerente ou dono, pelo e-mail do sistema
-      if(DEMO){ const dono=/dono|wevellen/i.test(raw); await iniciarGestor({uid:'g1',nome:dono?'Wevellen':'Isabela Moura',role:dono?'DONO':'GERENTE',lojaId:'l1'}); }
-      else await fb.au.signInWithEmailAndPassword(fb.auth,raw.toLowerCase(),senha);
-    } else { // funcionário, pelo CPF
-      const c=soD(raw); if(!cpfOk(c)) throw new Error('Digite um CPF válido ou o seu e-mail.');
-      lgCpf=c; const r=await api({acao:'status',cpf:c});
-      if(!r.existe) throw new Error('Este CPF não está cadastrado nas metas. Peça ao seu gerente para cadastrar você.');
-      if(!r.ativado){ // 1º acesso: garante o login com a senha inicial e entra
-        if(senha!=='123456'){ b.disabled=false; return $('#lMsg').textContent='Primeiro acesso: a senha é 123456. Depois o app pede para você trocar.'; }
-        await api({acao:'preparar',cpf:c});
-        if(DEMO){ return abrirTrocaSenha(c); }
-        await fb.au.signInWithEmailAndPassword(fb.auth,`${c}@metas.nexumcell.app`,'123456');
-      } else {
-        if(DEMO){ if(r.precisaTrocar&&senha==='123456') return abrirTrocaSenha(c); return iniciarFunc(c); }
-        await fb.au.signInWithEmailAndPassword(fb.auth,`${c}@metas.nexumcell.app`,senha);
-      }
-    }
-  }catch(er){ const m=er.code||er.message||''; $('#lMsg').textContent=/invalid|wrong|credential|password/i.test(m)?'Usuário ou senha incorretos. No primeiro acesso a senha é 123456.':er.message; }
+    if(DEMO){ if(emailLike(raw)){ const dono=/dono|wevellen/i.test(raw); await iniciarGestor({uid:'g1',nome:dono?'Wevellen':'Isabela Moura',role:dono?'DONO':'GERENTE',lojaId:'l1'}); }
+      else { const c=soD(raw), p=Object.values(D.store.metasPessoas).find(x=>x.cpf===c||x.matricula===c); if(!p) throw new Error('Login não encontrado na demonstração.'); iniciarFunc(p.cpf); } b.disabled=false; return; }
+    if(emailLike(raw)){ try{ await fb.au.signInWithEmailAndPassword(fb.dcAuth,raw.toLowerCase(),senha); }catch(er){ throw new Error(msgDc(er)); } }
+    else if(ehMatricula(raw)){ const r=await dcChamar('entrarComMatricula',{matricula:raw,senha,chaveWeb:CFGDC.apiKey,portal:'metas'}); await fb.au.signInWithCustomToken(fb.dcAuth,r.token); }
+    else { const c=soD(raw); if(!cpfOk(c)) throw new Error('Digite o CPF, a matrícula (7 números) ou o e-mail do DATACON.');
+      try{ await fb.au.signInWithEmailAndPassword(fb.dcAuth,`${c}@cpf.datacon.app`,senha); }catch(er){ throw new Error(msgDc(er)); } }
+    await liberarNoMetas();
+  }catch(er){ $('#lMsg').textContent=er.message||'Não foi possível entrar.'; fb?.dcAuth&&fb.au.signOut(fb.dcAuth).catch(()=>{}); }
   b.disabled=false; };
-// limpa autofill de texto estranho no primeiro campo (não some com o e-mail digitado)
-setTimeout(()=>{ const el=$('#lUser'); if(el&&!el.value) el.value=''; },300);
-
-/* ===== trocar senha (1º acesso) ===== */
-function abrirTrocaSenha(cpf){ lgCpf=cpf; $('#login').hidden=true; $('#app').hidden=true; $('#trocar').hidden=false; $('#tN1').value=''; $('#tN2').value=''; $('#tMsg').textContent=''; setTimeout(()=>$('#tN1').focus(),50); }
-$('#tSair').onclick=async()=>{ if(!DEMO){ try{ await fb.au.signOut(fb.auth); }catch(e){} } $('#trocar').hidden=true; mostrarLogin(); };
-$('#tOk').onclick=async()=>{ const n1=$('#tN1').value, n2=$('#tN2').value; $('#tMsg').textContent='';
-  if(n1.length<6) return $('#tMsg').textContent='A senha precisa ter pelo menos 6 caracteres.'; if(n1!==n2) return $('#tMsg').textContent='As senhas não são iguais.'; if(n1==='123456') return $('#tMsg').textContent='Escolha uma senha diferente de 123456.';
-  const b=$('#tOk'); b.disabled=true;
-  try{ if(DEMO){ await api({acao:'trocar',cpf:lgCpf,senha:n1}); $('#trocar').hidden=true; toast('Senha criada! Use ela nas próximas vezes.'); return iniciarFunc(lgCpf); }
-    const token=await fb.auth.currentUser.getIdToken(); await api({acao:'trocar',cpf:lgCpf,senha:n1,token});
-    await fb.au.signInWithEmailAndPassword(fb.auth,`${lgCpf}@metas.nexumcell.app`,n1); $('#trocar').hidden=true; toast('Senha criada! Use ela nas próximas vezes.'); }
-  catch(er){ $('#tMsg').textContent=er.message; b.disabled=false; } };
+// código do autenticador do DATACON
+$('#dcCod').addEventListener('input',e=>{ e.target.value=soD(e.target.value).slice(0,6); });
+$('#dcSair').onclick=()=>{ fb.au.signOut(fb.dcAuth).catch(()=>{}); mostrarLogin(); };
+$('#dcOk').onclick=async()=>{ const cod=$('#dcCod').value; $('#dcMsg').textContent=''; if(cod.length!==6) return $('#dcMsg').textContent='Digite os 6 números do código.';
+  const b=$('#dcOk'); b.disabled=true;
+  try{ await dcChamar('verificar2fa',{codigo:cod},await fb.dcAuth.currentUser.getIdToken()); if(await liberarNoMetas()) $('#dc2fa').hidden=true; else $('#dcMsg').textContent='O código não foi aceito. Tente o próximo código do aplicativo.'; }
+  catch(er){ $('#dcMsg').textContent=er.message; } b.disabled=false; };
+$('#dcCod').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#dcOk').click(); });
 $('#bSair').onclick=async()=>{ if(DEMO){ S.modo=''; return mostrarLogin(); } await fb.au.signOut(fb.auth); };
 
-async function iniciarFunc(cpf,ac){ const p=DEMO?Object.values(D.store.metasPessoas).find(x=>x.cpf===cpf):await D.get('metasPessoas',ac.pessoaId);
-  if(!p||p.ativo===false){ if(!DEMO) await fb.au.signOut(fb.auth); return mostrarLogin('O seu acesso às metas está desativado. Fale com o seu gerente.'); }
-  if(ehDc(p.escopo)&&p.cargo==='GERENTE'&&(DEMO||ac?.gestor)){ const e=DEMO?null:await D.get('metasEscopos',p.escopo).catch(()=>null);
-    Object.assign(S,{modo:'gestor',me:{uid:DEMO?'':fb.auth.currentUser.uid,nome:p.nome,role:'GERENTE',lojaId:p.escopo},cpf:p.cpf,escopos:[[p.escopo,e?.nome||'Minha loja']],escopo:p.escopo,pessoa:'',tab:'painel',dc:true}); return abrirApp(); }
-  Object.assign(S,{modo:'func',me:{nome:p.nome},cpf:p.cpf,escopo:p.escopo,escopos:[[p.escopo,'']],pessoa:p.cpf,tab:'painel',ger:p.cargo==='GERENTE'&&p.escopo!=='nexum'}); abrirApp(); }
+async function iniciarFunc(cpf,ac){ const p=DEMO?Object.values(D.store.metasPessoas).find(x=>x.cpf===cpf):(ac?.pessoaId?await D.get('metasPessoas',ac.pessoaId).catch(()=>null):null);
+  if(!p||p.ativo===false){ if(!DEMO) await fb.au.signOut(fb.auth); return mostrarLogin('Ainda não há metas para você. A equipe chega sozinha do DATACON: confira se o seu cadastro no DATACON tem CPF e loja, ou fale com o seu gerente.'); }
+  Object.assign(S,{modo:'func',me:{nome:p.nome},cpf:p.cpf,escopo:p.escopo,escopos:[[p.escopo,'']],pessoa:p.cpf,tab:'painel',ger:p.cargo==='GERENTE'&&p.escopo!=='nexum',dc:ehDc(p.escopo)}); abrirApp(); }
+// dono (administrador no DATACON) e gerente: configuram as metas das lojas deles
+async function iniciarGestorDc(u,ac){ const ids=(ac.escopos||[ac.escopo]).filter(Boolean);
+  const escs=await Promise.all(ids.map(async id=>{ const e=await D.get('metasEscopos',id).catch(()=>null); return [id,e?.lojaNome||e?.nome||id]; }));
+  Object.assign(S,{modo:'gestor',me:{uid:u.uid,nome:ac.nome||'',role:ac.papel==='DONO'?'DONO':'GERENTE'},cpf:ac.cpf||'',escopos:escs,escopo:escs[0][0],pessoa:'',tab:'painel',dc:true}); abrirApp(); }
 async function iniciarGestor(u){ const dono=u.role==='DONO';
   let escs=[]; if(dono){ escs=[['nexum','Equipe NexumCell']]; const ls=DEMO?Object.entries(D.store.lojas).map(([id,v])=>({id,...v})):await D.list('lojas').catch(()=>[]); ls.filter(l=>!l.encerrada).forEach(l=>escs.push([l.id,l.nome])); }
   else escs=[[u.lojaId,(DEMO?D.store.lojas[u.lojaId]?.nome:(await D.get('lojas',u.lojaId).catch(()=>null))?.nome)||'Minha loja']];
@@ -396,10 +296,9 @@ function abrirApp(){ $('#login').hidden=true; $('#app').hidden=false; $('#euNome
 /* ===== cálculo ===== */
 let C={};   // cache do mês
 async function carregar(){ const m=S.mes, pm=prevMes(m), e=S.escopo;
-  const [plano,planoAnt,pessoas,lanc,lancAnt]=await Promise.all([D.get('metasPlano',e+'_'+m).catch(()=>null),D.get('metasPlano',e+'_'+pm).catch(()=>null),
-    S.modo==='gestor'||S.ger?D.list('metasPessoas',[['escopo','==',e]]):Promise.resolve([{cpf:S.cpf,nome:S.me.nome,ativo:true}]),
-    D.list('metasLanc',S.modo==='gestor'||S.ger?[['escopo','==',e],['mes','==',m]]:[['escopo','==',e],['mes','==',m],['cpf','==',S.cpf]]),
-    D.list('metasLanc',S.modo==='gestor'||S.ger?[['escopo','==',e],['mes','==',pm]]:[['escopo','==',e],['mes','==',pm],['cpf','==',S.cpf]]).catch(()=>[])]);
+  // as vendas entram direto pelo DATACON (campo auto do plano): não há mais lançamento à mão
+  const [plano,planoAnt,pessoas]=await Promise.all([D.get('metasPlano',e+'_'+m).catch(()=>null),D.get('metasPlano',e+'_'+pm).catch(()=>null),
+    S.modo==='gestor'||S.ger?D.list('metasPessoas',[['escopo','==',e]]):Promise.resolve([{cpf:S.cpf,nome:S.me.nome,ativo:true}])]), lanc=[], lancAnt=[];
   const cats=(plano?.categorias?.length?plano.categorias:planoAnt?.categorias?.length?planoAnt.categorias:(e==='nexum'?PADRAO_NEXUM:ehDc(e)?PADRAO_DC:PADRAO_LOJA)).map((c,i)=>({bonus:[],...c,cor:c.cor||CORES[i%CORES.length]}));
   C={plano:plano||{},planoAnt:planoAnt||{},cats,pessoas:pessoas.filter(p=>p.ativo!==false).sort((a,b)=>String(a.nome).localeCompare(b.nome)),lanc,lancAnt,du:diasUteis(m,plano?.sabado??planoAnt?.sabado??.5),metas:plano?.metas||{},extra:plano?.extra||planoAnt?.extra||{}}; }
 const ehGer=cpf=>S.escopo!=='nexum'&&C.pessoas.find(p=>p.cpf===cpf)?.cargo==='GERENTE';
@@ -424,14 +323,14 @@ const valFmt=(cat,v)=>cat.tipo==='rs'?brl(v):num(Math.round(v*10)/10);
 function anel(p,cor,tam=64,txt){ const r=tam/2-6, c=2*Math.PI*r, f=Math.max(0,Math.min(1,p/100)); return `<div class="ring" style="--c:${cor};width:${tam}px;height:${tam}px"><svg viewBox="0 0 ${tam} ${tam}" style="width:${tam}px;height:${tam}px"><circle cx="${tam/2}" cy="${tam/2}" r="${r}" fill="none" stroke="${cor}22" stroke-width="${tam>100?14:6}"/><circle cx="${tam/2}" cy="${tam/2}" r="${r}" fill="none" stroke="${cor}" stroke-width="${tam>100?14:6}" stroke-linecap="round" stroke-dasharray="${c*f} ${c}"/></svg><b>${txt??Math.round(p)+'%'}</b></div>`; }
 
 /* ===== telas ===== */
-const ABAS_G=[['painel','Painel'],['bonus','Bônus'],['lanc','Lançamentos'],['equipe','Equipe'],['config','Metas e bônus'],['link','Link da equipe']];
-const ABAS_F=[['painel','Meu painel'],['bonus','Meu bônus'],['lanc','Lançar venda']];
+const ABAS_G=[['painel','Painel'],['bonus','Bônus'],['equipe','Equipe'],['config','Metas e bônus'],['link','Link da equipe']];
+const ABAS_F=[['painel','Meu painel'],['bonus','Meu bônus']];
 async function render(){ const abas=S.modo==='gestor'?ABAS_G:ABAS_F;
   $('#nav').innerHTML=abas.map(([k,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${n}</button>`).join(''); $$('#nav [data-tab]').forEach(b=>b.onclick=()=>{ S.tab=b.dataset.tab; render(); });
   $('#view').innerHTML='<div class="vazio"><span class="spin" style="border-color:#C9D4EE;border-top-color:var(--pri)"></span></div>';
-  try{ await carregar(); ({painel:vPainel,bonus:vBonus,lanc:vLanc,equipe:vEquipe,config:vConfig,link:vLink})[S.tab](); }
+  try{ await carregar(); (({painel:vPainel,bonus:vBonus,equipe:vEquipe,config:vConfig,link:vLink})[S.tab]||vPainel)(); }
   catch(e){ console.error(e); const perm=/permission|insufficient/i.test(e.message||''); $('#view').innerHTML=`<div class="card vazio">${perm?'Sem permissão para ler as metas. As regras do Firestore precisam ser publicadas (firestore.rules) no Firebase.':'Não foi possível carregar: '+esc(e.message)}</div>`; } }
-function cab(t,s){ return `<div class="hd"><div><h1>${t}</h1><p>${s}</p><div class="chips"><span class="chip">Dia <b>${C.du.dia}</b> / ${C.du.n}</span><span class="chip du">D.U. <b>${num(C.du.pas)}</b> / ${num(C.du.tot)}</span><span class="chip">${esc(mesNome(S.mes))}</span></div></div></div>`; }
+function cab(t,s){ const at=+C.plano.autoEm; return `<div class="hd"><div><h1>${t}</h1><p>${s}</p><div class="chips"><span class="chip">Dia <b>${C.du.dia}</b> / ${C.du.n}</span><span class="chip du">D.U. <b>${num(C.du.pas)}</b> / ${num(C.du.tot)}</span><span class="chip">${esc(mesNome(S.mes))}</span>${at?`<span class="chip" title="As vendas entram direto pelo DATACON">${ICONE.sinc}Vendas do DATACON às <b>${new Date(at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</b>${new Date(at).toDateString()!==new Date().toDateString()?' de '+new Date(at).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''}</span>`:''}</div></div></div>`; }
 function filtros(comPessoa=true){ const ehG=S.modo==='gestor';
   return `<div class="filtros"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#667085" stroke-width="2"><path d="M3 5h18l-7 8v6l-4 2v-8z"/></svg>
     <input type="month" id="fMes" value="${S.mes}">${ehG&&S.escopos.length>1?`<select id="fEsc">${S.escopos.map(([k,n])=>`<option value="${k}" ${k===S.escopo?'selected':''}>${esc(n)}</option>`).join('')}</select>`:''}
@@ -444,14 +343,14 @@ function vPainel(){ const cpfs=cpfsSel(), ind=C.cats.map(c=>indicador(c,cpfs)), 
   $('#view').innerHTML=cab(esc(nome),S.modo==='func'?'Quanto você já fez, quanto falta e a tendência até o fim do mês':'Central de comando da equipe, em tempo real')+filtros()+
    (C.pessoas.length||S.modo==='func'?`<div class="grid">${ind.map(x=>{ const c=corPct(x.tp), cb=corPct(x.at), up=x.mom==null?'eq':x.mom>=0?'up':'dn';
     return `<div class="kc" style="--c:${c}"><div class="t">${esc(x.cat.nome)}</div><div class="mid"><div>${anel(x.tp,c)}<small style="display:block;text-align:center;font-size:9.5px;font-weight:700;color:#667085;letter-spacing:.06em;margin-top:3px">TENDÊNCIA</small></div>
-      <div class="mom"><span class="${up}">${x.mom==null?'— MoM sem base':(x.mom>=0?'↗':'↘')+' MoM '+(x.mom>=0?'+':'')+Math.round(x.mom)+'%'}</span><span class="eq">${FONTES_CRM.includes(x.cat.fonte)?'Do CRM':x.cat.fonte!=='manual'?'Do sistema':'Lançado'}</span></div></div>
+      <div class="mom"><span class="${up}">${x.mom==null?'— MoM sem base':(x.mom>=0?'↗':'↘')+' MoM '+(x.mom>=0?'+':'')+Math.round(x.mom)+'%'}</span><span class="eq">${FONTES_CRM.includes(x.cat.fonte)?'Do CRM':x.cat.fonte==='manual'?'Sem fonte':S.dc?'Do DATACON':'Do sistema'}</span></div></div>
       <div class="tr">TEND. REAL.</div><div class="trv">${valFmt(x.cat,x.tend)}</div>
       <div class="ft" style="--c:${cb}"><div class="bar"><i><s style="width:${Math.min(100,x.at)}%"></s></i><b>${pct(x.at)}</b></div>
         <div class="kv"><span>REALIZADO</span><b>${valFmt(x.cat,x.real)}</b></div><div class="kv m"><span>META</span><b>${x.meta?valFmt(x.cat,x.meta):'sem meta'}</b></div></div></div>`; }).join('')}</div>
    <div class="sec"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1F5FE8" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Matriz de Performance por Categoria</div>
-   <div class="tw"><table><tr><th>Categoria</th><th>Realizado</th><th>Meta</th><th>% Ating.</th><th>Tend. %</th><th>Tend. real.</th><th>MoM</th><th>Gap</th><th>Nec. diária</th><th>Lançamentos</th></tr>
-   ${ind.map(x=>`<tr><td class="cat">${esc(x.cat.nome)}</td><td><b>${valFmt(x.cat,x.real)}</b></td><td style="color:#98A2B3">${valFmt(x.cat,x.meta)}</td><td><span class="${x.at>=100?'ok':x.at>=80?'w':'bad'}">${pct(x.at)}</span></td><td><span class="${x.tp>=100?'ok':x.tp>=80?'w':'bad'}">${pct(x.tp)}</span></td><td><b>${valFmt(x.cat,x.tend)}</b></td><td>${x.mom==null?'—':`<span class="${x.mom>=0?'ok':'bad'}">${x.mom>=0?'+':''}${num(x.mom)}%</span>`}</td><td>${x.gap>0?valFmt(x.cat,x.gap):'<span class="ok">✓</span>'}</td><td>${x.gap>0?valFmt(x.cat,x.nec):'<span class="ok">✓</span>'}</td><td>${x.cat.fonte==='manual'?x.qtd:'—'}</td></tr>`).join('')}</table></div>`
-   :`<div class="card vazio">Ninguém cadastrado ainda. Vá em <b>Equipe</b> e cadastre os funcionários com nome e CPF.</div>`);
+   <div class="tw"><table><tr><th>Categoria</th><th>Realizado</th><th>Meta</th><th>% Ating.</th><th>Tend. %</th><th>Tend. real.</th><th>MoM</th><th>Gap</th><th>Nec. diária</th></tr>
+   ${ind.map(x=>`<tr><td class="cat">${esc(x.cat.nome)}</td><td><b>${valFmt(x.cat,x.real)}</b></td><td style="color:#98A2B3">${valFmt(x.cat,x.meta)}</td><td><span class="${x.at>=100?'ok':x.at>=80?'w':'bad'}">${pct(x.at)}</span></td><td><span class="${x.tp>=100?'ok':x.tp>=80?'w':'bad'}">${pct(x.tp)}</span></td><td><b>${valFmt(x.cat,x.tend)}</b></td><td>${x.mom==null?'—':`<span class="${x.mom>=0?'ok':'bad'}">${x.mom>=0?'+':''}${num(x.mom)}%</span>`}</td><td>${x.gap>0?valFmt(x.cat,x.gap):'<span class="ok">✓</span>'}</td><td>${x.gap>0?valFmt(x.cat,x.nec):'<span class="ok">✓</span>'}</td></tr>`).join('')}</table></div>`
+   :`<div class="card vazio">A equipe desta loja ainda não chegou do DATACON. Os vendedores e gerentes da loja no DATACON aparecem aqui sozinhos.</div>`);
   ligarFiltros(); }
 
 function vBonus(){ const lista=S.modo==='func'?[{cpf:S.cpf,nome:S.me.nome}]:(S.pessoa?C.pessoas.filter(p=>p.cpf===S.pessoa):C.pessoas);
@@ -472,61 +371,30 @@ function vBonus(){ const lista=S.modo==='func'?[{cpf:S.cpf,nome:S.me.nome}]:(S.p
    <p style="color:var(--mut);font-size:12.5px;margin-top:10px">O bônus de cada categoria usa a maior faixa atingida (ex.: 80%, 100%, 120% da meta). "Atual" é com o que já foi feito; o valor grande é a projeção se o ritmo continuar.</p>`;
   ligarFiltros(); }
 
-function vLanc(){ const ehG=S.modo==='gestor', man=C.cats.filter(c=>c.fonte==='manual'), l=[...C.lanc].filter(x=>!S.pessoa||x.cpf===S.pessoa).sort((a,b)=>String(b.data).localeCompare(a.data)||(b.em||0)-(a.em||0));
-  const nomeDe=c=>C.pessoas.find(p=>p.cpf===c)?.nome||fmtCpf(c), catDe=id=>C.cats.find(c=>c.id===id);
-  $('#view').innerHTML=cab(ehG?'Lançamentos':'Lançar venda','Cada venda de película, capa, acessório, seguro (ou o que estiver nas metas) entra aqui')+filtros()+
-   `<div class="card" style="margin-bottom:16px"><h3 style="margin:0 0 12px;font-size:16px">Nova venda</h3>${man.length?`<div class="g3">${ehG?`<label>Funcionário<select id="nPes">${C.pessoas.map(p=>`<option value="${p.cpf}">${esc(p.nome)}</option>`).join('')}</select></label>`:''}
-     <label>Categoria<select id="nCat">${man.map(c=>`<option value="${c.id}">${esc(c.nome)}</option>`).join('')}</select></label><label>Data<input id="nData" type="date" value="${hojeISO()}"></label>
-     <label>Quantidade<input id="nQtd" type="number" min="1" step="1" value="1"></label><label>Valor total (R$)<input id="nVal" type="number" min="0" step="0.01" placeholder="0,00"></label><label>Observação<input id="nObs" maxlength="120" placeholder="Opcional: cliente, nº da venda"></label></div>
-     <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn pri" id="nOk">Lançar</button></div>`:'<p style="color:var(--mut);margin:0">Todas as categorias são contadas pelo sistema. Não há nada para lançar.</p>'}</div>
-   <div class="tw"><table><tr><th>Data</th>${ehG?'<th>Funcionário</th>':''}<th>Categoria</th><th>Qtd</th><th>Valor</th><th>Obs.</th><th>Lançado por</th><th></th></tr>
-   ${l.map(x=>`<tr><td>${String(x.data).split('-').reverse().join('/')}</td>${ehG?`<td style="text-align:left">${esc(nomeDe(x.cpf))}</td>`:''}<td style="text-align:left">${esc(catDe(x.cat)?.nome||x.cat)}</td><td>${num(x.qtd)}</td><td>${brl2(x.valor)}</td><td style="text-align:left;white-space:normal;max-width:220px">${esc(x.obs||'')}</td><td style="text-align:left">${esc(x.por||'')}</td><td>${ehG||x.porUid===(DEMO?'':fb?.auth.currentUser?.uid)?`<button class="btn sm" data-del="${x.id}">Excluir</button>`:''}</td></tr>`).join('')||`<tr><td colspan="8" class="vazio">Nada lançado neste mês.</td></tr>`}</table></div>`;
-  ligarFiltros();
-  $('#nOk')&&($('#nOk').onclick=async()=>{ const cat=catDe($('#nCat').value), q=+$('#nQtd').value||0, v=+$('#nVal').value||0, d=$('#nData').value; if(!d||!d.startsWith(S.mes)) return toast('Escolha uma data dentro do mês selecionado','err');
-    if(cat.tipo==='rs'&&!(v>0)) return toast('Informe o valor','err'); if(cat.tipo==='qtd'&&!(q>0)) return toast('Informe a quantidade','err');
-    const cpf=ehG?$('#nPes').value:S.cpf; await D.add('metasLanc',{escopo:S.escopo,mes:S.mes,cpf,cat:cat.id,qtd:q,valor:v,data:d,obs:$('#nObs').value.trim(),por:S.me.nome,porUid:DEMO?'':fb.auth.currentUser.uid,em:Date.now()}); toast('Venda lançada'); render(); });
-  $$('[data-del]').forEach(b=>b.onclick=async()=>{ if(!confirm('Excluir este lançamento?')) return; await D.del('metasLanc',b.dataset.del); toast('Excluído'); render(); }); }
-
-function vEquipe(){ const todas=null;
+function vEquipe(){
   D.list('metasPessoas',[['escopo','==',S.escopo]]).then(ps=>{ ps.sort((a,b)=>(a.ativo===false)-(b.ativo===false)||String(a.nome).localeCompare(b.nome));
-    $('#view').innerHTML=`<div class="hd"><div><h1>Equipe</h1><p>Quem tem metas ${S.escopo==='nexum'?'na equipe NexumCell (financeiro, suporte, vendedores internos e gerentes)':'nesta loja'}. Cada pessoa entra com o CPF e a senha inicial <b>123456</b>, e no primeiro acesso o app pede para trocar a senha.</p></div><button class="btn pri" id="eNovo">+ Cadastrar pessoa</button></div>${filtros(false)}
-     <div class="tw"><table><tr><th>Nome</th><th>CPF</th><th>Cargo</th><th>Nascimento</th><th>Acesso</th><th></th></tr>
-     ${ps.map(p=>`<tr style="${p.ativo===false?'opacity:.55':''}"><td><b>${esc(p.nome)}</b>${p.vendedorUid?'<br><span style="font-size:11.5px;color:var(--mut)">vendas do sistema contam sozinhas</span>':''}</td><td>${fmtCpf(p.cpf)}</td><td style="text-align:left">${esc(CARGOS[p.cargo]||p.cargo||'')}</td><td>${p.nasc?p.nasc.split('-').reverse().join('/'):'—'}</td>
-       <td>${p.ativo===false?'<span class="pill p-g">Desativado</span>':p.ativado&&p.uid?'<span class="pill p-ok">Senha criada</span>':'<span class="pill p-w">Aguardando 1º acesso</span>'}</td>
-       <td><div class="row" style="justify-content:flex-end;gap:6px"><button class="btn sm" data-ed="${p.id}">Editar</button>${p.ativo!==false&&p.ativado?`<button class="btn sm" data-reset="${p.id}">Novo 1º acesso</button>`:''}<button class="btn sm" data-tg="${p.id}">${p.ativo===false?'Reativar':'Desativar'}</button>${p.ativo!==false?`<a class="btn sm pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(`Olá, ${String(p.nome).split(' ')[0]}! As suas metas e o seu bônus estão no app Metas & Bônus da NexumCell: ${URL_APP}\nEntre com o seu CPF. No primeiro acesso, use a senha 123456 e o app pede para você criar a sua senha.`)}">Enviar link</a>`:''}</div></td></tr>`).join('')||'<tr><td colspan="6" class="vazio">Ninguém cadastrado ainda.</td></tr>'}</table></div>`;
-    ligarFiltros(); $('#eNovo').onclick=()=>editarPessoa(null);
-    $$('[data-ed]').forEach(b=>b.onclick=()=>editarPessoa(ps.find(p=>p.id===b.dataset.ed)));
-    $$('[data-tg]').forEach(b=>b.onclick=async()=>{ const p=ps.find(x=>x.id===b.dataset.tg); await D.set('metasPessoas',p.id,{ativo:p.ativo===false,atualizadoEm:Date.now()}); toast(p.ativo===false?'Reativado':'Desativado: não entra mais no app'); render(); });
-    $$('[data-reset]').forEach(b=>b.onclick=async()=>{ const p=ps.find(x=>x.id===b.dataset.reset); if(!confirm(`Liberar um novo primeiro acesso para ${p.nome}? A senha volta a ser 123456 e ele cria uma senha nova ao entrar.`)) return; await D.set('metasPessoas',p.id,{ativado:false,atualizadoEm:Date.now()}); toast('Pronto: a senha voltou a ser 123456. Ele cria uma nova ao entrar.'); render(); });
-  }).catch(e=>$('#view').innerHTML=`<div class="card vazio">${esc(e.message)}</div>`); }
-async function editarPessoa(p){ const novo=!p; let vend=[];
-  let crmU=[]; if(S.escopo==='nexum') crmU=DEMO?[{id:'u_sup',nome:'Sara Suporte',role:'SUPORTE'},{id:'u_fin',nome:'Fernanda Financeiro',role:'FINANCEIRO'}]:(await D.list('users',[['role','in',['SUPORTE','FINANCEIRO','COMERCIAL','GERENTE']]]).catch(()=>[])).filter(u=>!u.lojaId||u.role!=='GERENTE');
-  if(S.escopo!=='nexum'&&!DEMO) vend=(await D.list('users',[['lojaId','==',S.escopo]]).catch(()=>[])).filter(u=>['VENDEDOR','GERENTE'].includes(u.role)); if(DEMO) vend=[{id:'v1',nome:'adriana da silva'},{id:'v2',nome:'nadia mohamed'},{id:'v3',nome:'bruno lins'}];
-  modal(novo?'Cadastrar pessoa':'Editar pessoa',`<div class="g2"><label>Nome completo<input id="eNome" value="${esc(p?.nome||'')}" maxlength="80"></label><label>CPF<input id="eCpf" inputmode="numeric" value="${p?fmtCpf(p.cpf):''}" ${novo?'':'disabled'} maxlength="14"></label>
-    <label>Data de nascimento (opcional)<input id="eNasc" type="date" value="${esc(p?.nasc||'')}"></label><label>Cargo<select id="eCargo">${Object.entries(CARGOS).filter(([k])=>S.escopo==='nexum'||['VENDEDOR','GERENTE','OUTRO'].includes(k)).map(([k,n])=>`<option value="${k}" ${p?.cargo===k?'selected':''}>${n}</option>`).join('')}</select></label>
-    ${S.escopo!=='nexum'?`<label style="grid-column:1/-1">Vendas do sistema (opcional)<select id="eVend"><option value="">Não ligar</option>${vend.map(u=>`<option value="${u.id}" ${p?.vendedorUid===u.id?'selected':''}>${esc(u.nome)}</option>`).join('')}</select><span style="font-weight:400;font-size:12px">Ligando ao login do vendedor no sistema, os aparelhos vendidos e o faturamento contam sozinhos.</span></label>`:`<label style="grid-column:1/-1">Usuário do CRM (opcional)<select id="eCrm"><option value="">Não ligar</option>${crmU.map(u=>`<option value="${u.id}" ${p?.usuarioUid===u.id?'selected':''}>${esc(u.nome)} · ${esc(CARGOS[u.role]||u.role)}</option>`).join('')}</select><span style="font-weight:400;font-size:12px">Ligando ao usuário do CRM, a nota média de satisfação, as avaliações boas e os atendimentos finalizados contam sozinhos.</span></label>`}</div>
-    <p style="color:var(--mut);font-size:12.5px;margin:12px 0 0">A pessoa entra com o CPF e a senha inicial <b>123456</b>; no primeiro acesso o app pede para ela trocar por uma senha só dela.</p>`,
-    async()=>{ const nome=$('#eNome').value.trim(), cpf=soD($('#eCpf').value), nasc=$('#eNasc').value; if(nome.length<3) throw new Error('Informe o nome'); if(!cpfOk(cpf)) throw new Error('CPF inválido');
-      const id=S.escopo+'_'+cpf; if(novo&&await D.get('metasPessoas',id).catch(()=>null)) throw new Error('Este CPF já está cadastrado');
-      const d={escopo:S.escopo,cpf,nome,nasc,cargo:$('#eCargo').value,vendedorUid:$('#eVend')?.value||'',usuarioUid:$('#eCrm')?.value||'',ativo:true,atualizadoEm:Date.now(),...(novo?{criadoEm:Date.now(),criadoPor:S.me.nome,ativado:false,uid:''}:{})};
-      await D.set('metasPessoas',id,d); toast(novo?'Cadastrado. Envie o link pelo botão "Enviar link".':'Salvo'); render(); }); }
+    $('#view').innerHTML=`<div class="hd"><div><h1>Equipe</h1><p>A equipe vem direto do DATACON: os vendedores e gerentes desta loja no DATACON aparecem aqui sozinhos. Para incluir, tirar ou mudar alguém de loja, faça no DATACON. Cada pessoa entra no app com o mesmo login e a mesma senha do DATACON.</p></div></div>${filtros(false)}
+     <div class="tw"><table><tr><th>Nome</th><th>CPF</th><th>Cargo</th><th>Situação</th></tr>
+     ${ps.map(p=>`<tr style="${p.ativo===false?'opacity:.55':''}"><td><b>${esc(p.nome)}</b></td><td>${fmtCpf(p.cpf)}</td><td style="text-align:left">${esc(CARGOS[p.cargo]||p.cargo||'')}</td>
+       <td>${p.ativo===false?'<span class="pill p-g">Saiu da loja no DATACON</span>':'<span class="pill p-ok">Ativo no DATACON</span>'}</td></tr>`).join('')||'<tr><td colspan="4" class="vazio">A equipe desta loja ainda não chegou do DATACON.</td></tr>'}</table></div>`;
+    ligarFiltros(); }).catch(e=>$('#view').innerHTML=`<div class="card vazio">${esc(e.message)}</div>`); }
 
 function vConfig(){ const pl=C.plano, cats=JSON.parse(JSON.stringify(C.cats)), metas=JSON.parse(JSON.stringify(C.metas)), extra={...C.extra}; let sab=pl.sabado??C.planoAnt.sabado??.5;
   const desenha=()=>{ $('#view').innerHTML=`<div class="hd"><div><h1>Metas e bônus</h1><p>Do jeito que você quiser: crie as categorias, a meta de cada pessoa e quanto cada uma ganha ao bater. Vale para ${esc(mesNome(S.mes))}.</p></div><div class="row"><button class="btn" id="cCopiar">Copiar do mês anterior</button><button class="btn pri" id="cSalvar">Salvar metas</button></div></div>${filtros(false)}
     <div class="card"><h3 style="margin:0 0 4px;font-size:16px">1. Categorias e bônus</h3><p style="color:var(--mut);margin:0 0 12px;font-size:13px">Bônus por faixa: ao chegar em X% da meta, ganha R$ Y (vale a maior faixa atingida).</p>
       ${cats.map((c,i)=>`<div class="cfg-cat" data-i="${i}"><label>Nome<input data-k="nome" value="${esc(c.nome)}" maxlength="30"></label><label>Medida<select data-k="tipo"><option value="qtd" ${c.tipo==='qtd'?'selected':''}>Quantidade</option><option value="rs" ${c.tipo==='rs'?'selected':''}>Valor (R$)</option></select></label>
-        <label>Como conta<select data-k="fonte">${Object.entries(FONTES).filter(([k])=>k==='manual'||(S.escopo==='nexum'?FONTES_CRM.includes(k):!FONTES_CRM.includes(k)&&(ehDc(S.escopo)||!FONTES_DC.includes(k)))).map(([k,n])=>`<option value="${k}" ${c.fonte===k?'selected':''}>${n}</option>`).join('')}</select></label><button class="btn sm" data-rm="${i}" title="Tirar">Tirar</button>
+        <label>Como conta<select data-k="fonte">${Object.entries(FONTES).filter(([k])=>k!=='manual'&&(S.escopo==='nexum'?FONTES_CRM.includes(k):!FONTES_CRM.includes(k)&&(ehDc(S.escopo)||!FONTES_DC.includes(k)))).map(([k,n])=>`<option value="${k}" ${c.fonte===k?'selected':''}>${n}</option>`).join('')}</select></label><button class="btn sm" data-rm="${i}" title="Tirar">Tirar</button>
         <div class="fx" style="grid-column:1/-1">Bônus:${[0,1,2].map(j=>{ const f=(c.bonus||[])[j]||{pct:[80,100,120][j],valor:''}; return ` ao chegar em <input data-b="${j}" data-bk="pct" type="number" value="${f.pct}" min="1" max="300">% ganha R$ <input data-b="${j}" data-bk="valor" type="number" value="${f.valor}" min="0" step="1">`; }).join(' ·')}</div></div>`).join('')}
       <button class="btn sm" id="cAdd">+ Categoria</button>
       <div class="g3" style="margin-top:14px"><label>Bônus extra para quem bater TODAS as metas (R$)<input id="cExtra" type="number" min="0" value="${+extra.valor||''}"></label><label>Sábado conta como<select id="cSab"><option value="1" ${sab==1?'selected':''}>Dia inteiro</option><option value=".5" ${sab==.5?'selected':''}>Meio dia</option><option value="0" ${sab==0?'selected':''}>Não conta</option></select></label></div></div>
     <div class="card" style="margin-top:16px"><h3 style="margin:0 0 4px;font-size:16px">2. Meta de cada pessoa</h3><p style="color:var(--mut);margin:0 0 12px;font-size:13px">Preencha a linha "Todos" para aplicar o mesmo valor a toda a equipe. A meta do gerente é a soma das metas dos funcionários ativos e o realizado dele é o total da loja.</p>
       <div class="tw mtab"><table><tr><th>Pessoa</th>${cats.map(c=>`<th>${esc(c.nome)}${c.tipo==='rs'?' (R$)':''}</th>`).join('')}</tr>
       <tr style="background:#F8FAFF"><td><b>Todos</b></td>${cats.map(c=>`<td><input data-todos="${c.id}" type="number" min="0" placeholder="—"></td>`).join('')}</tr>
-      ${C.pessoas.map(p=>ehGer(p.cpf)?`<tr style="background:#FAFBFD"><td>${esc(p.nome)}<br><span style="font-size:11.5px;color:var(--mut)">Gerente: soma da equipe ativa</span></td>${cats.map(c=>`<td style="color:var(--pri);font-weight:700">${c.tipo==='rs'?brl(C.pessoas.filter(x=>!ehGer(x.cpf)).reduce((s,x)=>s+(+metas[x.cpf]?.[c.id]||0),0)):num(C.pessoas.filter(x=>!ehGer(x.cpf)).reduce((s,x)=>s+(+metas[x.cpf]?.[c.id]||0),0))}</td>`).join('')}</tr>`:`<tr><td>${esc(p.nome)}</td>${cats.map(c=>`<td><input data-m="${p.cpf}" data-c="${c.id}" type="number" min="0" value="${metas[p.cpf]?.[c.id]??''}"></td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cats.length+1}" class="vazio">Cadastre a equipe primeiro (aba Equipe).</td></tr>`}</table></div></div>`;
+      ${C.pessoas.map(p=>ehGer(p.cpf)?`<tr style="background:#FAFBFD"><td>${esc(p.nome)}<br><span style="font-size:11.5px;color:var(--mut)">Gerente: soma da equipe ativa</span></td>${cats.map(c=>`<td style="color:var(--pri);font-weight:700">${c.tipo==='rs'?brl(C.pessoas.filter(x=>!ehGer(x.cpf)).reduce((s,x)=>s+(+metas[x.cpf]?.[c.id]||0),0)):num(C.pessoas.filter(x=>!ehGer(x.cpf)).reduce((s,x)=>s+(+metas[x.cpf]?.[c.id]||0),0))}</td>`).join('')}</tr>`:`<tr><td>${esc(p.nome)}</td>${cats.map(c=>`<td><input data-m="${p.cpf}" data-c="${c.id}" type="number" min="0" value="${metas[p.cpf]?.[c.id]??''}"></td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cats.length+1}" class="vazio">A equipe desta loja ainda não chegou do DATACON.</td></tr>`}</table></div></div>`;
     ligarFiltros();
     const ler=()=>{ $$('.cfg-cat').forEach(el=>{ const c=cats[+el.dataset.i]; el.querySelectorAll('[data-k]').forEach(i=>c[i.dataset.k]=i.value); c.bonus=[0,1,2].map(j=>({pct:+el.querySelector(`[data-b="${j}"][data-bk="pct"]`).value||0,valor:+el.querySelector(`[data-b="${j}"][data-bk="valor"]`).value||0})).filter(f=>f.pct>0&&f.valor>0); });
       $$('[data-m]').forEach(i=>{ (metas[i.dataset.m] ||= {})[i.dataset.c]=i.value===''?null:+i.value; }); extra.valor=+$('#cExtra').value||0; sab=+$('#cSab').value; };
-    $('#cAdd').onclick=()=>{ ler(); cats.push({id:'c'+Date.now().toString(36),nome:'Nova categoria',tipo:'qtd',fonte:'manual',bonus:[],cor:CORES[cats.length%CORES.length]}); desenha(); };
+    $('#cAdd').onclick=()=>{ ler(); cats.push({id:'c'+Date.now().toString(36),nome:'Nova categoria',tipo:'qtd',fonte:'sis_qtd',bonus:[],cor:CORES[cats.length%CORES.length]}); desenha(); };
     $$('[data-rm]').forEach(b=>b.onclick=()=>{ ler(); if(!confirm('Tirar esta categoria das metas deste mês?')) return; cats.splice(+b.dataset.rm,1); desenha(); });
     $$('[data-todos]').forEach(i=>i.onchange=()=>{ $$(`[data-c="${i.dataset.todos}"]`).forEach(x=>x.value=i.value); ler(); desenha(); });
     $$('[data-m]').forEach(i=>i.onchange=()=>{ ler(); desenha(); });
@@ -536,10 +404,10 @@ function vConfig(){ const pl=C.plano, cats=JSON.parse(JSON.stringify(C.cats)), m
       catch(er){ toast(er.message,'err'); e.currentTarget.disabled=false; } }; };
   desenha(); }
 
-function vLink(){ const msg=`As suas metas e o seu bônus do mês estão no app ${S.dc?'Minhas Metas':'Metas & Bônus da NexumCell'}: ${URL_APP}\nEntre com o seu CPF. No primeiro acesso, use a senha 123456 e o app pede para você criar a sua senha.`;
-  $('#view').innerHTML=`<div class="hd"><div><h1>Link da equipe</h1><p>Mande este link para a equipe. Cada pessoa entra com o CPF que você cadastrou e a senha inicial <b>123456</b>, e troca a senha no primeiro acesso.</p></div></div>
+function vLink(){ const msg=`As suas metas e o seu bônus do mês estão no app Minhas Metas: ${URL_APP}\nEntre com o seu CPF, matrícula ou e-mail e a mesma senha do DATACON.`;
+  $('#view').innerHTML=`<div class="hd"><div><h1>Link da equipe</h1><p>Mande este link para a equipe. Cada pessoa entra com o mesmo login do DATACON (CPF, matrícula ou e-mail) e a mesma senha do DATACON.</p></div></div>
    <div class="card"><div class="row" style="gap:10px"><input readonly value="${esc(URL_APP)}" style="flex:1;min-width:240px"><button class="btn" id="lkC">Copiar link</button><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Mandar no WhatsApp</a></div>
-   <ol style="margin:18px 0 0;padding-left:20px;line-height:1.9;color:#344054"><li>Cadastre cada pessoa em <b>Equipe</b> com nome e CPF.</li><li>Defina as categorias, as metas e o bônus em <b>Metas e bônus</b>.</li><li>Mande o link. A pessoa entra com o CPF e a senha 123456, e cria a própria senha.</li><li>As vendas entram pelo <b>Lançamentos</b> (o funcionário também pode lançar as dele). Aparelhos do sistema contam sozinhos para quem está ligado a um vendedor.</li><li>Esqueceu a senha? Em Equipe, clique em <b>Novo 1º acesso</b>.</li></ol></div>`;
+   <ol style="margin:18px 0 0;padding-left:20px;line-height:1.9;color:#344054"><li>A equipe e as vendas chegam sozinhas do DATACON. Quem é vendedor ou gerente da loja no DATACON já aparece em <b>Equipe</b>.</li><li>Defina as categorias, as metas e o bônus do mês em <b>Metas e bônus</b>. Só o dono e o gerente fazem isso.</li><li>Mande o link. A pessoa entra com o login e a senha do DATACON.</li><li>Cada venda feita no DATACON entra nas metas em poucos minutos, sem lançar nada.</li><li>Esqueceu a senha? É a mesma do DATACON: o gerente ou o administrador da empresa manda um link de nova senha pelo DATACON.</li></ol></div>`;
   $('#lkC').onclick=()=>navigator.clipboard?.writeText(URL_APP).then(()=>toast('Link copiado')); }
 
 function modal(t,corpo,salvar){ const d=document.createElement('div'); d.className='modal'; d.innerHTML=`<div class="mb"><div class="mh"><h3>${t}</h3><button aria-label="Fechar">×</button></div><div class="mc">${corpo}<div class="lg-msg" id="mMsg"></div></div><div class="mf"><button class="btn" data-x>Cancelar</button><button class="btn pri" data-ok>Salvar</button></div></div>`;
@@ -563,15 +431,14 @@ if(!instalado()&&(ehIOS||/android/i.test(navigator.userAgent))) setTimeout(mostr
 /* ===== início ===== */
 (async()=>{
   if('serviceWorker' in navigator&&!DEMO) navigator.serviceWorker.register('sw.js').catch(()=>{});
-  if(DEMO){ D.demoInit(); return mostrarLogin('Demonstração — Funcionário: CPF 529.982.247-25 (senha 123456, pede troca no 1º acesso). Gerente/dono: digite um e-mail (ex.: dono@x.com ou gerente@x.com) e qualquer senha.'); }
+  if(DEMO){ D.demoInit(); return mostrarLogin('Demonstração. Funcionário: CPF 529.982.247-25 e qualquer senha. Gerente ou dono: digite um e-mail (ex.: dono@x.com ou gerente@x.com) e qualquer senha.'); }
   try{ await fbInit(); }catch(e){ return mostrarLogin('Sem conexão. Confira a internet e recarregue.'); }
   fb.au.onAuthStateChanged(fb.auth,async u=>{ if(!u) return mostrarLogin();
-    try{ const ac=await D.get('metasAcesso',u.uid).catch(()=>null);
-      if(ac){ const pes=await D.get('metasPessoas',ac.pessoaId).catch(()=>null); if(pes&&pes.precisaTrocar&&!pes.senhaTrocada) return abrirTrocaSenha(ac.cpf); return iniciarFunc(ac.cpf,ac); }
-      let p=await D.get('users',u.uid).catch(()=>null); const dono=DONO_EMAIL&&String(u.email||'').toLowerCase()===DONO_EMAIL; if(dono) p={...(p||{}),uid:u.uid,nome:p?.nome||'Wevellen',role:'DONO'};
-      if(!p||!['DONO','GERENTE'].includes(p.role)||p.ativo===false&&!dono){ await fb.au.signOut(fb.auth); return mostrarLogin('Este app é para funcionários (entrada pelo CPF), gerentes e o dono.'); }
-      if((dono||MFA_PERFIS.includes(p.role)) && !(await portaoMfa(u))) return;
-      await iniciarGestor({uid:u.uid,nome:p.nome,role:p.role,lojaId:p.lojaId||''}); }
+    try{ const ac=String(u.uid).startsWith('dc_')?await D.get('metasAcesso',u.uid).catch(()=>null):null;
+      if(!ac){ await fb.au.signOut(fb.auth); return mostrarLogin('Agora o Minhas Metas usa o login do DATACON: entre com o seu CPF, matrícula ou e-mail e a senha do DATACON.'); }
+      if(ac.ativo===false||!(ac.escopos||[ac.escopo]).filter(Boolean).length){ await fb.au.signOut(fb.auth); return mostrarLogin('O seu acesso foi tirado no DATACON. Fale com o administrador da sua empresa.'); }
+      if(ac.gestor) return iniciarGestorDc(u,ac);
+      return iniciarFunc(ac.cpf,ac); }
     catch(e){ mostrarLogin('Não foi possível entrar: '+e.message); } });
 })();
 

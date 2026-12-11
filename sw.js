@@ -1,6 +1,6 @@
 /* NexumCell Minhas Metas — funciona como app instalado. Sempre busca a versão nova; sem internet, usa a última salva. */
-const CACHE = 'nexumcell-metas-v13';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './nexumcell-config.js', './icon-192.png']).catch(() => {}))); });
+const CACHE = 'nexumcell-metas-v14';
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './nexumcell-config.js', './datacon-config.js', './icon-192.png']).catch(() => {}))); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
