@@ -158,9 +158,9 @@ td.cat{font-weight:700}td .ok{color:var(--pri);font-weight:700}td .bad{color:var
   </div>
   <div class="lg-r"><div class="lg-box">
     <div class="lg-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#0A1E5C"><rect x="8" y="40" width="9" height="14" rx="1.5"/><rect x="21" y="32" width="9" height="22" rx="1.5"/><rect x="34" y="24" width="9" height="30" rx="1.5"/><rect x="47" y="16" width="9" height="38" rx="1.5"/></g><path d="M9 33 L40 12" stroke="#0A1E5C" stroke-width="4" stroke-linecap="round"/><path d="M35 8 L46 8 L44 19 Z" fill="#0A1E5C"/></svg></div>
-    <h2>Bem-vindo ao<br>NEXUM <em>Metas</em></h2><p class="sub">Entre com o seu login e a sua senha do DATACON</p>
+    <h2>Bem-vindo ao<br>NEXUM <em>Metas</em></h2><p class="sub">Entre com o seu CPF, e-mail ou matrícula e a senha do DATACON</p>
     <form id="fLogin" autocomplete="off" novalidate>
-      <div class="inp"><span class="ic-l"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21.5c0-4.6 4-7.5 9-7.5s9 2.9 9 7.5z"/></svg></span><input id="lUser" name="nx-user-metas" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="CPF, matrícula ou e-mail" title="O mesmo login do DATACON: CPF, matrícula ou e-mail"></div>
+      <div class="inp"><span class="ic-l"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21.5c0-4.6 4-7.5 9-7.5s9 2.9 9 7.5z"/></svg></span><input id="lUser" name="nx-user-metas" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="CPF, e-mail ou matrícula" title="O mesmo login do DATACON: CPF, e-mail ou matrícula"></div>
       <div class="inp"><span class="ic-l"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A2.5 2.5 0 0 1 20 12.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-7A2.5 2.5 0 0 1 6.5 10zm2.4 0h5.2V7.5a2.6 2.6 0 0 0-5.2 0zM12 14a1.6 1.6 0 0 0-.8 3v1.5h1.6V17a1.6 1.6 0 0 0-.8-3z"/></svg></span><input id="lPass" type="password" autocomplete="current-password" placeholder="Senha"><button type="button" class="ic-eye" id="bEye" aria-label="Ver a senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.4 5.2A9.5 9.5 0 0 1 12 5c6 0 9 7 9 7a15 15 0 0 1-2.6 3.5M6.1 6.1A15 15 0 0 0 3 12s3 7 9 7a9.3 9.3 0 0 0 3.3-.6"/></svg></button></div>
       <button class="btn pri lg-entrar" id="bEntrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg><span>Entrar</span></button>
     </form>
@@ -245,7 +245,7 @@ function diasUteis(m,sab){ const [y,mm]=m.split('-').map(Number), n=new Date(y,m
 /* ===== login: o mesmo do DATACON (CPF, matrícula ou e-mail e a senha do DATACON) ===== */
 function mostrarLogin(msg){ $('#app').hidden=true; $('#dc2fa').hidden=true; $('#login').hidden=false; $('#lMsg').textContent=msg||''; const be=$('#bEntrar'); if(be) be.disabled=false; const lp=$('#lPass'); if(lp) lp.value=''; }
 const emailLike=v=>/@/.test(v), ehMatricula=v=>/^M?\d{7,8}$/i.test(String(v).replace(/[\s.\-]/g,''));
-const msgDc=e=>{ const c=String(e?.code||''); if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)) return 'Login ou senha incorretos. Use o mesmo login e a mesma senha do DATACON.';
+const msgDc=e=>{ const c=String(e?.code||''); if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)) return 'CPF, e-mail ou senha incorretos. Use o mesmo login e a mesma senha do DATACON.';
   if(/user-disabled/.test(c)) return 'Acesso bloqueado no DATACON. Fale com o administrador da sua empresa.'; if(/too-many-requests/.test(c)) return 'Muitas tentativas. Espere alguns minutos e tente de novo.';
   if(/network/.test(c)) return 'Sem conexão. Confira a internet.'; return e?.message||'Não foi possível entrar.'; };
 // olho da senha
@@ -258,14 +258,14 @@ async function liberarNoMetas(){ const tk=await fb.dcAuth.currentUser.getIdToken
   if(r.precisa2fa){ $('#login').hidden=true; $('#dc2fa').hidden=false; $('#dcCod').value=''; $('#dcMsg').textContent=''; setTimeout(()=>$('#dcCod').focus(),50); return false; }
   await fb.au.signInWithCustomToken(fb.auth,r.token); fb.au.signOut(fb.dcAuth).catch(()=>{}); return true; }
 $('#bEntrar').onclick=async()=>{ const raw=$('#lUser').value.trim(), senha=$('#lPass').value; $('#lMsg').textContent='';
-  if(!raw||!senha) return $('#lMsg').textContent='Preencha o login e a senha do DATACON.';
+  if(!raw||!senha) return $('#lMsg').textContent='Preencha o CPF, e-mail ou matrícula e a senha do DATACON.';
   const b=$('#bEntrar'); b.disabled=true;
   try{
     if(DEMO){ if(emailLike(raw)){ const dono=/dono|wevellen/i.test(raw); await iniciarGestor({uid:'g1',nome:dono?'Wevellen':'Isabela Moura',role:dono?'DONO':'GERENTE',lojaId:'l1'}); }
       else { const c=soD(raw), p=Object.values(D.store.metasPessoas).find(x=>x.cpf===c||x.matricula===c); if(!p) throw new Error('Login não encontrado na demonstração.'); iniciarFunc(p.cpf); } b.disabled=false; return; }
     if(emailLike(raw)){ try{ await fb.au.signInWithEmailAndPassword(fb.dcAuth,raw.toLowerCase(),senha); }catch(er){ throw new Error(msgDc(er)); } }
     else if(ehMatricula(raw)){ const r=await dcChamar('entrarComMatricula',{matricula:raw,senha,chaveWeb:CFGDC.apiKey,portal:'metas'}); await fb.au.signInWithCustomToken(fb.dcAuth,r.token); }
-    else { const c=soD(raw); if(!cpfOk(c)) throw new Error('Digite o CPF, a matrícula (7 números) ou o e-mail do DATACON.');
+    else { const c=soD(raw); if(!cpfOk(c)) throw new Error('CPF inválido. Digite o CPF (11 números), o e-mail ou a matrícula (7 números) do DATACON.');
       try{ await fb.au.signInWithEmailAndPassword(fb.dcAuth,`${c}@cpf.datacon.app`,senha); }catch(er){ throw new Error(msgDc(er)); } }
     await liberarNoMetas();
   }catch(er){ $('#lMsg').textContent=er.message||'Não foi possível entrar.'; fb?.dcAuth&&fb.au.signOut(fb.dcAuth).catch(()=>{}); }
