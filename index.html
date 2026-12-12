@@ -158,9 +158,9 @@ td.cat{font-weight:700}td .ok{color:var(--pri);font-weight:700}td .bad{color:var
   </div>
   <div class="lg-r"><div class="lg-box">
     <div class="lg-ico"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="#0A1E5C"><rect x="8" y="40" width="9" height="14" rx="1.5"/><rect x="21" y="32" width="9" height="22" rx="1.5"/><rect x="34" y="24" width="9" height="30" rx="1.5"/><rect x="47" y="16" width="9" height="38" rx="1.5"/></g><path d="M9 33 L40 12" stroke="#0A1E5C" stroke-width="4" stroke-linecap="round"/><path d="M35 8 L46 8 L44 19 Z" fill="#0A1E5C"/></svg></div>
-    <h2>Bem-vindo ao<br>NEXUM <em>Metas</em></h2><p class="sub">Entre com o seu CPF, e-mail ou matrícula e a senha do DATACON</p>
+    <h2>Bem-vindo ao<br>NEXUM <em>Metas</em></h2><p class="sub">Entre com a sua matrícula, CPF ou e-mail e a senha do Minhas Metas</p>
     <form id="fLogin" autocomplete="off" novalidate>
-      <div class="inp"><span class="ic-l"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21.5c0-4.6 4-7.5 9-7.5s9 2.9 9 7.5z"/></svg></span><input id="lUser" name="nx-user-metas" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="CPF, e-mail ou matrícula" title="O mesmo login do DATACON: CPF, e-mail ou matrícula"></div>
+      <div class="inp"><span class="ic-l"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7.5" r="4.5"/><path d="M3 21.5c0-4.6 4-7.5 9-7.5s9 2.9 9 7.5z"/></svg></span><input id="lUser" name="nx-user-metas" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Matrícula, CPF ou e-mail" title="A mesma matrícula do DATACON (ou o CPF ou o e-mail)"></div>
       <div class="inp"><span class="ic-l"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 10V7.5a5 5 0 0 1 10 0V10h.5A2.5 2.5 0 0 1 20 12.5v7a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5v-7A2.5 2.5 0 0 1 6.5 10zm2.4 0h5.2V7.5a2.6 2.6 0 0 0-5.2 0zM12 14a1.6 1.6 0 0 0-.8 3v1.5h1.6V17a1.6 1.6 0 0 0-.8-3z"/></svg></span><input id="lPass" type="password" autocomplete="current-password" placeholder="Senha"><button type="button" class="ic-eye" id="bEye" aria-label="Ver a senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.4 5.2A9.5 9.5 0 0 1 12 5c6 0 9 7 9 7a15 15 0 0 1-2.6 3.5M6.1 6.1A15 15 0 0 0 3 12s3 7 9 7a9.3 9.3 0 0 0 3.3-.6"/></svg></button></div>
       <button class="btn pri lg-entrar" id="bEntrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg><span>Entrar</span></button>
     </form>
@@ -174,6 +174,13 @@ td.cat{font-weight:700}td .ok{color:var(--pri);font-weight:700}td .bad{color:var
     <label>Código<input id="dcCod" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="000000"></label>
     <div class="lg-msg" id="dcMsg"></div></div>
   <div class="mf"><button class="btn" id="dcSair">Voltar</button><button class="btn pri" id="dcOk">Confirmar e entrar</button></div></div></div>
+<!-- primeiro acesso (ou senha voltou a 123456): a pessoa cria a própria senha antes de entrar -->
+<div id="novaSenha" class="modal" hidden><div class="mb" style="max-width:420px"><div class="mh"><h3>Crie a sua senha</h3></div>
+  <div class="mc"><p id="nsTxt" style="margin:0 0 14px;color:var(--mut)">Este é o seu primeiro acesso. Crie a sua senha do Minhas Metas: de 6 a 64 caracteres, diferente de 123456. A senha 123456 deixa de valer.</p>
+    <label>Senha nova<input id="nsA" type="password" autocomplete="new-password" maxlength="64"></label>
+    <label style="margin-top:10px;display:block">Repita a senha nova<input id="nsB" type="password" autocomplete="new-password" maxlength="64"></label>
+    <div class="lg-msg" id="nsMsg"></div></div>
+  <div class="mf"><button class="btn" id="nsVoltar">Voltar</button><button class="btn pri" id="nsOk">Salvar e entrar</button></div></div></div>
 <div id="app" hidden>
   <header class="top"><img src="login-logo.webp" alt="NexumCell"><span class="div"></span><span class="nm">METAS & BÔNUS</span><nav id="nav"></nav><div class="eu"><span id="euNome"></span><button class="inst" id="bInst" hidden>Instalar app</button><button id="bSair">Sair</button></div></header>
   <main id="view"></main>
@@ -242,10 +249,10 @@ function diasUteis(m,sab){ const [y,mm]=m.split('-').map(Number), n=new Date(y,m
   for(let d=1;d<=n;d++){ const dt=new Date(y,mm-1,d), w=dt.getDay(), v=w===0?0:w===6?sab:1, iso=m+'-'+String(d).padStart(2,'0'); tot+=v; if(iso<=hj) pas+=v; }
   const diaAt=hj<ini?0:hj>fim?n:+hj.slice(8,10); return {tot,pas:Math.min(pas,tot),n,dia:diaAt}; }
 
-/* ===== login: o mesmo do DATACON (CPF, matrícula ou e-mail e a senha do DATACON) ===== */
-function mostrarLogin(msg){ $('#app').hidden=true; $('#dc2fa').hidden=true; $('#login').hidden=false; $('#lMsg').textContent=msg||''; const be=$('#bEntrar'); if(be) be.disabled=false; const lp=$('#lPass'); if(lp) lp.value=''; }
+/* ===== login: matrícula do DATACON (ou CPF ou e-mail) e a senha do Minhas Metas, liberado pelo Admin Master ===== */
+function mostrarLogin(msg){ $('#app').hidden=true; $('#dc2fa').hidden=true; $('#novaSenha').hidden=true; $('#login').hidden=false; $('#lMsg').textContent=msg||''; const be=$('#bEntrar'); if(be) be.disabled=false; const lp=$('#lPass'); if(lp) lp.value=''; }
 const emailLike=v=>/@/.test(v), ehMatricula=v=>/^M?\d{7,8}$/i.test(String(v).replace(/[\s.\-]/g,''));
-const msgDc=e=>{ const c=String(e?.code||''); if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)) return 'CPF, e-mail ou senha incorretos. Use o mesmo login e a mesma senha do DATACON.';
+const msgDc=e=>{ const c=String(e?.code||''); if(/invalid-credential|wrong-password|user-not-found|invalid-email/.test(c)) return 'Login ou senha incorretos.';
   if(/user-disabled/.test(c)) return 'Acesso bloqueado no DATACON. Fale com o administrador da sua empresa.'; if(/too-many-requests/.test(c)) return 'Muitas tentativas. Espere alguns minutos e tente de novo.';
   if(/network/.test(c)) return 'Sem conexão. Confira a internet.'; return e?.message||'Não foi possível entrar.'; };
 // olho da senha
@@ -258,18 +265,31 @@ async function liberarNoMetas(){ const tk=await fb.dcAuth.currentUser.getIdToken
   if(r.precisa2fa){ $('#login').hidden=true; $('#dc2fa').hidden=false; $('#dcCod').value=''; $('#dcMsg').textContent=''; setTimeout(()=>$('#dcCod').focus(),50); return false; }
   await fb.au.signInWithCustomToken(fb.auth,r.token); fb.au.signOut(fb.dcAuth).catch(()=>{}); return true; }
 $('#bEntrar').onclick=async()=>{ const raw=$('#lUser').value.trim(), senha=$('#lPass').value; $('#lMsg').textContent='';
-  if(!raw||!senha) return $('#lMsg').textContent='Preencha o CPF, e-mail ou matrícula e a senha do DATACON.';
+  if(!raw||!senha) return $('#lMsg').textContent='Preencha a matrícula (ou CPF ou e-mail) e a senha.';
   const b=$('#bEntrar'); b.disabled=true;
   try{
     if(DEMO){ if(emailLike(raw)){ const dono=/dono|wevellen/i.test(raw); await iniciarGestor({uid:'g1',nome:dono?'Wevellen':'Isabela Moura',role:dono?'DONO':'GERENTE',lojaId:'l1'}); }
       else { const c=soD(raw), p=Object.values(D.store.metasPessoas).find(x=>x.cpf===c||x.matricula===c); if(!p) throw new Error('Login não encontrado na demonstração.'); iniciarFunc(p.cpf); } b.disabled=false; return; }
-    if(emailLike(raw)){ try{ await fb.au.signInWithEmailAndPassword(fb.dcAuth,raw.toLowerCase(),senha); }catch(er){ throw new Error(msgDc(er)); } }
-    else if(ehMatricula(raw)){ const r=await dcChamar('entrarComMatricula',{matricula:raw,senha,chaveWeb:CFGDC.apiKey,portal:'metas'}); await fb.au.signInWithCustomToken(fb.dcAuth,r.token); }
-    else { const c=soD(raw); if(!cpfOk(c)) throw new Error('CPF inválido. Digite o CPF (11 números), o e-mail ou a matrícula (7 números) do DATACON.');
-      try{ await fb.au.signInWithEmailAndPassword(fb.dcAuth,`${c}@cpf.datacon.app`,senha); }catch(er){ throw new Error(msgDc(er)); } }
-    await liberarNoMetas();
+    if(!emailLike(raw)&&!ehMatricula(raw)&&!cpfOk(soD(raw))) throw new Error('CPF inválido. Digite a matrícula (7 números), o CPF (11 números) ou o e-mail.');
+    await entrarMetas({login:emailLike(raw)?raw.toLowerCase():raw,senha});
+    b.disabled=false; return;
   }catch(er){ $('#lMsg').textContent=er.message||'Não foi possível entrar.'; fb?.dcAuth&&fb.au.signOut(fb.dcAuth).catch(()=>{}); }
   b.disabled=false; };
+// entrada: o DATACON confere o login liberado e a senha do Minhas Metas; no primeiro acesso pede a senha nova antes
+let _entrada=null;
+async function entrarMetas(d){ const r=await dcChamar('entrarMinhasMetas',{...d,chaveWeb:CFGDC.apiKey});
+  if(r.trocarSenha){ _entrada=d; $('#login').hidden=true; $('#novaSenha').hidden=false; $('#nsA').value=''; $('#nsB').value=''; $('#nsMsg').textContent='';
+    $('#nsTxt').textContent=(r.nome?r.nome+', este':'Este')+' é o seu primeiro acesso. Crie a sua senha do Minhas Metas: de 6 a 64 caracteres, diferente de 123456. A senha 123456 deixa de valer.'; setTimeout(()=>$('#nsA').focus(),50); return false; }
+  await fb.au.signInWithCustomToken(fb.dcAuth,r.token); _entrada=null; $('#novaSenha').hidden=true; await liberarNoMetas(); return true; }
+$('#nsVoltar').onclick=()=>{ _entrada=null; mostrarLogin(); };
+$('#nsOk').onclick=async()=>{ const a=$('#nsA').value, c=$('#nsB').value; $('#nsMsg').textContent='';
+  if(a.length<6) return $('#nsMsg').textContent='A senha nova precisa ter pelo menos 6 caracteres.';
+  if(a==='123456') return $('#nsMsg').textContent='A senha nova não pode ser 123456.';
+  if(a!==c) return $('#nsMsg').textContent='As duas senhas não são iguais.';
+  if(!_entrada) return mostrarLogin();
+  const b=$('#nsOk'); b.disabled=true;
+  try{ await entrarMetas({..._entrada,novaSenha:a}); }catch(er){ $('#nsMsg').textContent=er.message; fb?.dcAuth&&fb.au.signOut(fb.dcAuth).catch(()=>{}); } b.disabled=false; };
+$('#nsB').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#nsOk').click(); });
 // código do autenticador do DATACON
 $('#dcCod').addEventListener('input',e=>{ e.target.value=soD(e.target.value).slice(0,6); });
 $('#dcSair').onclick=()=>{ fb.au.signOut(fb.dcAuth).catch(()=>{}); mostrarLogin(); };
@@ -373,7 +393,7 @@ function vBonus(){ const lista=S.modo==='func'?[{cpf:S.cpf,nome:S.me.nome}]:(S.p
 
 function vEquipe(){
   D.list('metasPessoas',[['escopo','==',S.escopo]]).then(ps=>{ ps.sort((a,b)=>(a.ativo===false)-(b.ativo===false)||String(a.nome).localeCompare(b.nome));
-    $('#view').innerHTML=`<div class="hd"><div><h1>Equipe</h1><p>A equipe vem direto do DATACON: os vendedores e gerentes desta loja no DATACON aparecem aqui sozinhos. Para incluir, tirar ou mudar alguém de loja, faça no DATACON. Cada pessoa entra no app com o mesmo login e a mesma senha do DATACON.</p></div></div>${filtros(false)}
+    $('#view').innerHTML=`<div class="hd"><div><h1>Equipe</h1><p>A equipe vem direto do DATACON: os vendedores e gerentes desta loja no DATACON aparecem aqui sozinhos. Para incluir, tirar ou mudar alguém de loja, faça no DATACON. Cada pessoa entra no app com a matrícula do DATACON e a senha do Minhas Metas, depois que o Admin Master libera o login.</p></div></div>${filtros(false)}
      <div class="tw"><table><tr><th>Nome</th><th>CPF</th><th>Cargo</th><th>Situação</th></tr>
      ${ps.map(p=>`<tr style="${p.ativo===false?'opacity:.55':''}"><td><b>${esc(p.nome)}</b></td><td>${fmtCpf(p.cpf)}</td><td style="text-align:left">${esc(CARGOS[p.cargo]||p.cargo||'')}</td>
        <td>${p.ativo===false?'<span class="pill p-g">Saiu da loja no DATACON</span>':'<span class="pill p-ok">Ativo no DATACON</span>'}</td></tr>`).join('')||'<tr><td colspan="4" class="vazio">A equipe desta loja ainda não chegou do DATACON.</td></tr>'}</table></div>`;
@@ -404,10 +424,10 @@ function vConfig(){ const pl=C.plano, cats=JSON.parse(JSON.stringify(C.cats)), m
       catch(er){ toast(er.message,'err'); e.currentTarget.disabled=false; } }; };
   desenha(); }
 
-function vLink(){ const msg=`As suas metas e o seu bônus do mês estão no app Minhas Metas: ${URL_APP}\nEntre com o seu CPF, matrícula ou e-mail e a mesma senha do DATACON.`;
-  $('#view').innerHTML=`<div class="hd"><div><h1>Link da equipe</h1><p>Mande este link para a equipe. Cada pessoa entra com o mesmo login do DATACON (CPF, matrícula ou e-mail) e a mesma senha do DATACON.</p></div></div>
+function vLink(){ const msg=`As suas metas e o seu bônus do mês estão no app Minhas Metas: ${URL_APP}\nEntre com a sua matrícula do DATACON (ou CPF ou e-mail) e a senha do Minhas Metas. O login e a senha do primeiro acesso chegam por e-mail.`;
+  $('#view').innerHTML=`<div class="hd"><div><h1>Link da equipe</h1><p>Mande este link para a equipe. Cada pessoa entra com a matrícula do DATACON (ou o CPF ou o e-mail) e a senha do Minhas Metas, depois que o Admin Master libera o login e manda o e-mail.</p></div></div>
    <div class="card"><div class="row" style="gap:10px"><input readonly value="${esc(URL_APP)}" style="flex:1;min-width:240px"><button class="btn" id="lkC">Copiar link</button><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Mandar no WhatsApp</a></div>
-   <ol style="margin:18px 0 0;padding-left:20px;line-height:1.9;color:#344054"><li>A equipe e as vendas chegam sozinhas do DATACON. Quem é vendedor ou gerente da loja no DATACON já aparece em <b>Equipe</b>.</li><li>Defina as categorias, as metas e o bônus do mês em <b>Metas e bônus</b>. Só o dono e o gerente fazem isso.</li><li>Mande o link. A pessoa entra com o login e a senha do DATACON.</li><li>Cada venda feita no DATACON entra nas metas em poucos minutos, sem lançar nada.</li><li>Esqueceu a senha? É a mesma do DATACON: o gerente ou o administrador da empresa manda um link de nova senha pelo DATACON.</li></ol></div>`;
+   <ol style="margin:18px 0 0;padding-left:20px;line-height:1.9;color:#344054"><li>A equipe e as vendas chegam sozinhas do DATACON. Quem é vendedor ou gerente da loja no DATACON já aparece em <b>Equipe</b>.</li><li>Defina as categorias, as metas e o bônus do mês em <b>Metas e bônus</b>. Só o dono e o gerente fazem isso.</li><li>Mande o link. A pessoa entra com a matrícula do DATACON e a senha que chegou por e-mail, e cria a própria senha no primeiro acesso.</li><li>Cada venda feita no DATACON entra nas metas em poucos minutos, sem lançar nada.</li><li>Esqueceu a senha? O Admin Master do DATACON volta a senha para 123456 e a pessoa cria uma nova no próximo acesso.</li></ol></div>`;
   $('#lkC').onclick=()=>navigator.clipboard?.writeText(URL_APP).then(()=>toast('Link copiado')); }
 
 function modal(t,corpo,salvar){ const d=document.createElement('div'); d.className='modal'; d.innerHTML=`<div class="mb"><div class="mh"><h3>${t}</h3><button aria-label="Fechar">×</button></div><div class="mc">${corpo}<div class="lg-msg" id="mMsg"></div></div><div class="mf"><button class="btn" data-x>Cancelar</button><button class="btn pri" data-ok>Salvar</button></div></div>`;
@@ -435,7 +455,7 @@ if(!instalado()&&(ehIOS||/android/i.test(navigator.userAgent))) setTimeout(mostr
   try{ await fbInit(); }catch(e){ return mostrarLogin('Sem conexão. Confira a internet e recarregue.'); }
   fb.au.onAuthStateChanged(fb.auth,async u=>{ if(!u) return mostrarLogin();
     try{ const ac=String(u.uid).startsWith('dc_')?await D.get('metasAcesso',u.uid).catch(()=>null):null;
-      if(!ac){ await fb.au.signOut(fb.auth); return mostrarLogin('Agora o Minhas Metas usa o login do DATACON: entre com o seu CPF, matrícula ou e-mail e a senha do DATACON.'); }
+      if(!ac){ await fb.au.signOut(fb.auth); return mostrarLogin('Entre com a sua matrícula do DATACON (ou CPF ou e-mail) e a senha do Minhas Metas.'); }
       if(ac.ativo===false||!(ac.escopos||[ac.escopo]).filter(Boolean).length){ await fb.au.signOut(fb.auth); return mostrarLogin('O seu acesso foi tirado no DATACON. Fale com o administrador da sua empresa.'); }
       if(ac.gestor) return iniciarGestorDc(u,ac);
       return iniciarFunc(ac.cpf,ac); }
