@@ -51,6 +51,12 @@ main{max-width:1320px;margin:0 auto;padding:24px 22px 80px}
 .ring small{display:block;text-align:center;font-size:9.5px;font-weight:700;color:#667085;letter-spacing:.06em;margin-top:2px}
 .mom{font-size:12px;display:grid;gap:4px}.mom .up{color:var(--pri)}.mom .dn{color:var(--bad)}.mom .eq{color:var(--mut)}
 .kc .tr{padding:0 18px;font-size:11px;font-weight:700;color:#98A2B3;letter-spacing:.06em}.kc .trv{padding:2px 18px 12px;text-align:right;font-size:18px;font-weight:800;color:var(--c)}
+.kc .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tp{display:inline-flex;align-items:center;gap:4px;font-size:10px;letter-spacing:.06em;color:#475467;background:#F2F4F7;border:1px solid #E4E7EC;border-radius:8px;padding:2px 7px;font-weight:700;white-space:nowrap}
+.kc .dt{margin:0 18px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#F8FAFC;border:1px solid #EEF1F5;border-radius:12px;padding:9px 12px}.kc .dt small{display:block;font-size:10px;font-weight:700;color:#98A2B3;letter-spacing:.06em}.kc .dt b{font-size:15px}.kc .dt div+div{text-align:right}.kc .dt div+div b{color:var(--pri)}
+.kc .nec{margin:0 18px 12px;font-size:12.5px;color:#475467;background:#FFFAEB;border-radius:10px;padding:7px 10px}.kc .nec.ok{background:#ECFDF3;color:#067647}
+.barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 14px}.barra select{width:auto;min-width:0;padding:7px 10px;font-size:13.5px}.btn.on{background:var(--pri-s);border-color:#B2CCFF;color:var(--pri)}
+tr.tot td{background:#F8FAFF;font-weight:700}
 .kc .ft{margin-top:auto;background:#FAFBFD;border-top:1px solid #F0F2F6;padding:12px 18px 14px}
 .bar{display:flex;align-items:center;gap:10px}.bar i{flex:1;height:7px;border-radius:9px;background:#EEF0F5;overflow:hidden}.bar i s{display:block;height:100%;border-radius:9px;background:var(--c)}.bar b{font-size:13px;color:var(--c);min-width:52px;text-align:right}
 .kv{display:flex;justify-content:space-between;align-items:baseline;margin-top:9px}.kv span{font-size:11px;font-weight:700;color:#98A2B3;letter-spacing:.06em}.kv b{font-size:15px}.kv.m b{color:#98A2B3;font-weight:600}
@@ -202,8 +208,9 @@ function toast(m,t){ const d=document.createElement('div'); d.textContent=m; if(
 const DEMO=/[?&]demo\b/.test(location.search), CFGFB=window.NEXUMCELL_FIREBASE||{}, SERV=String(window.NEXUMCELL_SERVIDOR||'').replace(/\/$/,''), CFGDC=window.DATACON_FIREBASE||{}, SERV_DC=String(window.DATACON_SERVIDOR||'').replace(/\/$/,'');
 const URL_APP=location.origin+location.pathname;
 const CARGOS={VENDEDOR:'Vendedor',GERENTE:'Gerente',VENDEDOR_INTERNO:'Vendedor interno',FINANCEIRO:'Financeiro',SUPORTE:'Suporte',OUTRO:'Outro'};
-const FONTES={manual:'Sem fonte (não conta)',sis_qtd:'Do DATACON: aparelhos vendidos',sis_rs:'Do DATACON: faturamento de aparelhos',sis_capas:'Do DATACON: capas vendidas',sis_pel:'Do DATACON: películas vendidas',sis_acess:'Do DATACON: faturamento de acessórios',sis_fat:'Do DATACON: faturamento total',sat_media:'Do CRM: nota média de satisfação',sat_bons:'Do CRM: avaliações nota 4 ou 5',atend_qtd:'Do CRM: atendimentos finalizados',sis_conv:'Do DATACON: conversão (vendas ÷ vendas mais orçamentos perdidos, %)'};
-const FONTES_CRM=['sat_media','sat_bons','atend_qtd'], FONTES_DC=['sis_capas','sis_pel','sis_acess','sis_fat','sis_conv'], ehMedia=cat=>cat.fonte==='sat_media';
+const FONTES={manual:'Sem fonte (não conta)',sis_qtd:'Do DATACON: aparelhos vendidos',sis_rs:'Do DATACON: faturamento de aparelhos',sis_capas:'Do DATACON: capas vendidas',sis_pel:'Do DATACON: películas vendidas',sis_acess:'Do DATACON: faturamento de acessórios',sis_fat:'Do DATACON: faturamento total',sat_media:'Do CRM: nota média de satisfação',sat_bons:'Do CRM: avaliações nota 4 ou 5',atend_qtd:'Do CRM: atendimentos finalizados',sis_conv:'Do DATACON: conversão (vendas ÷ vendas mais orçamentos perdidos, %)',
+  dc_aparelho:'Do DATACON: aparelhos',dc_seguro:'Do DATACON: seguros',dc_capa:'Do DATACON: capas',dc_pelicula:'Do DATACON: películas',dc_acessorio:'Do DATACON: outros acessórios',dc_tudo:'Do DATACON: todas as vendas'};
+const FONTES_CRM=['sat_media','sat_bons','atend_qtd'], FONTES_DC=['sis_capas','sis_pel','sis_acess','sis_fat','sis_conv','dc_aparelho','dc_seguro','dc_capa','dc_pelicula','dc_acessorio','dc_tudo'], FONTES_DC_NOVAS=['dc_aparelho','dc_seguro','dc_capa','dc_pelicula','dc_acessorio','dc_tudo','sis_conv'], ehMedia=cat=>cat.fonte==='sat_media';
 const ehDc=e=>/^dc[A-Z0-9]+_./.test(String(e||''));
 const CORES=['#1F5FE8','#E8364F','#F59E0B','#12B76A','#7A5AF8','#0BA5EC','#EE46BC','#475467'];
 // Fase 12: motor unico do Minhas Metas. O mesmo texto vai no app (metas-index.html) e no servidor NexumCell,
@@ -211,10 +218,13 @@ const CORES=['#1F5FE8','#E8364F','#F59E0B','#12B76A','#7A5AF8','#0BA5EC','#EE46B
 var MOTOR_METAS = (function () {
   var PADRAO = {
     LOJA: [{ id: "aparelhos_rs", nome: "Aparelhos", tipo: "rs", fonte: "sis_rs" }, { id: "aparelhos", nome: "Aparelhos (qtd)", tipo: "qtd", fonte: "sis_qtd" }, { id: "peliculas", nome: "Películas", tipo: "qtd", fonte: "manual" }, { id: "capas", nome: "Capas", tipo: "qtd", fonte: "manual" }, { id: "acessorios", nome: "Acessórios", tipo: "rs", fonte: "manual" }, { id: "seguros", nome: "Seguros", tipo: "rs", fonte: "manual" }],
-    DC: [{ id: "aparelhos_rs", nome: "Aparelhos", tipo: "rs", fonte: "sis_rs" }, { id: "aparelhos", nome: "Aparelhos (qtd)", tipo: "qtd", fonte: "sis_qtd" }, { id: "peliculas", nome: "Películas", tipo: "qtd", fonte: "sis_pel" }, { id: "capas", nome: "Capas", tipo: "qtd", fonte: "sis_capas" }, { id: "acessorios", nome: "Acessórios", tipo: "rs", fonte: "sis_acess" }],
+    DC: [{ id: "aparelhos_rs", nome: "Aparelhos", tipo: "rs", fonte: "dc_aparelho" }, { id: "aparelhos", nome: "Aparelhos (qtd)", tipo: "qtd", fonte: "dc_aparelho" }, { id: "seguros", nome: "Seguros", tipo: "rs", fonte: "dc_seguro" }, { id: "peliculas", nome: "Películas", tipo: "qtd", fonte: "dc_pelicula" }, { id: "capas", nome: "Capas", tipo: "qtd", fonte: "dc_capa" }, { id: "acessorios", nome: "Outros acessórios", tipo: "rs", fonte: "dc_acessorio" }],
     NEXUM: [{ id: "vendas_int", nome: "Vendas internas", tipo: "qtd", fonte: "manual" }, { id: "cobranca", nome: "Cobrança recuperada", tipo: "rs", fonte: "manual" }, { id: "atend", nome: "Atendimentos resolvidos", tipo: "qtd", fonte: "manual" }, { id: "preanal", nome: "Pré-análises convertidas", tipo: "qtd", fonte: "manual" }]
   };
   // campo do envio (auto) que cada fonte usa; sis_conv e sat_media sao taxas e tem conta propria
+  // 13/12: vendas do DATACON por produto, contadas na baixa do caixa; o tipo da categoria (R$ ou unidades) escolhe o campo
+  var DCP = { dc_aparelho: "ap", dc_seguro: "seg", dc_capa: "cap", dc_pelicula: "pel", dc_acessorio: "acs", dc_tudo: "tot" };
+  var dcCampo = function (cat) { return DCP[cat.fonte] ? DCP[cat.fonte] + (cat.tipo === "rs" ? "Rs" : "Qtd") : ""; };
   var CAMPO = { sat_bons: "satBons", atend_qtd: "atendidos", sis_qtd: "aparelhos", sis_rs: "faturamento", sis_capas: "capas", sis_pel: "peliculas", sis_acess: "acessorios", sis_fat: "fatTotal" };
   var ehDc = function (e) { return /^dc[A-Z0-9]+_./.test(String(e || "")); };
   var ehMedia = function (cat) { return cat.fonte === "sat_media"; };
@@ -235,6 +245,7 @@ var MOTOR_METAS = (function () {
   function valorFonte(cat, a) {
     if (cat.fonte === "sat_media") return +(a && a.satMedia) || 0;
     if (cat.fonte === "sis_conv") return conversao(a);
+    if (DCP[cat.fonte]) return +(a && a[dcCampo(cat)]) || 0;
     var k = CAMPO[cat.fonte];
     return k ? +(a && a[k]) || 0 : null;
   }
@@ -245,7 +256,10 @@ var MOTOR_METAS = (function () {
   function metaP(ctx, cpf, id) { return +(ctx.metas[cpf] && ctx.metas[cpf][id]) || 0; }
   function metaDe(ctx, cpf, id) { return ehGer(ctx, cpf) ? equipe(ctx).reduce(function (s, c) { return s + metaP(ctx, c, id); }, 0) : metaP(ctx, cpf, id); }
   function realizP(ctx, cpf, cat, ant) {
-    var pl = (ant ? ctx.planoAnt : ctx.plano) || {}, v = valorFonte(cat, pl.auto && pl.auto[cpf]);
+    var pl = (ant ? ctx.planoAnt : ctx.plano) || {}, au = pl.auto && pl.auto[cpf];
+    // mes anterior das vendas do DATACON: o mesmo periodo (do dia 1 ate o mesmo ponto do mes), enviado junto como autoAnt
+    if (ant && DCP[cat.fonte] && ctx.plano && ctx.plano.autoAnt && ctx.plano.autoAnt[cpf]) au = ctx.plano.autoAnt[cpf];
+    var v = valorFonte(cat, au);
     if (v !== null) return v;
     return ((ant ? ctx.lancAnt : ctx.lanc) || []).filter(function (x) { return x.cpf === cpf && x.cat === cat.id; }).reduce(function (s, x) { return s + (cat.tipo === "rs" ? +x.valor || 0 : +x.qtd || 0); }, 0);
   }
@@ -306,7 +320,7 @@ var MOTOR_METAS = (function () {
     });
     return out;
   }
-  return { PADRAO: PADRAO, CAMPO: CAMPO, ehDc: ehDc, ehMedia: ehMedia, ehTaxa: ehTaxa, categorias: categorias, diasUteis: diasUteis, conversao: conversao, valorFonte: valorFonte, bonusFaixa: bonusFaixa, ehGer: ehGer, equipe: equipe, metaP: metaP, metaDe: metaDe, realizP: realizP, realiz: realiz, indicador: indicador, resultadoPessoa: resultadoPessoa, ranking: ranking, alertas: alertas };
+  return { PADRAO: PADRAO, CAMPO: CAMPO, DCP: DCP, dcCampo: dcCampo, ehDc: ehDc, ehMedia: ehMedia, ehTaxa: ehTaxa, categorias: categorias, diasUteis: diasUteis, conversao: conversao, valorFonte: valorFonte, bonusFaixa: bonusFaixa, ehGer: ehGer, equipe: equipe, metaP: metaP, metaDe: metaDe, realizP: realizP, realiz: realiz, indicador: indicador, resultadoPessoa: resultadoPessoa, ranking: ranking, alertas: alertas };
 })();
 
 const PADRAO_LOJA=MOTOR_METAS.PADRAO.LOJA, PADRAO_DC=MOTOR_METAS.PADRAO.DC, PADRAO_NEXUM=MOTOR_METAS.PADRAO.NEXUM;
@@ -440,6 +454,9 @@ async function iniciarGestor(u){ const dono=u.role==='DONO';
   let escs=[]; if(dono){ escs=[['nexum','Equipe NexumCell']]; const ls=DEMO?Object.entries(D.store.lojas).map(([id,v])=>({id,...v})):await D.list('lojas').catch(()=>[]); ls.filter(l=>!l.encerrada).forEach(l=>escs.push([l.id,l.nome])); }
   else escs=[[u.lojaId,(DEMO?D.store.lojas[u.lojaId]?.nome:(await D.get('lojas',u.lojaId).catch(()=>null))?.nome)||'Minha loja']];
   Object.assign(S,{modo:'gestor',me:u,escopos:escs,escopo:escs[dono&&DEMO?1:0][0],pessoa:'',tab:'painel'}); abrirApp(); }
+const podeDefinir=()=>S.modo==='gestor'&&(!S.dc||S.me.role==='DONO');
+// opções de "Como conta": nas lojas DATACON, as vendas por produto (a medida escolhe R$ ou unidades); a fonte antiga que já estiver salva continua aparecendo
+const fontesDe=c=>Object.entries(FONTES).filter(([k])=>k!=='manual'&&(S.escopo==='nexum'?FONTES_CRM.includes(k):ehDc(S.escopo)?(FONTES_DC_NOVAS.includes(k)||k===c.fonte):!FONTES_CRM.includes(k)&&!FONTES_DC.includes(k)));
 function abrirApp(){ $('#login').hidden=true; $('#app').hidden=false; $('#euNome').textContent=S.me.nome+(S.modo==='gestor'?' · '+(S.me.role==='DONO'?'Dono':'Gerente'):''); render(); }
 
 /* ===== cálculo ===== */
@@ -475,7 +492,7 @@ const ABAS_G=[['painel','Painel'],['bonus','Bônus'],['ranking','Ranking'],['cam
 const ABAS_F=[['painel','Meu painel'],['bonus','Meu bônus'],['ranking','Ranking'],['campanhas','Campanhas'],['fechamento','Resultado final'],['conquistas','Conquistas']];
 async function render(){ const abas=S.modo==='gestor'?ABAS_G:ABAS_F;
   $('#nav').innerHTML=abas.map(([k,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${n}</button>`).join(''); $$('#nav [data-tab]').forEach(b=>b.onclick=()=>{ S.tab=b.dataset.tab; render(); });
-  $('#view').innerHTML='<div class="vazio"><span class="spin" style="border-color:#C9D4EE;border-top-color:var(--pri)"></span></div>';
+  if(!S.quieto) $('#view').innerHTML='<div class="vazio"><span class="spin" style="border-color:#C9D4EE;border-top-color:var(--pri)"></span></div>';
   try{ await carregar(); (({painel:vPainel,bonus:vBonus,ranking:vRanking,campanhas:vCampanhas,fechamento:vFechamento,conquistas:vConquistas,equipe:vEquipe,config:vConfig,link:vLink})[S.tab]||vPainel)(); }
   catch(e){ console.error(e); const perm=/permission|insufficient/i.test(e.message||''); $('#view').innerHTML=`<div class="card vazio">${perm?'Sem permissão para ler as metas. As regras do Firestore precisam ser publicadas (firestore.rules) no Firebase.':'Não foi possível carregar: '+esc(e.message)}</div>`; } }
 function cab(t,s){ const at=+C.plano.autoEm; return `<div class="hd"><div><h1>${t}</h1><p>${s}</p><div class="chips"><span class="chip">Dia <b>${C.du.dia}</b> / ${C.du.n}</span><span class="chip du">D.U. <b>${num(C.du.pas)}</b> / ${num(C.du.tot)}</span><span class="chip">${esc(mesNome(S.mes))}</span>${at?`<span class="chip" title="As vendas entram direto pelo DATACON">${ICONE.sinc}Vendas do DATACON às <b>${new Date(at).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</b>${new Date(at).toDateString()!==new Date().toDateString()?' de '+new Date(at).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'}):''}</span>`:''}</div></div></div>`; }
@@ -487,35 +504,65 @@ function filtros(comPessoa=true){ const ehG=S.modo==='gestor';
 function ligarFiltros(){ $('#fMes')&&($('#fMes').onchange=e=>{ if(e.target.value){ S.mes=e.target.value; render(); } }); $('#fEsc')&&($('#fEsc').onchange=e=>{ S.escopo=e.target.value; S.pessoa=''; render(); }); $('#fPes')&&($('#fPes').onchange=e=>{ S.pessoa=e.target.value; render(); }); $('#fLimpar')&&($('#fLimpar').onclick=()=>{ S.pessoa=''; render(); }); }
 const cpfsSel=()=>S.modo==='func'?[S.cpf]:S.pessoa?[S.pessoa]:C.pessoas.map(p=>p.cpf);
 
-function vPainel(){ const cpfs=cpfsSel(), ind=C.cats.map(c=>indicador(c,cpfs)), nome=S.modo==='func'?'Meu painel':S.pessoa?(C.pessoas.find(p=>p.cpf===S.pessoa)?.nome||''):'Painel de Performance';
-  $('#view').innerHTML=cab(esc(nome),S.modo==='func'?'Quanto você já fez, quanto falta e a tendência até o fim do mês':'Central de comando da equipe, em tempo real')+filtros()+'<div id="mmAvisos"></div>'+
-   (C.pessoas.length||S.modo==='func'?`<div class="grid">${ind.map(x=>{ const c=corPct(x.tp), cb=corPct(x.at), up=x.mom==null?'eq':x.mom>=0?'up':'dn';
-    return `<div class="kc" style="--c:${c}"><div class="t">${esc(x.cat.nome)}</div><div class="mid"><div>${anel(x.tp,c)}<small style="display:block;text-align:center;font-size:9.5px;font-weight:700;color:#667085;letter-spacing:.06em;margin-top:3px">TENDÊNCIA</small></div>
-      <div class="mom"><span class="${up}">${x.mom==null?'— MoM sem base':(x.mom>=0?'↗':'↘')+' MoM '+(x.mom>=0?'+':'')+Math.round(x.mom)+'%'}</span><span class="eq">${FONTES_CRM.includes(x.cat.fonte)?'Do CRM':x.cat.fonte==='manual'?'Sem fonte':S.dc?'Do DATACON':'Do sistema'}</span></div></div>
+const ICO_TP={venda:'<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11l2-8H6.2"/>',atend:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',mao:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  alvo:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',atu:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',olho:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',planilha:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>'};
+const tipoCat=c=>FONTES_CRM.includes(c.fonte)?['atend','ATENDIMENTO']:c.fonte==='manual'?['mao','MANUAL']:['venda','VENDA'];
+const selo=c=>{ const [k,t]=tipoCat(c); return `<span class="tp">${MM_SVG(ICO_TP[k],'currentColor',12)}${t}</span>`; };
+// nas categorias do DATACON mostra as unidades e o valor juntos (a meta usa o que o administrador escolheu)
+const detalheDc=(cat,cpfs)=>/^dc_/.test(cat.fonte)?{q:indicador({...cat,tipo:'qtd'},cpfs).real,v:indicador({...cat,tipo:'rs'},cpfs).real}:null;
+const catsVisiveis=()=>C.cats.filter(c=>!S.tipoF||(S.tipoF==='rs'?c.tipo==='rs':c.tipo!=='rs'));
+function barra(extra=''){ const visao=S.modo==='func'?(S.ger?'Visão da sua loja':'Visão só das suas vendas'):S.dc&&S.me.role!=='DONO'?'Visão das suas lojas':'';
+  return `<div class="barra"><button class="btn sm ${S.verNec?'on':''}" id="pNec">${MM_SVG(ICO_TP.alvo,'currentColor',15)} ${S.verNec?'Esconder':'Ver'} necessidade diária</button>
+    <select id="pTipo" aria-label="Tipo de meta"><option value="">Todas as metas</option><option value="rs" ${S.tipoF==='rs'?'selected':''}>Metas em valor (R$)</option><option value="qtd" ${S.tipoF==='qtd'?'selected':''}>Metas em unidades</option></select>
+    <button class="btn sm" id="pAtu">${MM_SVG(ICO_TP.atu,'currentColor',15)} Atualizar</button>${extra}${visao?`<span class="chip">${MM_SVG(ICO_TP.olho,'currentColor',14)} ${visao}</span>`:''}</div>`; }
+function ligarBarra(){ $('#pNec')&&($('#pNec').onclick=()=>{ S.verNec=!S.verNec; render(); }); $('#pTipo')&&($('#pTipo').onchange=e=>{ S.tipoF=e.target.value; render(); }); $('#pAtu')&&($('#pAtu').onclick=()=>render()); }
+
+function vPainel(){ const cpfs=cpfsSel(), cats=catsVisiveis(), ind=cats.map(c=>indicador(c,cpfs)), nome=S.modo==='func'?'Meu painel':S.pessoa?(C.pessoas.find(p=>p.cpf===S.pessoa)?.nome||''):'Painel de Performance';
+  const comMeta=ind.filter(x=>x.meta>0), batidas=comMeta.filter(x=>x.at>=100).length;
+  $('#view').innerHTML=cab(esc(nome),S.modo==='func'?'Quanto você já fez, quanto falta e a tendência até o fim do mês':'Central de comando da equipe, em tempo real')+filtros()+barra(comMeta.length?`<span class="chip">Metas batidas <b>${batidas}</b> / ${comMeta.length}</span>`:'')+'<div id="mmAvisos"></div>'+
+   (C.pessoas.length||S.modo==='func'?(ind.length?`<div class="grid">${ind.map(x=>{ const c=corPct(x.tp), cb=corPct(x.at), up=x.mom==null?'eq':x.mom>=0?'up':'dn', d=detalheDc(x.cat,cpfs);
+    return `<div class="kc" style="--c:${c}"><div class="t"><span>${esc(x.cat.nome)}</span>${selo(x.cat)}</div><div class="mid"><div>${anel(x.tp,c)}<small style="display:block;text-align:center;font-size:9.5px;font-weight:700;color:#667085;letter-spacing:.06em;margin-top:3px">TENDÊNCIA</small></div>
+      <div class="mom"><span class="${up}">${x.mom==null?'— sem o mês anterior':(x.mom>=0?'↗':'↘')+' vs mês anterior '+(x.mom>=0?'+':'')+Math.round(x.mom)+'%'}</span><span class="eq">${FONTES_CRM.includes(x.cat.fonte)?'Do CRM':x.cat.fonte==='manual'?'Sem fonte':S.dc?(x.cat.tipo==='rs'?'Do DATACON, em R$':'Do DATACON, em unidades'):'Do sistema'}</span></div></div>
       <div class="tr">TEND. REAL.</div><div class="trv">${valFmt(x.cat,x.tend)}</div>
+      ${d?`<div class="dt"><div><small>QTD</small><b>${num(d.q)}</b></div><div><small>VALOR</small><b>${brl2(d.v)}</b></div></div>`:''}
+      ${S.verNec&&x.meta>0?(x.gap>0?`<div class="nec">Por dia até o fim do mês: <b>${valFmt(x.cat,x.nec)}</b></div>`:'<div class="nec ok"><b>Meta batida</b></div>'):''}
       <div class="ft" style="--c:${cb}"><div class="bar"><i><s style="width:${Math.min(100,x.at)}%"></s></i><b>${pct(x.at)}</b></div>
         <div class="kv"><span>REALIZADO</span><b>${valFmt(x.cat,x.real)}</b></div><div class="kv m"><span>META</span><b>${x.meta?valFmt(x.cat,x.meta):'sem meta'}</b></div></div></div>`; }).join('')}</div>
    <div class="sec"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#1F5FE8" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Matriz de Performance por Categoria</div>
-   <div class="tw"><table><tr><th>Categoria</th><th>Realizado</th><th>Meta</th><th>% Ating.</th><th>Tend. %</th><th>Tend. real.</th><th>MoM</th><th>Gap</th><th>Nec. diária</th></tr>
-   ${ind.map(x=>`<tr><td class="cat">${esc(x.cat.nome)}</td><td><b>${valFmt(x.cat,x.real)}</b></td><td style="color:#98A2B3">${valFmt(x.cat,x.meta)}</td><td><span class="${x.at>=100?'ok':x.at>=80?'w':'bad'}">${pct(x.at)}</span></td><td><span class="${x.tp>=100?'ok':x.tp>=80?'w':'bad'}">${pct(x.tp)}</span></td><td><b>${valFmt(x.cat,x.tend)}</b></td><td>${x.mom==null?'—':`<span class="${x.mom>=0?'ok':'bad'}">${x.mom>=0?'+':''}${num(x.mom)}%</span>`}</td><td>${x.gap>0?valFmt(x.cat,x.gap):'<span class="ok">✓</span>'}</td><td>${x.gap>0?valFmt(x.cat,x.nec):'<span class="ok">✓</span>'}</td></tr>`).join('')}</table></div>`
+   <div class="tw"><table><tr><th>Categoria</th><th>Realizado</th><th>Meta</th><th>% Ating.</th><th>Tend. %</th><th>Tend. real.</th><th>vs mês anterior</th><th>Falta</th><th>Nec. diária</th></tr>
+   ${ind.map(x=>`<tr><td class="cat">${esc(x.cat.nome)} ${selo(x.cat)}</td><td><b>${valFmt(x.cat,x.real)}</b></td><td style="color:#98A2B3">${x.meta?valFmt(x.cat,x.meta):'—'}</td><td>${x.meta?`<span class="${x.at>=100?'ok':x.at>=80?'w':'bad'}">${pct(x.at)}</span>`:'—'}</td><td>${x.meta?`<span class="${x.tp>=100?'ok':x.tp>=80?'w':'bad'}">${pct(x.tp)}</span>`:'—'}</td><td><b>${valFmt(x.cat,x.tend)}</b></td><td>${x.mom==null?'—':`<span class="${x.mom>=0?'ok':'bad'}">${x.mom>=0?'+':''}${num(x.mom)}%</span>`}</td><td>${!x.meta?'—':x.gap>0?valFmt(x.cat,x.gap):'<span class="ok">Batida</span>'}</td><td>${!x.meta?'—':x.gap>0?valFmt(x.cat,x.nec):'<span class="ok">Batida</span>'}</td></tr>`).join('')}</table></div>
+   <p style="color:var(--mut);font-size:12.5px;margin-top:10px">${S.dc?'Contam as vendas do DATACON com baixa de recebido no caixa. ':''}Tendência é o realizado no ritmo dos dias úteis até o fim do mês.${S.dc?' A comparação é com o mesmo período do mês anterior.':''}</p>`
+   :'<div class="card vazio">Nenhuma meta deste tipo neste mês.</div>')
    :`<div class="card vazio">A equipe desta loja ainda não chegou do DATACON. Os vendedores e gerentes da loja no DATACON aparecem aqui sozinhos.</div>`);
-  ligarFiltros(); mmAvisos(); }
+  ligarFiltros(); ligarBarra(); mmAvisos(); }
 
 function vBonus(){ const lista=S.modo==='func'?[{cpf:S.cpf,nome:S.me.nome}]:(S.pessoa?C.pessoas.filter(p=>p.cpf===S.pessoa):C.pessoas);
-  const linhas=lista.map(p=>({p,...MOTOR_METAS.resultadoPessoa(ctxApp(),C.cats,p.cpf,C.extra)}));
-  const T=k=>linhas.reduce((s,l)=>s+l[k],0), nTot=T('nTot'), nPr=T('nPr'), nAt=T('nAt');
+  const linhas=lista.map(p=>({p,ger:S.modo!=='func'&&ehGer(p.cpf),...MOTOR_METAS.resultadoPessoa(ctxApp(),C.cats,p.cpf,C.extra)}));
+  const T=k=>linhas.reduce((s,l)=>s+l[k],0), nTot=T('nTot'), nPr=T('nPr'), nAt=T('nAt'), todas=linhas.filter(l=>l.nTot>0&&l.nAt===l.nTot).length;
+  // total geral: metas e realizado somam só os vendedores (o realizado do gerente já é o total da loja); o bônus soma todo mundo
+  const vend=linhas.filter(l=>!l.ger), tot=C.cats.map((c,i)=>{ const meta=vend.reduce((s,l)=>s+l.ind[i].meta,0), real=vend.reduce((s,l)=>s+l.ind[i].real,0); return {cat:c,meta,real,at:meta?real/meta*100:0,b:linhas.reduce((s,l)=>s+bonusDe(c,l.ind[i].at),0)}; });
   $('#view').innerHTML=cab(S.modo==='func'?'Meu bônus':'Bônus & Performance','Acompanhe metas e a projeção do bônus até o fim do mês')+filtros()+
-   `<div class="big4"><div class="card proj">${anel(nTot?nPr/nTot*100:0,'#E8364F',150,`${nPr}/${nTot}<small style="display:block;font-size:10px;font-weight:700;color:#667085;letter-spacing:.08em">PROJEÇÃO METAS</small>`)}<span style="color:var(--mut);font-size:12.5px;margin-top:8px">Atual: ${nAt}/${nTot} atingidas</span></div>
-    <div class="cards"><div class="bk"><div class="l"><small>BÔNUS POR METAS</small><span class="ic">$</span></div><div><b>${brl(T('bPr'))}</b><span>Atual: ${brl(T('bAt'))}</span></div></div>
-    <div class="bk"><div class="l"><small>METAS BATIDAS</small><span class="ic">${ICONE.alvo}</span></div><div><b>${nAt} de ${nTot}</b><span>Projeção: ${nPr} de ${nTot}</span></div></div>
-    <div class="bk dest"><div class="l"><small>BÔNUS EXTRA</small><span class="ic" style="background:#FEF4E2;color:#B54708"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span></div><div><b>${brl(T('exPr'))}</b><span>${+C.extra.valor?`${brl(C.extra.valor)} para quem bate todas as metas`:'Não definido'}</span></div></div>
-    <div class="bk dest"><div class="l"><small>TOTAL GERAL</small><span class="ic" style="background:#F4F3FF;color:#7A5AF8"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span></div><div><b>${brl(T('bPr')+T('exPr'))}</b><span>Atual: ${brl(T('bAt')+T('exAt'))}</span></div></div></div></div>
-   <div class="sec">Desempenho por categoria <small>meta, tendência e bônus de cada um</small></div>
-   <div class="tw"><table><tr><th rowspan="2" style="vertical-align:bottom">${S.modo==='func'?'Você':'Vendedor'}</th>${C.cats.map(c=>`<th colspan="4" style="text-align:center;border-left:1px solid var(--line)">${esc(c.nome)}</th>`).join('')}<th rowspan="2" style="vertical-align:bottom;border-left:1px solid var(--line)">Bônus</th></tr>
-   <tr>${C.cats.map(()=>'<th style="border-left:1px solid var(--line)">Meta</th><th>Tend.</th><th>% Ating.</th><th>Bônus</th>').join('')}</tr>
-   ${linhas.map(l=>`<tr><td><b>${esc(l.p.nome)}</b><br><span style="font-size:11.5px;color:var(--mut)">${l.nAt}/${l.nTot} metas</span></td>${l.ind.map(x=>`<td style="border-left:1px solid #F0F2F6">${x.meta?valFmt(x.cat,x.meta):'—'}</td><td>${valFmt(x.cat,x.tend)}</td><td><span class="${x.at>=100?'ok':x.at>=80?'w':'bad'}">${pct(x.at)}</span></td><td style="color:var(--pri);font-weight:700">${brl(bonusDe(x.cat,x.tp))}</td>`).join('')}<td style="border-left:1px solid #F0F2F6"><b style="color:var(--ok)">${brl(l.bPr+l.exPr)}</b><br><span style="font-size:11.5px;color:var(--mut)">atual ${brl(l.bAt+l.exAt)}</span></td></tr>`).join('')||`<tr><td colspan="${C.cats.length*4+2}" class="vazio">Sem pessoas.</td></tr>`}</table></div>
-   <p style="color:var(--mut);font-size:12.5px;margin-top:10px">O bônus de cada categoria usa a maior faixa atingida (ex.: 80%, 100%, 120% da meta). "Atual" é com o que já foi feito; o valor grande é a projeção se o ritmo continuar.</p>`;
-  ligarFiltros(); }
+   `<div class="barra"><button class="btn sm" id="pAtu">${MM_SVG(ICO_TP.atu,'currentColor',15)} Atualizar</button>${linhas.length?`<button class="btn sm" id="bXls">${MM_SVG(ICO_TP.planilha,'currentColor',15)} Exportar planilha (Excel)</button>`:''}</div>
+   <div class="big4"><div class="card proj">${anel(nTot?nPr/nTot*100:0,'#E8364F',150,`${nPr}/${nTot}<small style="display:block;font-size:10px;font-weight:700;color:#667085;letter-spacing:.08em">PROJEÇÃO METAS</small>`)}<span style="color:var(--mut);font-size:12.5px;margin-top:8px">Atual: ${nAt}/${nTot} atingidas</span></div>
+    <div class="cards"><div class="bk"><div class="l"><small>BÔNUS POR METAS</small><span class="ic">$</span></div><div><b>${brl(T('bAt'))}</b><span>Projeção: ${brl(T('bPr'))}</span></div></div>
+    <div class="bk"><div class="l"><small>METAS ATINGIDAS</small><span class="ic">${ICONE.alvo}</span></div><div><b>${nAt} de ${nTot}</b><span>${S.modo==='func'?`Projeção: ${nPr} de ${nTot}`:`${todas} pessoa(s) com todas as metas`}</span></div></div>
+    <div class="bk dest"><div class="l"><small>BÔNUS EXTRA</small><span class="ic" style="background:#FEF4E2;color:#B54708"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span></div><div><b>${brl(T('exAt'))}</b><span>${+C.extra.valor?`${brl(C.extra.valor)} para quem bate todas as metas`:'Não definido'}</span></div></div>
+    <div class="bk dest"><div class="l"><small>TOTAL GERAL</small><span class="ic" style="background:#F4F3FF;color:#7A5AF8"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span></div><div><b>${brl(T('bAt')+T('exAt'))}</b><span>Projeção: ${brl(T('bPr')+T('exPr'))}</span></div></div></div></div>
+   <div class="sec">${S.modo==='func'?'Seu bônus por categoria':'Bônus por categoria e por pessoa'} <small>meta, realizado, % atingido e bônus de hoje</small></div>
+   <div class="tw"><table><tr><th rowspan="2" style="vertical-align:bottom;text-align:left">${S.modo==='func'?'Você':'Pessoa'}</th>${C.cats.map(c=>`<th colspan="4" style="text-align:center;border-left:1px solid var(--line)">${esc(c.nome)}</th>`).join('')}<th rowspan="2" style="vertical-align:bottom;border-left:1px solid var(--line)">Bônus</th></tr>
+   <tr>${C.cats.map(()=>'<th style="border-left:1px solid var(--line)">Meta</th><th>Realizado</th><th>% Ating.</th><th>Bônus</th>').join('')}</tr>
+   ${linhas.map(l=>`<tr><td style="text-align:left"><b>${esc(l.p.nome)}</b><br><span style="font-size:11.5px;color:var(--mut)">${l.ger?'Gerente · ':''}${l.nAt}/${l.nTot} metas</span></td>${l.ind.map(x=>`<td style="border-left:1px solid #F0F2F6">${x.meta?valFmt(x.cat,x.meta):'—'}</td><td>${valFmt(x.cat,x.real)}</td><td>${x.meta?`<span class="${x.at>=100?'ok':x.at>=80?'w':'bad'}">${pct(x.at)}</span>`:'—'}</td><td style="color:var(--pri);font-weight:700">${brl(bonusDe(x.cat,x.at))}</td>`).join('')}<td style="border-left:1px solid #F0F2F6"><b style="color:var(--ok)">${brl(l.bAt+l.exAt)}</b><br><span style="font-size:11.5px;color:var(--mut)">projeção ${brl(l.bPr+l.exPr)}</span></td></tr>`).join('')||`<tr><td colspan="${C.cats.length*4+2}" class="vazio">Sem pessoas.</td></tr>`}
+   ${linhas.length>1?`<tr class="tot"><td style="text-align:left">Total geral</td>${tot.map(t=>`<td style="border-left:1px solid #F0F2F6">${t.meta?valFmt(t.cat,t.meta):'—'}</td><td>${valFmt(t.cat,t.real)}</td><td>${t.meta?pct(t.at):'—'}</td><td>${brl(t.b)}</td>`).join('')}<td style="border-left:1px solid #F0F2F6">${brl(T('bAt')+T('exAt'))}</td></tr>`:''}</table></div>
+   <p style="color:var(--mut);font-size:12.5px;margin-top:10px">O bônus de cada categoria usa a maior faixa atingida (ex.: 80%, 100%, 120% da meta). A tabela mostra o bônus de hoje, com o que já foi feito; a projeção é o bônus se o ritmo continuar até o fim do mês.</p>`;
+  ligarFiltros(); ligarBarra();
+  $('#bXls')&&($('#bXls').onclick=()=>exportarBonus(linhas,tot)); }
+// planilha do bônus (abre no Excel): separador ; e vírgula decimal, como o Excel em português espera; o arquivo fica só no aparelho de quem baixou
+function exportarBonus(linhas,tot){ const n=v=>(Math.round((+v||0)*100)/100).toFixed(2).replace('.',','), cel=v=>/[;"\n]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':String(v);
+  const cab=['Pessoa','Cargo',...C.cats.flatMap(c=>[c.nome+' - meta',c.nome+' - realizado',c.nome+' - % atingido',c.nome+' - bônus']),'Bônus de hoje','Bônus extra de hoje','Projeção do bônus'];
+  const ls=linhas.map(l=>[l.p.nome,l.ger?'Gerente':'Vendedor',...l.ind.flatMap(x=>[n(x.meta),n(x.real),n(x.at),n(bonusDe(x.cat,x.at))]),n(l.bAt),n(l.exAt),n(l.bPr+l.exPr)]);
+  if(linhas.length>1) ls.push(['Total geral','',...tot.flatMap(t=>[n(t.meta),n(t.real),n(t.at),n(t.b)]),n(linhas.reduce((s,l)=>s+l.bAt,0)),n(linhas.reduce((s,l)=>s+l.exAt,0)),n(linhas.reduce((s,l)=>s+l.bPr+l.exPr,0))]);
+  const txt='﻿'+[cab,...ls].map(r=>r.map(cel).join(';')).join('\r\n'), a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/csv;charset=utf-8'})); a.download=`bonus-${(S.escopos.find(e=>e[0]===S.escopo)?.[1]||'loja').replace(/[^\wÀ-ÿ-]+/g,'-')}-${S.mes}.csv`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500); toast('Planilha baixada.'); }
 
 function vEquipe(){
   D.list('metasPessoas',[['escopo','==',S.escopo]]).then(ps=>{ ps.sort((a,b)=>(a.ativo===false)-(b.ativo===false)||String(a.nome).localeCompare(b.nome));
@@ -528,9 +575,9 @@ function vEquipe(){
 function vConfig(){ const pl=C.plano, cats=JSON.parse(JSON.stringify(C.cats)), metas=JSON.parse(JSON.stringify(C.metas)), extra={...C.extra}; let sab=pl.sabado??C.planoAnt.sabado??.5, rk=pl.ranking||C.planoAnt.ranking||'posicao'; const fechado=!!C.fech?.fechado;
   const desenha=()=>{ $('#view').innerHTML=`<div class="hd"><div><h1>Metas e bônus</h1><p>Do jeito que você quiser: crie as categorias, a meta de cada pessoa e quanto cada uma ganha ao bater. Vale para ${esc(mesNome(S.mes))}.</p></div><div class="row"><button class="btn" id="cCopiar">Copiar do mês anterior</button><button class="btn pri" id="cSalvar" ${fechado?'disabled':''}>Salvar metas</button></div></div>${filtros(false)}
     ${fechado?`<div class="card" style="margin-bottom:16px;border-color:#FEDF89">${MM_SVG(MM_ICO.cadeado,'#B54708')} <b>Este mês foi fechado.</b> As metas não mudam mais. Uma correção agora é um ajuste registrado, na aba Fechamento.</div>`:''}
-    <div class="card"><h3 style="margin:0 0 4px;font-size:16px">1. Categorias e bônus</h3><p style="color:var(--mut);margin:0 0 12px;font-size:13px">Bônus por faixa: ao chegar em X% da meta, ganha R$ Y (vale a maior faixa atingida).</p>
+    <div class="card"><h3 style="margin:0 0 4px;font-size:16px">1. Categorias e bônus</h3><p style="color:var(--mut);margin:0 0 12px;font-size:13px">Bônus por faixa: ao chegar em X% da meta, ganha R$ Y (vale a maior faixa atingida).${S.dc?' Nas vendas do DATACON, a medida escolhe se a categoria conta em valor (R$) ou em unidades. Só entra a venda que o caixa deu baixa de recebido.':''}</p>
       ${cats.map((c,i)=>`<div class="cfg-cat" data-i="${i}"><label>Nome<input data-k="nome" value="${esc(c.nome)}" maxlength="30"></label><label>Medida<select data-k="tipo"><option value="qtd" ${c.tipo==='qtd'?'selected':''}>Quantidade</option><option value="rs" ${c.tipo==='rs'?'selected':''}>Valor (R$)</option></select></label>
-        <label>Como conta<select data-k="fonte">${Object.entries(FONTES).filter(([k])=>k!=='manual'&&(S.escopo==='nexum'?FONTES_CRM.includes(k):!FONTES_CRM.includes(k)&&(ehDc(S.escopo)||!FONTES_DC.includes(k)))).map(([k,n])=>`<option value="${k}" ${c.fonte===k?'selected':''}>${n}</option>`).join('')}</select></label><button class="btn sm" data-rm="${i}" title="Tirar">Tirar</button>
+        <label>Como conta<select data-k="fonte">${fontesDe(c).map(([k,n])=>`<option value="${k}" ${c.fonte===k?'selected':''}>${n}</option>`).join('')}</select></label><button class="btn sm" data-rm="${i}" title="Tirar">Tirar</button>
         <div class="fx" style="grid-column:1/-1">Bônus:${[0,1,2].map(j=>{ const f=(c.bonus||[])[j]||{pct:[80,100,120][j],valor:''}; return ` ao chegar em <input data-b="${j}" data-bk="pct" type="number" value="${f.pct}" min="1" max="300">% ganha R$ <input data-b="${j}" data-bk="valor" type="number" value="${f.valor}" min="0" step="1">`; }).join(' ·')}</div></div>`).join('')}
       <button class="btn sm" id="cAdd">+ Categoria</button>
       <div class="g3" style="margin-top:14px"><label>Bônus extra para quem bater TODAS as metas (R$)<input id="cExtra" type="number" min="0" value="${+extra.valor||''}"></label><label>Sábado conta como<select id="cSab"><option value="1" ${sab==1?'selected':''}>Dia inteiro</option><option value=".5" ${sab==.5?'selected':''}>Meio dia</option><option value="0" ${sab==0?'selected':''}>Não conta</option></select></label><label>Ranking para a equipe<select id="cRk"><option value="posicao" ${rk!=='top3'?'selected':''}>Cada um vê só a própria posição</option><option value="top3" ${rk==='top3'?'selected':''}>Mostrar também o primeiro nome dos 3 primeiros</option></select></label></div></div>
@@ -539,9 +586,11 @@ function vConfig(){ const pl=C.plano, cats=JSON.parse(JSON.stringify(C.cats)), m
       <tr style="background:#F8FAFF"><td><b>Todos</b></td>${cats.map(c=>`<td><input data-todos="${c.id}" type="number" min="0" placeholder="—"></td>`).join('')}</tr>
       ${C.pessoas.map(p=>ehGer(p.cpf)?`<tr style="background:#FAFBFD"><td>${esc(p.nome)}<br><span style="font-size:11.5px;color:var(--mut)">Gerente: soma da equipe ativa</span></td>${cats.map(c=>`<td style="color:var(--pri);font-weight:700">${c.tipo==='rs'?brl(C.pessoas.filter(x=>!ehGer(x.cpf)).reduce((s,x)=>s+(+metas[x.cpf]?.[c.id]||0),0)):num(C.pessoas.filter(x=>!ehGer(x.cpf)).reduce((s,x)=>s+(+metas[x.cpf]?.[c.id]||0),0))}</td>`).join('')}</tr>`:`<tr><td>${esc(p.nome)}</td>${cats.map(c=>`<td><input data-m="${p.cpf}" data-c="${c.id}" type="number" min="0" value="${metas[p.cpf]?.[c.id]??''}"></td>`).join('')}</tr>`).join('')||`<tr><td colspan="${cats.length+1}" class="vazio">A equipe desta loja ainda não chegou do DATACON.</td></tr>`}</table></div></div>`;
     ligarFiltros();
+    if(!podeDefinir()){ $$('#view .card input,#view .card select,#view .card button').forEach(x=>x.disabled=true); ['#cSalvar','#cCopiar','#cAdd'].forEach(k=>$(k)?.remove()); $$('[data-rm]').forEach(x=>x.remove());
+      $('#view .hd').insertAdjacentHTML('afterend',`<div class="card" style="margin-bottom:16px;border-color:#B2CCFF">${MM_SVG(MM_ICO.cadeado,'#1F5FE8')} <b>Só o administrador da loja define as metas, o bônus e as campanhas.</b> Aqui você acompanha o que foi definido.</div>`); return; }
     const ler=()=>{ $$('.cfg-cat').forEach(el=>{ const c=cats[+el.dataset.i]; el.querySelectorAll('[data-k]').forEach(i=>c[i.dataset.k]=i.value); c.bonus=[0,1,2].map(j=>({pct:+el.querySelector(`[data-b="${j}"][data-bk="pct"]`).value||0,valor:+el.querySelector(`[data-b="${j}"][data-bk="valor"]`).value||0})).filter(f=>f.pct>0&&f.valor>0); });
       $$('[data-m]').forEach(i=>{ (metas[i.dataset.m] ||= {})[i.dataset.c]=i.value===''?null:+i.value; }); extra.valor=+$('#cExtra').value||0; sab=+$('#cSab').value; rk=$('#cRk').value; };
-    $('#cAdd').onclick=()=>{ ler(); cats.push({id:'c'+Date.now().toString(36),nome:'Nova categoria',tipo:'qtd',fonte:'sis_qtd',bonus:[],cor:CORES[cats.length%CORES.length]}); desenha(); };
+    $('#cAdd').onclick=()=>{ ler(); cats.push({id:'c'+Date.now().toString(36),nome:'Nova categoria',tipo:'qtd',fonte:S.dc?'dc_aparelho':'sis_qtd',bonus:[],cor:CORES[cats.length%CORES.length]}); desenha(); };
     $$('[data-rm]').forEach(b=>b.onclick=()=>{ ler(); if(!confirm('Tirar esta categoria das metas deste mês?')) return; cats.splice(+b.dataset.rm,1); desenha(); });
     $$('[data-todos]').forEach(i=>i.onchange=()=>{ $$(`[data-c="${i.dataset.todos}"]`).forEach(x=>x.value=i.value); ler(); desenha(); });
     $$('[data-m]').forEach(i=>i.onchange=()=>{ ler(); desenha(); });
@@ -554,7 +603,7 @@ function vConfig(){ const pl=C.plano, cats=JSON.parse(JSON.stringify(C.cats)), m
 function vLink(){ const msg=`As suas metas e o seu bônus do mês estão no app Minhas Metas: ${URL_APP}\nEntre com a sua matrícula do DATACON e a mesma senha do DATACON.`;
   $('#view').innerHTML=`<div class="hd"><div><h1>Link da equipe</h1><p>Mande este link para a equipe. Cada pessoa entra com a matrícula e a senha do DATACON, depois que o login é liberado.</p></div></div>
    <div class="card"><div class="row" style="gap:10px"><input readonly value="${esc(URL_APP)}" style="flex:1;min-width:240px"><button class="btn" id="lkC">Copiar link</button><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(msg)}">Mandar no WhatsApp</a></div>
-   <ol style="margin:18px 0 0;padding-left:20px;line-height:1.9;color:#344054"><li>A equipe e as vendas chegam sozinhas do DATACON. Quem é vendedor ou gerente da loja no DATACON já aparece em <b>Equipe</b>.</li><li>Defina as categorias, as metas e o bônus do mês em <b>Metas e bônus</b>. Só o dono e o gerente fazem isso.</li><li>Mande o link. A pessoa entra com a matrícula e a mesma senha do DATACON.</li><li>Cada venda feita no DATACON entra nas metas em poucos minutos, sem lançar nada.</li><li>Esqueceu a senha? O Admin Master do DATACON manda um novo link por e-mail e a pessoa cria outra senha.</li></ol></div>`;
+   <ol style="margin:18px 0 0;padding-left:20px;line-height:1.9;color:#344054"><li>A equipe e as vendas chegam sozinhas do DATACON. Quem é vendedor ou gerente da loja no DATACON já aparece em <b>Equipe</b>.</li><li>Defina as categorias, as metas e o bônus do mês em <b>Metas e bônus</b>. Nas lojas do DATACON, só o administrador da loja faz isso.</li><li>Mande o link. A pessoa entra com a matrícula e a mesma senha do DATACON.</li><li>Cada venda feita no DATACON entra nas metas assim que o caixa dá a baixa de recebido, sem lançar nada. Venda sem baixa não conta.</li><li>Esqueceu a senha? O Admin Master do DATACON manda um novo link por e-mail e a pessoa cria outra senha.</li></ol></div>`;
   $('#lkC').onclick=()=>navigator.clipboard?.writeText(URL_APP).then(()=>toast('Link copiado')); }
 
 /* ===== Fase 12: ranking, campanhas, fechamento do mês, conquistas e avisos. O servidor calcula com o mesmo motor deste app ===== */
@@ -572,9 +621,11 @@ const MM_ICO={
   medalha:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
   aviso:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
   cadeado:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
-const MM_FONTE_CAMP={sis_qtd:'Aparelhos vendidos',sis_rs:'Faturamento de aparelhos',sis_capas:'Capas vendidas',sis_pel:'Películas vendidas',sis_acess:'Faturamento de acessórios',sis_fat:'Faturamento total'};
+const MM_FONTE_CAMP={sis_qtd:'Aparelhos vendidos',sis_rs:'Faturamento de aparelhos',sis_capas:'Capas vendidas',sis_pel:'Películas vendidas',sis_acess:'Faturamento de acessórios',sis_fat:'Faturamento total',
+  dc_ap_qtd:'Aparelhos (unidades)',dc_ap_rs:'Aparelhos (R$)',dc_seg_qtd:'Seguros (unidades)',dc_seg_rs:'Seguros (R$)',dc_cap_qtd:'Capas (unidades)',dc_cap_rs:'Capas (R$)',dc_pel_qtd:'Películas (unidades)',dc_pel_rs:'Películas (R$)',dc_acs_qtd:'Outros acessórios (unidades)',dc_acs_rs:'Outros acessórios (R$)',dc_tot_qtd:'Itens vendidos (unidades)',dc_tot_rs:'Todas as vendas (R$)'};
+const MM_CAMP_DC=Object.keys(MM_FONTE_CAMP).filter(k=>k.startsWith('dc_'));
 const MM_CAMPO={aparelhos:'Aparelhos',faturamento:'Faturamento de aparelhos',capas:'Capas',peliculas:'Películas',acessorios:'Acessórios (R$)',fatTotal:'Faturamento total',vendas:'Vendas',perdidas:'Orçamentos perdidos'};
-const mmRs=f=>['sis_rs','sis_acess','sis_fat'].includes(f);
+const mmRs=f=>['sis_rs','sis_acess','sis_fat'].includes(f)||/^dc_.*_rs$/.test(f);
 const mmVal=(f,v)=>mmRs(f)?brl2(v):num(v);
 const mmData=d=>d?String(d).slice(8,10)+'/'+String(d).slice(5,7):'';
 const mmQuando=ms=>ms?new Date(+ms).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}):'';
@@ -593,15 +644,15 @@ async function vRanking(){ const T='Ranking';
   catch(e){ mmSem(T,e.message); } }
 
 async function vCampanhas(){ const T='Campanhas';
-  try{ const r=await mmApi('campanhas',{mes:S.mes}), ges=S.modo==='gestor', fontes=ehDc(S.escopo)?Object.keys(MM_FONTE_CAMP):S.escopo==='nexum'?[]:['sis_qtd','sis_rs'];
+  try{ const r=await mmApi('campanhas',{mes:S.mes}), ges=S.modo==='gestor', def=ges&&podeDefinir()&&r.adm!==false, fontes=ehDc(S.escopo)?MM_CAMP_DC:S.escopo==='nexum'?[]:['sis_qtd','sis_rs'];
     const pill=c=>({AGENDADA:'<span class="pill p-w">Agendada</span>',EM_ANDAMENTO:'<span class="pill p-ok">Em andamento</span>',ENCERRADA:'<span class="pill p-g">Encerrada</span>',CANCELADA:'<span class="pill p-g">Cancelada</span>'})[c.situacao]||'';
     const aviso=c=>c.semBase?'<p class="w" style="font-size:12.5px;margin:8px 0 0">Faltou a foto das vendas do dia anterior ao início, então o resultado desta campanha não pode ser calculado.</p>':c.semDados?'<p class="w" style="font-size:12.5px;margin:8px 0 0">Nenhuma venda chegou durante a campanha, então o resultado não pode ser calculado.</p>':'';
     const card=c=>`<div class="card" style="margin-bottom:14px"><div class="row" style="justify-content:space-between"><div><b style="font-size:16px">${MM_SVG(MM_ICO.CAMPANHA,'#1F5FE8')} ${esc(c.nome)}</b> ${pill(c)}<div style="color:var(--mut);font-size:13px;margin-top:4px">${esc(MM_FONTE_CAMP[c.fonte]||'')} · de ${mmData(c.inicio)} a ${mmData(c.fim)} · alvo ${mmVal(c.fonte,c.alvo)} · prêmio ${brl2(c.premio)}</div></div>
-      ${ges&&c.situacao!=='CANCELADA'&&c.situacao!=='ENCERRADA'?`<button class="btn sm" data-canc="${esc(c.id)}">Cancelar</button>`:''}</div>
+      ${def&&c.situacao!=='CANCELADA'&&c.situacao!=='ENCERRADA'?`<button class="btn sm" data-canc="${esc(c.id)}">Cancelar</button>`:''}</div>
       ${c.situacao==='CANCELADA'?`<p style="color:var(--mut);font-size:12.5px;margin:8px 0 0">Motivo: ${esc(c.motivoCancelamento)}</p>`:c.situacao==='AGENDADA'?'':aviso(c)||(c.pessoas?`<div class="tw" style="margin-top:10px"><table><tr><th style="text-align:left">Pessoa</th><th>Feito na campanha</th><th>Situação</th></tr>${c.pessoas.map(p=>`<tr><td style="text-align:left">${esc(p.nome)}</td><td>${mmVal(c.fonte,p.valor)}</td><td>${p.atingiu?'<span class="pill p-ok">Bateu o alvo</span>':`<span class="pill p-g">Falta ${mmVal(c.fonte,Math.max(0,c.alvo-p.valor))}</span>`}</td></tr>`).join('')||'<tr><td colspan="3" class="vazio">Sem vendedores.</td></tr>'}</table></div>`
         :c.eu?`<div class="ft" style="--c:${c.eu.atingiu?'#12B76A':'#1F5FE8'};margin-top:10px"><div class="bar"><i><s style="width:${Math.min(100,c.alvo?c.eu.valor/c.alvo*100:0)}%"></s></i><b>${mmVal(c.fonte,c.eu.valor)}</b></div><div class="kv"><span>${c.eu.atingiu?'ALVO BATIDO':'FALTA'}</span><b>${c.eu.atingiu?brl2(c.premio):mmVal(c.fonte,c.eu.falta)}</b></div></div>`:'')}</div>`;
     mmTela(T,ges?'Prêmios por período, além das metas do mês. O valor conta só o que cada vendedor vendeu dentro do período.':'Prêmios por período, além das metas do mês',
-      `${ges?(fontes.length?'<div class="row" style="margin-bottom:14px"><button class="btn pri" id="mmNova">Nova campanha</button></div>':'<div class="card vazio" style="margin-bottom:14px">As campanhas usam as vendas que chegam do sistema. Nesta equipe as metas não têm vendas automáticas.</div>'):''}
+      `${ges&&!def?'<div class="card" style="margin-bottom:14px;color:var(--mut)">Só o administrador da loja cria e cancela campanhas.</div>':''}${def?(fontes.length?'<div class="row" style="margin-bottom:14px"><button class="btn pri" id="mmNova">Nova campanha</button></div>':'<div class="card vazio" style="margin-bottom:14px">As campanhas usam as vendas que chegam do sistema. Nesta equipe as metas não têm vendas automáticas.</div>'):''}
        ${r.campanhas.map(card).join('')||'<div class="card vazio">Nenhuma campanha neste mês.</div>'}`);
     $('#mmNova')&&($('#mmNova').onclick=()=>{ const hj=hojeISO(), m=S.mes>hj.slice(0,7)?S.mes:hj.slice(0,7), ini=S.mes>hj.slice(0,7)?S.mes+'-01':hj, ult=m+'-'+String(new Date(+m.slice(0,4),+m.slice(5,7),0).getDate()).padStart(2,'0');
       modal('Nova campanha',`<div class="g3" style="grid-template-columns:1fr 1fr"><label style="grid-column:1/-1">Nome<input id="mcNome" maxlength="60" placeholder="Ex.: Semana das capas"></label>
@@ -627,9 +678,9 @@ async function vFechamento(){ const T=S.modo==='gestor'?'Fechamento do mês':'Re
     if(r.eu!==undefined){ const p=r.eu; if(!p) return mmSem(T,'Você não estava nas metas deste mês.');
       return mmTela(T,cab2,`<div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));display:grid;gap:12px">${[['METAS BATIDAS',p.nAt+' de '+p.nTot],['POSIÇÃO',p.posicao?p.posicao+'º':'—'],['BÔNUS DAS METAS',brl2(p.bonus)],['BÔNUS EXTRA',brl2(p.extra)],['CAMPANHAS',brl2(p.campanhasValor)],['AJUSTES',brl2(p.ajustes)],['TOTAL',brl2(p.total)]].map(([k,v])=>`<div class="card"><div class="kv"><span>${k}</span><b>${v}</b></div></div>`).join('')}</div>
         ${(r.ajustes||[]).length?`<div class="sec">Ajustes</div><div class="tw"><table><tr><th>Data</th><th>Valor</th><th style="text-align:left">Motivo</th></tr>${r.ajustes.map(a=>`<tr><td>${mmQuando(a.em)}</td><td>${brl2(a.valor)}</td><td style="text-align:left">${esc(a.motivo)}</td></tr>`).join('')}</table></div>`:''}`); }
-    mmTela(T,cab2,`<div class="tw"><table><tr><th style="text-align:left">Pessoa</th><th>Metas</th><th>Posição</th><th>Bônus</th><th>Extra</th><th>Campanhas</th><th>Ajustes</th><th>Total</th>${r.gestor?'<th></th>':''}</tr>
-      ${r.pessoas.map(p=>`<tr><td style="text-align:left"><b>${esc(p.nome)}</b>${p.cargo==='GERENTE'?'<br><span style="font-size:11.5px;color:var(--mut)">Gerente</span>':''}</td><td>${p.nAt}/${p.nTot}</td><td>${p.posicao?p.posicao+'º':'—'}</td><td>${brl2(p.bonus)}</td><td>${brl2(p.extra)}</td><td>${brl2(p.campanhasValor)}</td><td>${brl2(p.ajustes)}</td><td><b>${brl2(p.total)}</b></td>${r.gestor?`<td><button class="btn sm" data-aj="${esc(p.chave)}" data-nome="${esc(p.nome)}">Ajuste</button></td>`:''}</tr>`).join('')}
-      <tr style="background:#F8FAFF"><td style="text-align:left"><b>Total</b></td><td colspan="6"></td><td><b>${brl2(r.totalGeral)}</b></td>${r.gestor?'<td></td>':''}</tr></table></div>
+    mmTela(T,cab2,`<div class="tw"><table><tr><th style="text-align:left">Pessoa</th><th>Metas</th><th>Posição</th><th>Bônus</th><th>Extra</th><th>Campanhas</th><th>Ajustes</th><th>Total</th>${r.gestor&&r.adm!==false&&podeDefinir()?'<th></th>':''}</tr>
+      ${r.pessoas.map(p=>`<tr><td style="text-align:left"><b>${esc(p.nome)}</b>${p.cargo==='GERENTE'?'<br><span style="font-size:11.5px;color:var(--mut)">Gerente</span>':''}</td><td>${p.nAt}/${p.nTot}</td><td>${p.posicao?p.posicao+'º':'—'}</td><td>${brl2(p.bonus)}</td><td>${brl2(p.extra)}</td><td>${brl2(p.campanhasValor)}</td><td>${brl2(p.ajustes)}</td><td><b>${brl2(p.total)}</b></td>${r.gestor&&r.adm!==false&&podeDefinir()?`<td><button class="btn sm" data-aj="${esc(p.chave)}" data-nome="${esc(p.nome)}">Ajuste</button></td>`:''}</tr>`).join('')}
+      <tr style="background:#F8FAFF"><td style="text-align:left"><b>Total</b></td><td colspan="6"></td><td><b>${brl2(r.totalGeral)}</b></td>${r.gestor&&r.adm!==false&&podeDefinir()?'<td></td>':''}</tr></table></div>
       ${r.mudancas.length?`<div class="sec">${MM_SVG(MM_ICO.aviso,'#B54708')} Vendas que mudaram depois do fechamento</div><div class="card"><p style="margin:0 0 8px;color:var(--mut);font-size:13px">Um cancelamento ou uma devolução chegou do DATACON depois que o mês foi fechado. O fechamento não muda sozinho: se for o caso, registre um ajuste para a pessoa.</p>${r.mudancas.map(m=>`<div style="margin:6px 0"><b>${esc(m.nome)}</b>: ${m.campos.map(c=>`${esc(MM_CAMPO[c.campo]||c.campo)} de ${num(c.antes)} para ${num(c.agora)}`).join('; ')}</div>`).join('')}</div>`:''}
       ${r.ajustes.length?`<div class="sec">Ajustes registrados</div><div class="tw"><table><tr><th>Data</th><th style="text-align:left">Pessoa</th><th>Valor</th><th style="text-align:left">Motivo</th><th>Por</th></tr>${r.ajustes.map(a=>`<tr><td>${mmQuando(a.em)}</td><td style="text-align:left">${esc(a.nome)}</td><td>${brl2(a.valor)}</td><td style="text-align:left">${esc(a.motivo)}</td><td>${esc(a.por?.nome||'')}</td></tr>`).join('')}</table></div>`:''}
       <p style="color:var(--mut);font-size:12.5px;margin-top:10px">Ajuste não se apaga. Para desfazer, registre um ajuste com o valor contrário e o motivo.</p>`);
@@ -690,6 +741,11 @@ if(!instalado()&&(ehIOS||/android/i.test(navigator.userAgent))) setTimeout(mostr
     catch(e){ mostrarLogin('Não foi possível entrar: '+e.message); } });
 })();
 
+// 13/12: as vendas chegam do DATACON na hora da baixa no caixa; painel, bônus, ranking e campanhas se atualizam sozinhos a cada minuto
+function atualizarQuieto(){ if(document.visibilityState!=='visible'||!S.modo||$('#app').hidden||document.querySelector('.modal')||!['painel','bonus','ranking','campanhas'].includes(S.tab)) return;
+  const a=document.activeElement; if(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)&&a.closest('#view')) return;
+  const y=scrollY; S.quieto=1; Promise.resolve(render()).finally(()=>{ S.quieto=0; scrollTo(0,y); }); }
+setInterval(atualizarQuieto,60000); document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') atualizarQuieto(); });
 const FBX=()=>typeof fb!=='undefined'&&fb&&fb.auth?.currentUser?fb:null;
 /* ===== REINICIAR O SISTEMA: obedece ao reinício geral pedido pelo dono, e barra de erro (nov/2026) ===== */
 (()=>{ const carregou=Date.now(); let un=null;
