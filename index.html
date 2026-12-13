@@ -370,7 +370,15 @@ $('#bEntrar').onclick=async()=>{ const raw=$('#lUser').value.trim(), senha=$('#l
     if(DEMO){ if(emailLike(raw)){ const dono=/dono|wevellen/i.test(raw); await iniciarGestor({uid:'g1',nome:dono?'Wevellen':'Isabela Moura',role:dono?'DONO':'GERENTE',lojaId:'l1'}); }
       else { const c=soD(raw), p=Object.values(D.store.metasPessoas).find(x=>x.cpf===c||x.matricula===c); if(!p) throw new Error('Login não encontrado na demonstração.'); iniciarFunc(p.cpf); } b.disabled=false; return; }
     if(!emailLike(raw)&&!ehMatricula(raw)&&!cpfOk(soD(raw))) throw new Error('Matrícula inválida. Digite a sua matrícula do DATACON (7 números).');
-    await entrarMetas({login:emailLike(raw)?raw.toLowerCase():raw,senha});
+    const lg=emailLike(raw)?raw.toLowerCase():raw;
+    // 13/12: com e-mail, a senha é conferida direto no DATACON, neste aparelho, igual ao site do DATACON; vai ao servidor só o token desse login.
+    // Se o DATACON não aceitar a senha, tenta a senha do Minhas Metas pelo caminho de sempre.
+    if(emailLike(raw)){ let tk='';
+      try{ const c=await fb.au.signInWithEmailAndPassword(fb.dcAuth,lg,senha); tk=await c.user.getIdToken(); }
+      catch(e){ const c=String(e?.code||''); if(/too-many-requests|user-disabled|network/.test(c)) throw new Error(msgDc(e)); }
+      if(tk){ fb.au.signOut(fb.dcAuth).catch(()=>{}); await entrarMetas({login:lg,idTokenDc:tk}); b.disabled=false; return; } }
+    try{ await entrarMetas({login:lg,senha}); }
+    catch(e){ if(!emailLike(raw)&&/^Matrícula ou senha incorretas\.$/.test(e.message||'')) throw new Error('Matrícula ou senha incorretas. Você também pode entrar com o e-mail e a senha do DATACON.'); throw e; }
     b.disabled=false; return;
   }catch(er){ $('#lMsg').textContent=er.message||'Não foi possível entrar.'; fb?.dcAuth&&fb.au.signOut(fb.dcAuth).catch(()=>{}); }
   b.disabled=false; };
