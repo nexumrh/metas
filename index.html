@@ -204,7 +204,7 @@ const URL_APP=location.origin+location.pathname;
 const CARGOS={VENDEDOR:'Vendedor',GERENTE:'Gerente',VENDEDOR_INTERNO:'Vendedor interno',FINANCEIRO:'Financeiro',SUPORTE:'Suporte',OUTRO:'Outro'};
 const FONTES={manual:'Sem fonte (não conta)',sis_qtd:'Do DATACON: aparelhos vendidos',sis_rs:'Do DATACON: faturamento de aparelhos',sis_capas:'Do DATACON: capas vendidas',sis_pel:'Do DATACON: películas vendidas',sis_acess:'Do DATACON: faturamento de acessórios',sis_fat:'Do DATACON: faturamento total',sat_media:'Do CRM: nota média de satisfação',sat_bons:'Do CRM: avaliações nota 4 ou 5',atend_qtd:'Do CRM: atendimentos finalizados',sis_conv:'Do DATACON: conversão (vendas ÷ vendas mais orçamentos perdidos, %)'};
 const FONTES_CRM=['sat_media','sat_bons','atend_qtd'], FONTES_DC=['sis_capas','sis_pel','sis_acess','sis_fat','sis_conv'], ehMedia=cat=>cat.fonte==='sat_media';
-const ehDc=e=>/^dc\d+_./.test(String(e||''));
+const ehDc=e=>/^dc[A-Z0-9]+_./.test(String(e||''));
 const CORES=['#1F5FE8','#E8364F','#F59E0B','#12B76A','#7A5AF8','#0BA5EC','#EE46BC','#475467'];
 // Fase 12: motor unico do Minhas Metas. O mesmo texto vai no app (metas-index.html) e no servidor NexumCell,
 // para a conta do painel, do bonus, do ranking, dos alertas e do fechamento ser sempre a mesma.
@@ -216,7 +216,7 @@ var MOTOR_METAS = (function () {
   };
   // campo do envio (auto) que cada fonte usa; sis_conv e sat_media sao taxas e tem conta propria
   var CAMPO = { sat_bons: "satBons", atend_qtd: "atendidos", sis_qtd: "aparelhos", sis_rs: "faturamento", sis_capas: "capas", sis_pel: "peliculas", sis_acess: "acessorios", sis_fat: "fatTotal" };
-  var ehDc = function (e) { return /^dc\d+_./.test(String(e || "")); };
+  var ehDc = function (e) { return /^dc[A-Z0-9]+_./.test(String(e || "")); };
   var ehMedia = function (cat) { return cat.fonte === "sat_media"; };
   var ehTaxa = function (cat) { return cat.fonte === "sis_conv"; };
   function categorias(plano, planoAnt, escopo) {
