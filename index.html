@@ -377,11 +377,28 @@ $('#bEntrar').onclick=async()=>{ const raw=$('#lUser').value.trim(), senha=$('#l
       try{ const c=await fb.au.signInWithEmailAndPassword(fb.dcAuth,lg,senha); tk=await c.user.getIdToken(); }
       catch(e){ const c=String(e?.code||''); if(/too-many-requests|user-disabled|network/.test(c)) throw new Error(msgDc(e)); }
       if(tk){ fb.au.signOut(fb.dcAuth).catch(()=>{}); await entrarMetas({login:lg,idTokenDc:tk}); b.disabled=false; return; } }
+    // 13/12 (2): matrícula e CPF entram igual ao site do DATACON. Matrícula: o DATACON confere a matrícula e a senha (entrarComMatricula)
+    // e devolve o login dele; CPF: e-mail interno do CPF no DATACON. Vai ao Minhas Metas só o token desse login.
+    // Se o DATACON não aceitar a senha, tenta a senha do Minhas Metas pelo caminho de sempre.
+    if(!emailLike(raw)){ const tk=await loginDataconSemEmail(raw,senha);
+      if(tk){ await entrarMetas({login:lg,idTokenDc:tk}); b.disabled=false; return; } }
     try{ await entrarMetas({login:lg,senha}); }
-    catch(e){ if(!emailLike(raw)&&/^Matrícula ou senha incorretas\.$/.test(e.message||'')) throw new Error('Matrícula ou senha incorretas. Você também pode entrar com o e-mail e a senha do DATACON.'); throw e; }
+    catch(e){ if(!emailLike(raw)&&/^Matrícula ou senha incorretas\.$/.test(e.message||'')) throw new Error('Matrícula ou senha incorretas. Use a mesma senha que você usa para entrar no DATACON.'); throw e; }
     b.disabled=false; return;
   }catch(er){ $('#lMsg').textContent=er.message||'Não foi possível entrar.'; fb?.dcAuth&&fb.au.signOut(fb.dcAuth).catch(()=>{}); }
   b.disabled=false; };
+// 13/12 (2): login do DATACON sem e-mail. Devolve o token do DATACON ou '' quando a senha não é a do DATACON (aí vale a do Minhas Metas).
+// Bloqueio, conta desativada ou falta de internet param aqui com a mensagem do DATACON.
+async function loginDataconSemEmail(raw,senha){
+  try{
+    if(ehMatricula(raw)){ const r=await dcChamar('entrarComMatricula',{matricula:raw,senha,chaveWeb:CFGDC.apiKey,portal:'metas'});
+      if(!r||!r.token) return ''; const c=await fb.au.signInWithCustomToken(fb.dcAuth,r.token); const tk=await c.user.getIdToken(); fb.au.signOut(fb.dcAuth).catch(()=>{}); return tk; }
+    const cpf=soD(raw); if(!cpfOk(cpf)) return '';
+    const c=await fb.au.signInWithEmailAndPassword(fb.dcAuth,cpf+'@cpf.datacon.app',senha); const tk=await c.user.getIdToken(); fb.au.signOut(fb.dcAuth).catch(()=>{}); return tk;
+  }catch(e){ fb.au.signOut(fb.dcAuth).catch(()=>{}); const c=String(e?.code||''), m=String(e?.message||'');
+    if(/too-many-requests|user-disabled|network/.test(c)) throw new Error(msgDc(e));
+    if(/Muitas tentativas|Acesso bloqueado|Sem conexão/.test(m)) throw new Error(m);
+    return ''; } }
 // entrada: o DATACON confere o login liberado e a senha do Minhas Metas; no primeiro acesso pede a senha nova antes
 let _entrada=null; var _primeiro='';
 async function entrarMetas(d){ const r=await dcChamar('entrarMinhasMetas',{...d,chaveWeb:CFGDC.apiKey});
