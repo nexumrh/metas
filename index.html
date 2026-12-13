@@ -338,16 +338,36 @@ const D={ store:null,
     [[1,'peliculas',7],[1,'capas',3],[2,'peliculas',4],[2,'capas',6],[3,'peliculas',2],[0,'capas',2]].forEach(([i,c,q])=>add(pes[i].cpf,c,q,q*25,5));
     [[1,'acessorios',59],[2,'acessorios',220],[2,'seguros',180]].forEach(([i,c,v])=>add(pes[i].cpf,c,1,v,8));
     this.store={metasPessoas:Object.fromEntries(pes.map(p=>[p.id,p])),metasPlano:{['l1_'+m]:{escopo:'l1',mes:m,categorias:cats,metas,extra:{valor:200},sabado:.5,auto:{[pes[1].cpf]:{aparelhos:4,faturamento:4990,capas:7,peliculas:9,acessorios:320},[pes[2].cpf]:{aparelhos:3,faturamento:3600,capas:4,peliculas:6,acessorios:180}},autoEm:ag},['l1_'+pm]:{escopo:'l1',mes:pm,auto:{[pes[1].cpf]:{aparelhos:3,faturamento:3200}}}},metasLanc:Object.fromEntries(lanc.map(x=>[x.id,x])),lojas:{l1:{nome:'Loja Centro'},l2:{nome:'Loja Shopping'}}}; },
-  async get(c,id){ if(DEMO) return this.store[c]?.[id]?{id,...JSON.parse(JSON.stringify(this.store[c][id]))}:null; const s=await fb.m.getDoc(fb.m.doc(fb.db,c,id)); return s.exists()?{id:s.id,...s.data()}:null; },
-  async set(c,id,d){ d={...d}; delete d.id; if(DEMO){ (this.store[c] ||= {})[id]={...(this.store[c][id]||{}),...JSON.parse(JSON.stringify(d))}; return; } await fb.m.setDoc(fb.m.doc(fb.db,c,id),d,{merge:true}); },
+  async get(c,id){ if(MM_DC) return mmDado.get(c,id); if(DEMO) return this.store[c]?.[id]?{id,...JSON.parse(JSON.stringify(this.store[c][id]))}:null; const s=await fb.m.getDoc(fb.m.doc(fb.db,c,id)); return s.exists()?{id:s.id,...s.data()}:null; },
+  async set(c,id,d){ d={...d}; delete d.id; if(MM_DC) return mmDado.set(c,id,d); if(DEMO){ (this.store[c] ||= {})[id]={...(this.store[c][id]||{}),...JSON.parse(JSON.stringify(d))}; return; } await fb.m.setDoc(fb.m.doc(fb.db,c,id),d,{merge:true}); },
   async put(c,id,d){ d={...d}; delete d.id; if(DEMO){ (this.store[c] ||= {})[id]=JSON.parse(JSON.stringify(d)); return; } await fb.m.setDoc(fb.m.doc(fb.db,c,id),d); },
   async add(c,d){ if(DEMO){ const id='n'+Date.now()+Math.random().toString(36).slice(2,5); (this.store[c] ||= {})[id]={...d}; return id; } return (await fb.m.addDoc(fb.m.collection(fb.db,c),d)).id; },
   async del(c,id){ if(DEMO){ delete this.store[c]?.[id]; return; } await fb.m.deleteDoc(fb.m.doc(fb.db,c,id)); },
-  async list(c,w=[]){ if(DEMO) return Object.entries(this.store[c]||{}).map(([id,v])=>({id,...v})).filter(x=>w.every(([f,o,v])=>o==='=='?x[f]===v:o==='in'?v.includes(x[f]):true)); let q=fb.m.collection(fb.db,c); if(w.length) q=fb.m.query(q,...w.map(([f,o,v])=>fb.m.where(f,o,v))); return (await fb.m.getDocs(q)).docs.map(d=>({id:d.id,...d.data()})); }
+  async list(c,w=[]){ if(MM_DC) return mmDado.list(c,w); if(DEMO) return Object.entries(this.store[c]||{}).map(([id,v])=>({id,...v})).filter(x=>w.every(([f,o,v])=>o==='=='?x[f]===v:o==='in'?v.includes(x[f]):true)); let q=fb.m.collection(fb.db,c); if(w.length) q=fb.m.query(q,...w.map(([f,o,v])=>fb.m.where(f,o,v))); return (await fb.m.getDocs(q)).docs.map(d=>({id:d.id,...d.data()})); }
 };
+/* 13/12: o Minhas Metas agora fica dentro do DATACON. Com o login do Minhas Metas (conta mm_ do DATACON), o app lê e grava
+   pelo servidor do DATACON (mmDados e mmAcao) e não usa mais o Firebase da NexumCell. Enquanto o servidor do DATACON
+   ainda não tiver essas funções, o app entra pelo caminho antigo (NexumCell), sem mudar nada para a equipe. */
+let MM_DC=false;
+async function mmChamar(nome,dados){ const u=fb?.mmAuth?.currentUser; if(!u) throw new Error('Entre de novo no Minhas Metas.'); return dcChamar(nome,dados,await u.getIdToken()); }
+const semFuncaoMm=e=>/Função não encontrada/.test(String(e?.message||''));
+const mmDado={
+  async get(c,id){ if(!['metasPlano','metasPessoas','metasEscopos'].includes(c)) return null; const r=await mmChamar('mmDados',{op:'get',col:c,id}); return r&&r.doc?{id,...r.doc}:null; },
+  async list(c,w=[]){ if(c!=='metasPessoas') return []; const e=(w.find(x=>x[0]==='escopo')||[])[2]; if(!e) return []; const r=await mmChamar('mmDados',{op:'list',col:c,escopo:e}); return (r&&r.lista)||[]; },
+  async set(c,id,d){ if(c!=='metasPlano') throw new Error('Pedido inválido.'); await mmChamar('mmDados',{op:'set',col:c,id,dados:d}); }
+};
+async function sairTudo(){ MM_DC=false; S.modo=''; await Promise.all([fb?.auth&&fb.au.signOut(fb.auth).catch(()=>{}),fb?.mmAuth&&fb.au.signOut(fb.mmAuth).catch(()=>{})]); }
+// entra com o login do Minhas Metas do DATACON; devolve false se o servidor do DATACON ainda não tem o Minhas Metas novo
+let _mmIni=null;
+function iniciarMm(){ return _mmIni ||= (async()=>{
+  try{ const e=await mmChamar('mmEntrar',{}); MM_DC=true; if(fb.auth.currentUser) fb.au.signOut(fb.auth).catch(()=>{});
+    if(e.gestor) await iniciarGestorDc({uid:fb.mmAuth.currentUser.uid},e); else await iniciarFunc(e.cpf,e); return true; }
+  catch(er){ if(semFuncaoMm(er)){ fb.au.signOut(fb.mmAuth).catch(()=>{}); return false; } MM_DC=false; fb.au.signOut(fb.mmAuth).catch(()=>{}); throw er; }
+})().finally(()=>{ _mmIni=null; }); }
 async function fbInit(){ const base='https://www.gstatic.com/firebasejs/10.12.2/'; const [a,au,m]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
-  const app=a.initializeApp(CFGFB,'nexumcell-metas2'), dcApp=a.initializeApp(CFGDC,'datacon-metas');
-  fb={a,au,m,app,auth:au.getAuth(app),db:m.getFirestore(app),dcAuth:au.initializeAuth(dcApp,{persistence:au.inMemoryPersistence})}; }
+  const app=a.initializeApp(CFGFB,'nexumcell-metas2'), dcApp=a.initializeApp(CFGDC,'datacon-metas'), mmApp=a.initializeApp(CFGDC,'datacon-mm');
+  // mmAuth: a sessão do Minhas Metas no DATACON (conta mm_, que não abre o DATACON), guardada no aparelho como antes
+  fb={a,au,m,app,auth:au.getAuth(app),db:m.getFirestore(app),dcAuth:au.initializeAuth(dcApp,{persistence:au.inMemoryPersistence}),mmAuth:au.getAuth(mmApp)}; }
 async function api(corpo){ if(!SERV) throw new Error('Servidor não configurado.');
   const r=await fetch(SERV+'/api/metas',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(corpo)}); const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.erro||'Erro '+r.status); return j; }
 // funções do servidor do DATACON (mesmo protocolo das "callable": {data} -> {result} | {error})
@@ -418,7 +438,11 @@ let _entrada=null; var _primeiro='';
 async function entrarMetas(d){ const r=await dcChamar('entrarMinhasMetas',{...d,chaveWeb:CFGDC.apiKey});
   if(r.criarSenha){ _entrada=d; $('#login').hidden=true; $('#app').hidden=true; $('#novaSenha').hidden=false; $('#nsA').value=''; $('#nsB').value=''; $('#nsMsg').textContent='';
     $('#nsTxt').textContent=(r.nome?r.nome+', este':'Este')+' é o seu primeiro acesso. Crie a sua senha do Minhas Metas, de 6 a 64 caracteres. Depois você entra com a matrícula'+(r.matricula?' '+r.matricula:'')+' e essa senha.'; setTimeout(()=>$('#nsA').focus(),50); return false; }
-  await fb.au.signInWithCustomToken(fb.dcAuth,r.token); _entrada=null; _primeiro=''; $('#novaSenha').hidden=true; await liberarNoMetas(); return true; }
+  _entrada=null; _primeiro=''; $('#novaSenha').hidden=true;
+  // 13/12: primeiro o Minhas Metas do DATACON; se o servidor do DATACON ainda não tem, o caminho antigo (NexumCell)
+  await fb.au.signInWithCustomToken(fb.mmAuth,r.token);
+  if(await iniciarMm()) return true;
+  await fb.au.signInWithCustomToken(fb.dcAuth,r.token); await liberarNoMetas(); return true; }
 // Fase 4: primeiro acesso pelo link que chega no e-mail (#primeiro=matrícula.código); o código sai da barra de endereço na hora
 async function abrirPrimeiroAcesso(){ const m=/[#&]primeiro=([A-Za-z0-9]{1,12}\.[A-Za-z0-9_-]{16,80})/.exec(location.hash||''); if(!m) return false;
   _primeiro=m[1]; try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){}
@@ -441,15 +465,15 @@ $('#dcOk').onclick=async()=>{ const cod=$('#dcCod').value; $('#dcMsg').textConte
   try{ await dcChamar('verificar2fa',{codigo:cod},await fb.dcAuth.currentUser.getIdToken()); if(await liberarNoMetas()) $('#dc2fa').hidden=true; else $('#dcMsg').textContent='O código não foi aceito. Tente o próximo código do aplicativo.'; }
   catch(er){ $('#dcMsg').textContent=er.message; } b.disabled=false; };
 $('#dcCod').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#dcOk').click(); });
-$('#bSair').onclick=async()=>{ if(DEMO){ S.modo=''; return mostrarLogin(); } await fb.au.signOut(fb.auth); };
+$('#bSair').onclick=async()=>{ if(DEMO){ S.modo=''; return mostrarLogin(); } await sairTudo(); mostrarLogin(); };
 
 async function iniciarFunc(cpf,ac){ const p=DEMO?Object.values(D.store.metasPessoas).find(x=>x.cpf===cpf):(ac?.pessoaId?await D.get('metasPessoas',ac.pessoaId).catch(()=>null):null);
-  if(!p||p.ativo===false){ if(!DEMO) await fb.au.signOut(fb.auth); return mostrarLogin('Ainda não há metas para você. A equipe chega sozinha do DATACON: confira se o seu cadastro no DATACON tem CPF e loja, ou fale com o seu gerente.'); }
+  if(!p||p.ativo===false){ if(!DEMO) await sairTudo(); return mostrarLogin('Ainda não há metas para você. A equipe chega sozinha do DATACON: confira se o seu cadastro no DATACON tem CPF e loja, ou fale com o seu gerente.'); }
   const ej=!DEMO&&ehDc(p.escopo)?await D.get('metasEscopos',p.escopo).catch(()=>null):DEMO?D.store.metasEscopos?.[p.escopo]:null;
   Object.assign(S,{modo:'func',me:{nome:p.nome},cpf:p.cpf,escopo:p.escopo,escopos:[[p.escopo,ej?.lojaNome||ej?.nome||'']],pessoa:p.cpf,tab:'painel',ger:p.cargo==='GERENTE'&&p.escopo!=='nexum',dc:ehDc(p.escopo)}); abrirApp(); }
 // dono (administrador no DATACON) e gerente: configuram as metas das lojas deles
 async function iniciarGestorDc(u,ac){ const ids=(ac.escopos||[ac.escopo]).filter(Boolean);
-  const escs=await Promise.all(ids.map(async id=>{ const e=await D.get('metasEscopos',id).catch(()=>null); return [id,e?.lojaNome||e?.nome||id]; }));
+  const escs=Array.isArray(ac.lojas)&&ac.lojas.length?ac.lojas.map(l=>[l.id,l.nome||l.id]):await Promise.all(ids.map(async id=>{ const e=await D.get('metasEscopos',id).catch(()=>null); return [id,e?.lojaNome||e?.nome||id]; }));
   Object.assign(S,{modo:'gestor',me:{uid:u.uid,nome:ac.nome||'',role:ac.papel==='DONO'?'DONO':'GERENTE'},cpf:ac.cpf||'',escopos:escs,escopo:escs[0][0],pessoa:'',tab:'painel',dc:true}); abrirApp(); }
 async function iniciarGestor(u){ const dono=u.role==='DONO';
   let escs=[]; if(dono){ escs=[['nexum','Equipe NexumCell']]; const ls=DEMO?Object.entries(D.store.lojas).map(([id,v])=>({id,...v})):await D.list('lojas').catch(()=>[]); ls.filter(l=>!l.encerrada).forEach(l=>escs.push([l.id,l.nome])); }
@@ -463,7 +487,8 @@ function abrirApp(){ $('#login').hidden=true; $('#app').hidden=false; $('#euNome
 /* ===== cálculo ===== */
 let C={};   // cache do mês
 // Fase 4: o vendedor recebe do servidor só as metas e as vendas dele (o plano da loja inteira fica com dono e gerente)
-async function meuPlano(e,meses){ const tk=await fb.auth.currentUser.getIdToken();
+async function meuPlano(e,meses){ if(MM_DC) return (await mmChamar('mmAcao',{acao:'meuPlano',escopo:e,meses})).planos||{};
+  const tk=await fb.auth.currentUser.getIdToken();
   const r=await fetch(SERV+'/api/metas',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({acao:'meuPlano',escopo:e,meses})});
   const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.erro||'Erro '+r.status); return j.planos||{}; }
 async function carregar(){ const m=S.mes, pm=prevMes(m), e=S.escopo;
@@ -615,6 +640,7 @@ function vLink(){ const msg=`As suas metas e o seu bônus do mês estão no app 
 
 /* ===== Fase 12: ranking, campanhas, fechamento do mês, conquistas e avisos. O servidor calcula com o mesmo motor deste app ===== */
 async function mmApi(acao,dados={}){ if(DEMO) throw new Error('Esta parte é calculada pelo servidor e não aparece na demonstração.'); if(!SERV) throw new Error('Servidor não configurado.');
+  if(MM_DC) return mmChamar('mmAcao',{acao,escopo:S.escopo,...dados});
   const tk=await fb.auth.currentUser.getIdToken();
   const r=await fetch(SERV+'/api/metas',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+tk},body:JSON.stringify({acao,escopo:S.escopo,...dados})});
   const j=await r.json().catch(()=>({})); if(!r.ok||j.erro) throw new Error(j.erro||'Erro '+r.status); return j; }
@@ -739,7 +765,13 @@ if(!instalado()&&(ehIOS||/android/i.test(navigator.userAgent))) setTimeout(mostr
   if(DEMO){ D.demoInit(); return mostrarLogin('Demonstração. Funcionário: CPF 529.982.247-25 e qualquer senha. Gerente ou dono: digite um e-mail (ex.: dono@x.com ou gerente@x.com) e qualquer senha.'); }
   try{ await fbInit(); }catch(e){ return mostrarLogin('Sem conexão. Confira a internet e recarregue.'); }
   abrirPrimeiroAcesso();
-  fb.au.onAuthStateChanged(fb.auth,async u=>{ if(!u) return mostrarLogin();
+  // 13/12: sessão do Minhas Metas do DATACON guardada no aparelho
+  await fb.mmAuth.authStateReady?.().catch(()=>{});
+  if(fb.mmAuth.currentUser){ try{ await iniciarMm(); }catch(e){ mostrarLogin(e.message||'Entre de novo no Minhas Metas.'); } }
+  // sessão antiga (NexumCell): quando o DATACON já tem o Minhas Metas novo, pede para entrar de novo uma vez, e daí em diante tudo vem do DATACON
+  let antigaVista=false, msgSaida='';
+  fb.au.onAuthStateChanged(fb.auth,async u=>{ if(MM_DC) return; if(!u){ if(fb.mmAuth.currentUser) return; const m=msgSaida; msgSaida=''; return mostrarLogin(m); }
+    if(!antigaVista){ antigaVista=true; try{ await dcChamar('mmEntrar',{}); }catch(e){ if(!semFuncaoMm(e)&&!/Sem conexão/.test(String(e?.message||''))){ msgSaida='O Minhas Metas foi atualizado. Entre de novo com a sua matrícula e a senha do DATACON.'; await fb.au.signOut(fb.auth).catch(()=>{}); return; } } }
     try{ const ac=String(u.uid).startsWith('dc_')?await D.get('metasAcesso',u.uid).catch(()=>null):null;
       if(!ac){ await fb.au.signOut(fb.auth); return mostrarLogin('Entre com a sua matrícula do DATACON e a sua senha.'); }
       if(ac.ativo!==false&&ac.semLoja&&!(ac.escopos||[]).filter(Boolean).length){ await fb.au.signOut(fb.auth); return mostrarLogin('Você está como gerente no DATACON, mas sem loja no seu cadastro. Peça ao administrador da empresa para escolher a sua loja no seu cadastro e entre de novo.'); }
