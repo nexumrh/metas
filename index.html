@@ -55,6 +55,7 @@ main{max-width:1320px;margin:0 auto;padding:24px 22px 80px}
 .tp{display:inline-flex;align-items:center;gap:4px;font-size:10px;letter-spacing:.06em;color:#475467;background:#F2F4F7;border:1px solid #E4E7EC;border-radius:8px;padding:2px 7px;font-weight:700;white-space:nowrap}
 .kc .dt{margin:0 18px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#F8FAFC;border:1px solid #EEF1F5;border-radius:12px;padding:9px 12px}.kc .dt small{display:block;font-size:10px;font-weight:700;color:#98A2B3;letter-spacing:.06em}.kc .dt b{font-size:15px}.kc .dt div+div{text-align:right}.kc .dt div+div b{color:var(--pri)}
 .kc .nec{margin:0 18px 12px;font-size:12.5px;color:#475467;background:#FFFAEB;border-radius:10px;padding:7px 10px}.kc .nec.ok{background:#ECFDF3;color:#067647}
+.td-n{background:#FEF0C7;color:#B54708;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}.td-i{margin:0 0 12px;font-size:13px;color:var(--mut)}.td-p{border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-bottom:10px}.td-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;padding:10px 0 6px}.td-q{font-size:12px;font-weight:600;color:var(--mut)}.td-l{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:10px 0;border-top:1px solid #F2F4F7}.td-p>.td-l:first-child{border-top:0}.td-c{font-weight:600;font-size:14px}.td-s{font-size:12.5px;color:var(--mut);margin-top:2px}.td-s b{color:var(--txt)}.td-pill{font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}.td-r{background:#FEF3F2;color:#B42318}.td-a{background:#FFFAEB;color:#B54708}.mb .mh h3{display:flex;align-items:center;gap:8px}
 .barra{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:-4px 0 14px}.barra select{width:auto;min-width:0;padding:7px 10px;font-size:13.5px}.btn.on{background:var(--pri-s);border-color:#B2CCFF;color:var(--pri)}
 tr.tot td{background:#F8FAFF;font-weight:700}
 .kc .ft{margin-top:auto;background:#FAFBFD;border-top:1px solid #F0F2F6;padding:12px 18px 14px}
@@ -589,7 +590,7 @@ function vPainel(){ const cpfs=cpfsSel(), ind=C.cats.map(c=>indicador(c,cpfs)), 
   const corpo=!(C.pessoas.length||S.modo==='func')?`<div class="card vazio">A equipe desta loja ainda não chegou do DATACON. Os vendedores e gerentes da loja no DATACON aparecem aqui sozinhos.</div>`
     :(comMeta.length?'':semMetasHtml())+(ind.length?`<div class="grid2">${(comMeta.length?[...comMeta,...ind.filter(x=>!x.meta)]:ind).map(cartaoMeta).join('')}</div>`:'')
     +`<p class="nota">${S.dc?'Contam as vendas do DATACON que o caixa já deu baixa de recebido. ':''}O bônus de cada categoria é o da maior faixa atingida.</p>`;
-  $('#view').innerHTML=cab(esc(nome),S.modo==='func'?'O que você já vendeu no mês, a sua meta e quanto falta':'O que a equipe já vendeu no mês, a meta e quanto falta')+filtros()+barra(comMeta.length?`<span class="chip">Metas batidas <b>${batidas}</b> de ${comMeta.length}</span>`:'')+notaLoja()+'<div id="mmAvisos"></div>'+corpo;
+  $('#view').innerHTML=cab(esc(nome),S.modo==='func'?'O que você já vendeu no mês, a sua meta e quanto falta':'O que a equipe já vendeu no mês, a meta e quanto falta')+filtros()+barra((comMeta.length?`<span class="chip">Metas batidas <b>${batidas}</b> de ${comMeta.length}</span>`:'')+'<span id="mmAvisos"></span>')+notaLoja()+corpo;
   ligarFiltros(); ligarBarra(); mmAvisos(); }
 
 function vBonus(){ const lista=S.modo==='func'?[{cpf:S.cpf,nome:S.me.nome}]:(S.pessoa?C.pessoas.filter(p=>p.cpf===S.pessoa):C.pessoas);
@@ -690,6 +691,7 @@ const MM_ICO={
   CAMPANHA:'<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>',
   medalha:'<circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/>',
   aviso:'<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+  tendencia:'<path d="M3 7l6 6 4-4 8 8"/><path d="M21 11v6h-6"/>',
   cadeado:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>'};
 const MM_FONTE_CAMP={sis_qtd:'Aparelhos vendidos',sis_rs:'Faturamento de aparelhos',sis_capas:'Capas vendidas',sis_pel:'Películas vendidas',sis_acess:'Faturamento de acessórios',sis_fat:'Faturamento total',
   dc_ap_qtd:'Aparelhos (unidades)',dc_ap_rs:'Aparelhos (R$)',dc_seg_qtd:'Seguros (unidades)',dc_seg_rs:'Seguros (R$)',dc_cap_qtd:'Capas (unidades)',dc_cap_rs:'Capas (R$)',dc_pel_qtd:'Películas (unidades)',dc_pel_rs:'Películas (R$)',dc_acs_qtd:'Outros acessórios (unidades)',dc_acs_rs:'Outros acessórios (R$)',dc_tot_qtd:'Itens vendidos (unidades)',dc_tot_rs:'Todas as vendas (R$)'};
@@ -820,16 +822,29 @@ async function vConquistas(){ const T='Conquistas';
     mmTela(T,`Dos ${r.meses} último(s) mês(es) fechado(s)`,`<div class="tw"><table><tr><th style="text-align:left">Pessoa</th>${ids.map(i=>`<th>${MM_SVG(MM_ICO[i],'#1F5FE8',14)} ${nomes[i]}</th>`).join('')}</tr>${r.pessoas.map(p=>`<tr><td style="text-align:left"><b>${esc(p.nome)}</b></td>${ids.map(i=>{ const m=p.medalhas.find(x=>x.id===i); return `<td>${m.vezes||'—'}</td>`; }).join('')}</tr>`).join('')||'<tr><td colspan="6" class="vazio">Sem vendedores.</td></tr>'}</table></div>`); }
   catch(e){ mmSem(T,e.message); } }
 
+// 14/12 (pedido dela): o quadro grande "Avisos do mês" saiu do Painel. Fica um botão pequeno "Tendências" que abre a janela, separada por pessoa.
 async function mmAvisos(){ const box=$('#mmAvisos'); if(!box||DEMO||S.mes!==hojeISO().slice(0,7)) return;
   try{ const r=await mmApi('alertas'); if(!$('#mmAvisos')) return;
-    let lista=S.modo==='gestor'||S.ger?r.alertas.flatMap(p=>p.alertas.map(a=>({...a,nome:p.nome}))):r.alertas.map(a=>({...a}));
-    if(S.modo==='gestor'&&S.pessoa){ const n=C.pessoas.find(p=>p.cpf===S.pessoa)?.nome; lista=lista.filter(a=>a.nome===n); }
-    const fmt=a=>{ const cat=C.cats.find(c=>c.id===a.catId)||{tipo:'qtd'}, quem=a.nome?`<b>${esc(a.nome)}</b>: `:'';
-      if(a.tipo==='SEM_VENDA') return `${quem}nenhuma venda nova desde ${mmData(a.desde)}.`;
-      if(a.tipo==='TENDENCIA') return `${quem}${esc(a.categoria)} está com tendência de ${a.tendenciaPct}% da meta. Para bater, faltam ${valFmt(cat,a.porDia)} por dia útil.`;
-      return `${quem}${esc(a.categoria)} precisa de ${valFmt(cat,a.porDia)} por dia útil para bater a meta, mais que o dobro do ritmo de agora (${valFmt(cat,a.ritmo)} por dia).`; };
-    box.innerHTML=lista.length?`<div class="card" style="margin-bottom:16px;border-color:#FEDF89"><div style="font-weight:700;margin-bottom:6px">${MM_SVG(MM_ICO.aviso,'#B54708')} Avisos do mês</div>${lista.slice(0,12).map(a=>`<div style="font-size:13.5px;margin:4px 0">${fmt(a)}</div>`).join('')}${lista.length>12?`<div style="font-size:12.5px;color:var(--mut)">E mais ${lista.length-12}.</div>`:''}</div>`:''; }
+    let grupos=S.modo==='gestor'||S.ger?(r.alertas||[]).map(p=>({nome:p.nome,alertas:p.alertas||[]})):((r.alertas||[]).length?[{nome:'',alertas:r.alertas}]:[]);
+    if(S.modo==='gestor'&&S.pessoa){ const n=C.pessoas.find(p=>p.cpf===S.pessoa)?.nome; grupos=grupos.filter(g=>g.nome===n); }
+    grupos=grupos.filter(g=>g.alertas.length);
+    const total=grupos.reduce((s,g)=>s+g.alertas.length,0);
+    if(!total){ $('#mmAvisos').innerHTML=''; return; }
+    $('#mmAvisos').innerHTML=`<button class="btn sm" id="mmTend" title="Quem está abaixo do ritmo para bater a meta">${MM_SVG(MM_ICO.tendencia,'#B54708',15)} Tendências <span class="td-n">${total}</span></button>`;
+    $('#mmTend').onclick=()=>mmTendencias(grupos); }
   catch(e){ console.warn('avisos',e.message); } }
+function mmTendencias(grupos){
+  const linha=a=>{ const cat=C.cats.find(c=>c.id===a.catId)||{tipo:'qtd'};
+    if(a.tipo==='SEM_VENDA') return `<div class="td-l"><div><div class="td-c">Sem vendas novas</div><div class="td-s">Nenhuma venda nova desde ${mmData(a.desde)}.</div></div><span class="td-pill td-r">Parado</span></div>`;
+    const pct=+a.tendenciaPct||0, cor=pct<50?'td-r':'td-a';
+    const sub=a.tipo==='TENDENCIA'?`Para bater, faltam <b>${valFmt(cat,a.porDia)}</b> por dia útil.`:`Precisa de <b>${valFmt(cat,a.porDia)}</b> por dia útil, mais que o dobro do ritmo de agora (${valFmt(cat,a.ritmo)} por dia).`;
+    return `<div class="td-l"><div><div class="td-c">${esc(a.categoria)}</div><div class="td-s">${sub}</div></div><span class="td-pill ${cor}">${pct}% da meta</span></div>`; };
+  const total=grupos.reduce((s,g)=>s+g.alertas.length,0), varias=grupos.length>1||grupos[0]?.nome;
+  const corpo=`<p class="td-i">Tendência é quanto vai fechar no fim do mês se o ritmo de hoje continuar.${varias?` ${total} ${total===1?'aviso':'avisos'} de ${grupos.length} ${grupos.length===1?'pessoa':'pessoas'}.`:''}</p>`+
+    grupos.map(g=>`<div class="td-p">${g.nome?`<div class="td-h"><span>${esc(g.nome)}</span><span class="td-q">${g.alertas.length} ${g.alertas.length===1?'aviso':'avisos'}</span></div>`:''}${g.alertas.map(linha).join('')}</div>`).join('');
+  const d=document.createElement('div'); d.className='modal'; d.innerHTML=`<div class="mb" style="max-width:560px"><div class="mh"><h3>${MM_SVG(MM_ICO.tendencia,'#B54708',18)} Tendências do mês</h3><button aria-label="Fechar">×</button></div><div class="mc">${corpo}</div><div class="mf"><button class="btn pri" data-x>Fechar</button></div></div>`;
+  document.body.appendChild(d); const f=()=>{ d.remove(); removeEventListener('keydown',esc_); }, esc_=e=>{ if(e.key==='Escape') f(); };
+  addEventListener('keydown',esc_); d.querySelector('.mh button').onclick=f; d.querySelector('[data-x]').onclick=f; d.onclick=e=>{ if(e.target===d) f(); }; }
 
 function modal(t,corpo,salvar){ const d=document.createElement('div'); d.className='modal'; d.innerHTML=`<div class="mb"><div class="mh"><h3>${t}</h3><button aria-label="Fechar">×</button></div><div class="mc">${corpo}<div class="lg-msg" id="mMsg"></div></div><div class="mf"><button class="btn" data-x>Cancelar</button><button class="btn pri" data-ok>Salvar</button></div></div>`;
   document.body.appendChild(d); const fechar=()=>d.remove(); d.querySelector('.mh button').onclick=fechar; d.querySelector('[data-x]').onclick=fechar; d.onclick=e=>{ if(e.target===d) fechar(); };
